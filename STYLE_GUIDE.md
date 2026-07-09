@@ -1,90 +1,125 @@
 # Style Guide
 
-## Theme
+## Design Theme
 
+- Cute
+- Cozy
+- Romantic
 - Premium
-- Minimal
-- Cinematic
-- Emotional
+- Playful
+- Personal
 
 ---
 
-## Colors
+# Color Palette
 
-Background:
-#090909
+Primary Background
+- Soft Baby Pink
 
-Primary Text:
-#F5F5F5
+Secondary Background
+- Blush Pink
 
-Secondary Text:
-#B8B8B8
+Cards
+- White
 
-Accent:
-#D4AF37
+Primary Text
+- Deep Rose
 
----
+Secondary Text
+- Soft Gray
 
-## Typography
+Accent
+- Hot Pink
 
-Headings:
-Elegant Serif
-
-Body:
-Modern Sans-serif
-
----
-
-## Border Radius
-
-Small: 8px
-
-Medium: 16px
-
-Large: 24px
+Success
+- Mint Green (sparingly)
 
 ---
 
-## Shadows
+# UI Style
 
-Soft only.
-
-No harsh shadows.
-
----
-
-## Animations
-
-Duration:
-200ms–600ms
-
-Easing:
-ease-out
-
-Animations should support the experience, never distract from it.
+- Rounded corners (20–32px)
+- Soft shadows
+- Soft gradients
+- Pixel-art decorations only
+- No pixel fonts
+- Large album artwork
+- Big friendly buttons
 
 ---
 
-## Spacing
+# Music Player
 
-Use an 8px spacing system.
+Every player should contain:
 
-8
-16
-24
-32
-48
-64
-96
+- Album cover
+- Song title
+- Artist
+- Play/Pause
+- Progress bar
+- Current time
+- Total duration
+- Animated waveform
+
+No volume slider.
+
+No shuffle.
+
+No repeat.
+
+No download button.
 
 ---
 
-## Responsive
+# Homepage
 
-Design mobile-first.
+Contains:
 
-Target widths:
+- Pixel cat intro
+- Greeting
+- Open My Gift button
+- Cute floating decorations
 
-- Mobile
-- Tablet
-- Desktop
+---
+
+# Motion
+
+Animations should feel:
+
+- Soft
+- Slow
+- Playful
+- Smooth
+
+Preferred:
+
+- Fade
+- Float
+- Bounce
+- Glow
+- Scale
+
+Avoid aggressive animations.
+
+---
+
+# Decorative Elements
+
+Allowed:
+
+- Hearts ❤️
+- Bows 🎀
+- Flowers 🌸
+- Stars ⭐
+- Clouds ☁️
+- Teddy Bears 🧸
+- Sparkles ✨
+- Pixel decorations
+
+---
+
+# Responsive
+
+Always mobile-first.
+
+Desktop is secondary.

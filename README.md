@@ -34,33 +34,50 @@ Technology
 
 # Purpose
 
-This website is not a traditional website.
+# Purpose
 
-It is designed to accompany a printed birthday magazine.
+For Ashika is a private interactive digital birthday gift built as a companion to a printed magazine.
 
-The website should feel emotional, elegant, minimal and cinematic.
+The magazine contains 13 QR codes.
 
-The visitor should feel like every QR code unlocks another page of the magazine.
+Each QR unlocks one exclusive music page featuring one of Ashika's singing recordings.
 
+The experience is designed to feel like opening a cute, handcrafted digital music album made only for her.
+
+A hidden bonus track and credits page can be unlocked by discovering a secret interaction.
 ---
+
+# Design Philosophy
 
 # Design Philosophy
 
 The website should feel
 
+- Cute
+- Cozy
+- Romantic
 - Premium
-- Minimal
-- Emotional
-- Elegant
-- Cinematic
-- Mobile First
+- Playful
+- Personal
+
+Visual Style
+
+- Soft pink palette
+- White accents
+- Pixel decorations
+- Rounded UI
+- Smooth animations
+- Cute illustrations
 
 Avoid
 
-- Clutter
-- Bright flashy colours
-- Cheap animations
+- Dark themes
 - Generic templates
+- Corporate UI
+- Material Design look
+- Bootstrap appearance
+
+The focus should always remain on Ashika's voice and memories.
 
 Every animation should have a purpose.
 
