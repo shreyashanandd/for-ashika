@@ -74,16 +74,89 @@ Technology:
 
 ## Design Philosophy
 
-The website should feel:
+## Design Philosophy
 
+This project is a private interactive digital music album created exclusively for Ashika.
+
+It is NOT a traditional website.
+
+It should feel like opening a beautifully wrapped digital gift.
+
+The focus is emotion, personality and memories.
+
+### Core Feelings
+
+- Cute
+- Cozy
+- Romantic
+- Playful
 - Premium
-- Cinematic
-- Elegant
-- Emotional
-- Minimal
+- Personal
+- Heartwarming
 
-Avoid flashy effects or unnecessary animations.
+### Visual Language
 
+- Soft pastel pink palette
+- White accents
+- Pixel-art decorations
+- Rounded corners
+- Smooth micro-interactions
+- Floating decorative elements
+- Modern music player
+- Album-inspired layouts
+
+### Animations
+
+Animations should feel alive but never distracting.
+
+Preferred animations:
+
+- Floating hearts
+- Sparkles
+- Flowers
+- Gentle bouncing
+- Soft fades
+- Tiny particle effects
+
+### Music Player
+
+Every track page should use the same reusable player.
+
+Only these change:
+
+- Album artwork
+- Song title
+- Audio file
+- Background theme
+- Decorative elements
+
+### Homepage
+
+Homepage contains:
+
+- Pixel cat intro animation
+- Greeting
+- "Open My Gift" button
+- Transition into the album
+
+### Secret Feature
+
+A tiny heart hidden in the UI unlocks a secret page after exactly 13 clicks.
+
+The reward page contains:
+
+- Bonus Track 14
+- Credits
+- Hidden message from Shreyash
+
+### Never Do
+
+- Use frameworks
+- Use Bootstrap
+- Use Material Design
+- Create duplicate code
+- Rewrite working components
+- Add unnecessary features
 ---
 
 ## QR Pages
