@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# VS Code
+.vscode/*.code-workspace
+
+# Temporary files
+*.tmp
+*.temp
