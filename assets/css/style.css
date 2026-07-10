@@ -1,10 +1,479 @@
+/* ==========================================================================
+   Landing Page
+   Gift-opening entrance only. Album, player and QR pages are separate work.
+   ========================================================================== */
+
+:root {
+    --landing-cat-size: clamp(5.5rem, 24vw, 9rem);
+    --landing-button-delay: 4200ms;
+}
+
 body {
-    background: #0d0d0d;
-    color: rgb(139, 120, 120);
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    flex-direction: column;
+    overflow: hidden;
+}
+
+.landing-page {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    place-items: center;
+    padding: var(--space-6);
+    background:
+        radial-gradient(circle at 18% 18%, var(--color-white), transparent 24rem),
+        radial-gradient(circle at 82% 14%, var(--color-lavender-100), transparent 20rem),
+        linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100), var(--color-peach-100));
+}
+
+.landing-background {
+    position: absolute;
+    inset: -15%;
+    z-index: var(--z-base);
+    background:
+        radial-gradient(circle, var(--color-pink-200) 0 0.125rem, transparent 0.1875rem),
+        radial-gradient(circle, var(--color-lavender-200) 0 0.125rem, transparent 0.1875rem);
+    background-position: 0 0, 1.75rem 1.75rem;
+    background-size: 3.5rem 3.5rem;
+    opacity: 0.38;
+    animation: landing-background-drift 18s var(--ease-standard) infinite alternate;
+}
+
+.landing-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-raised);
+    pointer-events: none;
+}
+
+.landing-decoration {
+    position: absolute;
+    display: block;
+    width: clamp(1.25rem, 4vw, 2.25rem);
+    aspect-ratio: 1;
+    opacity: 0.74;
+    animation: landing-decoration-float var(--duration-float) var(--ease-standard) infinite;
+}
+
+.landing-decoration::before,
+.landing-decoration::after {
+    position: absolute;
+    content: "";
+}
+
+.landing-decoration-heart {
+    top: 18%;
+    left: 10%;
+    background: var(--color-pink-400);
+    border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
+    transform: rotate(45deg);
+    animation-delay: 100ms;
+}
+
+.landing-decoration-heart::before,
+.landing-decoration-heart::after {
+    width: 100%;
+    height: 100%;
+    background: var(--color-pink-400);
+    border-radius: var(--radius-circle);
+}
+
+.landing-decoration-heart::before {
+    left: -50%;
+}
+
+.landing-decoration-heart::after {
+    top: -50%;
+}
+
+.landing-decoration-flower {
+    right: 12%;
+    bottom: 18%;
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow:
+        0 -0.65rem 0 var(--color-pink-200),
+        0.65rem 0 0 var(--color-lavender-200),
+        0 0.65rem 0 var(--color-pink-200),
+        -0.65rem 0 0 var(--color-lavender-200);
+    animation-delay: 450ms;
+}
+
+.landing-decoration-sparkle {
+    top: 26%;
+    right: 18%;
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation-delay: 800ms;
+}
+
+.landing-decoration-bow {
+    bottom: 24%;
+    left: 15%;
+    border-radius: var(--radius-circle);
+    background: var(--color-rose-500);
+    animation-delay: 1250ms;
+}
+
+.landing-decoration-bow::before,
+.landing-decoration-bow::after {
+    top: 12%;
+    width: 80%;
+    height: 76%;
+    border-radius: var(--radius-circle);
+    background: var(--color-pink-300);
+}
+
+.landing-decoration-bow::before {
+    right: 62%;
+}
+
+.landing-decoration-bow::after {
+    left: 62%;
+}
+
+.landing-decoration-star {
+    top: 12%;
+    right: 34%;
+    background: var(--color-peach-200);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 35%);
+    animation-delay: 1650ms;
+}
+
+.landing-decoration-cloud {
+    bottom: 12%;
+    right: 30%;
+    width: clamp(2.25rem, 9vw, 4.25rem);
+    aspect-ratio: 2.2;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    box-shadow: var(--shadow-xs);
+    animation-delay: 2100ms;
+}
+
+.landing-decoration-cloud::before,
+.landing-decoration-cloud::after {
+    bottom: 34%;
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    background: var(--color-white);
+}
+
+.landing-decoration-cloud::before {
+    left: 14%;
+}
+
+.landing-decoration-cloud::after {
+    right: 18%;
+}
+
+.gift-stage {
+    position: relative;
+    z-index: var(--z-sticky);
+    display: grid;
+    width: min(100%, 28rem);
+    min-height: 22rem;
+    place-items: center;
+}
+
+.pixel-cat {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: var(--landing-cat-size);
+    aspect-ratio: 1.2;
+    image-rendering: pixelated;
+    transform: translate(-260%, 20%);
+    animation:
+        cat-walk-in 3000ms var(--ease-standard) 500ms forwards,
+        cat-settle 900ms var(--ease-bounce) 3500ms forwards;
+}
+
+.cat-head,
+.cat-body,
+.cat-ear,
+.cat-tail,
+.cat-leg,
+.cat-heart {
+    position: absolute;
+    display: block;
+}
+
+.cat-head,
+.cat-body,
+.cat-ear,
+.cat-tail,
+.cat-leg {
+    background: var(--color-text);
+    box-shadow: var(--shadow-xs);
+}
+
+.cat-head {
+    top: 20%;
+    left: 18%;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-xs);
+}
+
+.cat-body {
+    right: 12%;
+    bottom: 18%;
+    width: 54%;
+    height: 42%;
+    border-radius: var(--radius-sm);
+}
+
+.cat-ear {
+    top: 7%;
+    width: 16%;
+    aspect-ratio: 1;
+    transform: rotate(45deg);
+}
+
+.cat-ear-left {
+    left: 22%;
+}
+
+.cat-ear-right {
+    left: 42%;
+}
+
+.cat-tail {
+    right: 1%;
+    bottom: 44%;
+    width: 12%;
+    height: 44%;
+    border-radius: var(--radius-pill);
+    transform: rotate(24deg);
+    transform-origin: bottom center;
+    animation: cat-tail-sway 700ms var(--ease-standard) 700ms 5;
+}
+
+.cat-leg {
+    bottom: 8%;
+    width: 11%;
+    height: 22%;
+    border-radius: var(--radius-xs);
+    animation: cat-step 520ms var(--ease-standard) 700ms 6;
+}
+
+.cat-leg-front {
+    left: 48%;
+}
+
+.cat-leg-back {
+    right: 20%;
+    animation-delay: 960ms;
+}
+
+.cat-heart {
+    top: 35%;
+    left: 62%;
+    width: 26%;
+    aspect-ratio: 1;
+    background: var(--color-accent);
+    border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
+    box-shadow: var(--shadow-glow);
+    transform: rotate(45deg);
+    animation: heart-drop 1300ms var(--ease-bounce) 3300ms forwards;
+}
+
+.cat-heart::before,
+.cat-heart::after {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: "";
+    border-radius: var(--radius-circle);
+    background: var(--color-accent);
+}
+
+.cat-heart::before {
+    left: -50%;
+}
+
+.cat-heart::after {
+    top: -50%;
+}
+
+.gift-button {
+    position: absolute;
+    bottom: 20%;
+    min-width: min(100%, 17rem);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--space-8)) scale(0.72);
+    animation:
+        gift-button-arrive 900ms var(--ease-bounce) var(--landing-button-delay) forwards,
+        gift-button-glow var(--duration-glow) var(--ease-standard) 5200ms infinite,
+        gift-button-bounce 1800ms var(--ease-bounce) 5400ms infinite;
+}
+
+.gift-button.is-ready {
+    pointer-events: auto;
+}
+
+.landing-page.is-leaving {
+    animation: landing-exit var(--duration-slower) var(--ease-standard) forwards;
+}
+
+@keyframes landing-background-drift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        transform: translate3d(var(--space-8), calc(var(--space-8) * -1), 0) scale(1.04);
+    }
+}
+
+@keyframes landing-decoration-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0);
+    }
+
+    50% {
+        transform: translate3d(0, calc(var(--space-4) * -1), 0) rotate(6deg);
+    }
+}
+
+@keyframes cat-walk-in {
+    0% {
+        transform: translate(-260%, 20%);
+    }
+
+    72% {
+        transform: translate(-58%, 20%);
+    }
+
+    100% {
+        transform: translate(-50%, 20%);
+    }
+}
+
+@keyframes cat-settle {
+    0% {
+        transform: translate(-50%, 20%) scale(1);
+    }
+
+    60% {
+        transform: translate(-50%, 17%) scale(1.025);
+    }
+
+    100% {
+        transform: translate(-50%, 20%) scale(1);
+    }
+}
+
+@keyframes cat-tail-sway {
+    0%,
+    100% {
+        transform: rotate(24deg);
+    }
+
+    50% {
+        transform: rotate(38deg);
+    }
+}
+
+@keyframes cat-step {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(calc(var(--space-1) * -1));
+    }
+}
+
+@keyframes heart-drop {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(45deg) scale(1);
+    }
+
+    72% {
+        opacity: 1;
+        transform: translate3d(-48%, 260%, 0) rotate(45deg) scale(1.08);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-54%, 310%, 0) rotate(45deg) scale(1.9);
+    }
+}
+
+@keyframes gift-button-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-8)) scale(0.72);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gift-button-glow {
+    0%,
+    100% {
+        box-shadow: var(--shadow-glow), var(--shadow-md);
+    }
+
+    50% {
+        box-shadow: var(--shadow-glow), var(--shadow-lg);
+    }
+}
+
+@keyframes gift-button-bounce {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(calc(var(--space-2) * -1)) scale(1.015);
+    }
+}
+
+@keyframes landing-exit {
+    to {
+        opacity: 0;
+        transform: scale(1.025);
+    }
+}
+
+@media (min-width: 48rem) {
+    .gift-stage {
+        min-height: 28rem;
+    }
+
+    .gift-button {
+        bottom: 18%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        overflow: auto;
+    }
+
+    .pixel-cat {
+        transform: translate(-50%, 20%);
+    }
+
+    .cat-heart {
+        opacity: 0;
+    }
+
+    .gift-button {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+    }
 }

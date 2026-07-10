@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Album Home
+   Main hub for the handmade music album. Track pages and player are separate.
+   ========================================================================== */
+
+body {
+    min-height: 100svh;
+}
+
+.album-home {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    padding-block: var(--space-12);
+    background:
+        radial-gradient(circle at 12% 8%, var(--color-white), transparent 22rem),
+        radial-gradient(circle at 88% 18%, var(--color-lavender-100), transparent 20rem),
+        radial-gradient(circle at 50% 100%, var(--color-peach-100), transparent 24rem),
+        linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100));
+}
+
+.album-background {
+    position: absolute;
+    inset: -12%;
+    z-index: var(--z-base);
+    background:
+        linear-gradient(90deg, transparent 96%, var(--color-pink-200) 96%),
+        linear-gradient(0deg, transparent 96%, var(--color-pink-200) 96%);
+    background-size: 3rem 3rem;
+    opacity: 0.22;
+    animation: album-background-drift 22s var(--ease-standard) infinite alternate;
+}
+
+.album-hero,
+.album-tracks {
+    position: relative;
+    z-index: var(--z-raised);
+}
+
+.album-hero {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+}
+
+.album-greeting {
+    color: var(--color-accent-strong);
+}
+
+.album-divider {
+    width: min(10rem, 46vw);
+    height: 0.625rem;
+    margin-top: var(--space-3);
+    border-radius: var(--radius-pill);
+    background:
+        radial-gradient(circle, var(--color-accent) 0 0.25rem, transparent 0.3125rem),
+        linear-gradient(90deg, transparent, var(--color-pink-300), transparent);
+    background-repeat: repeat-x, no-repeat;
+    background-size: 1.5rem 100%, 100% 100%;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+}
+
+.track-card {
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.track-card:hover,
+.track-card:focus-visible {
+    transform: translateY(calc(var(--space-1) * -1)) scale(1.02);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-lg);
+}
+
+.track-card:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus), var(--shadow-lg);
+}
+
+.track-card::after {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: var(--space-3);
+    aspect-ratio: 1;
+    content: "";
+    background: var(--color-pink-300);
+    box-shadow:
+        calc(var(--space-2) * -1) var(--space-2) 0 var(--color-lavender-200),
+        var(--space-2) var(--space-4) 0 var(--color-peach-200);
+    image-rendering: pixelated;
+}
+
+.track-artwork {
+    display: grid;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(circle at 32% 28%, var(--color-white), transparent 28%),
+        radial-gradient(circle at 70% 72%, var(--color-lavender-200), transparent 32%),
+        linear-gradient(135deg, var(--color-pink-100), var(--color-peach-100));
+}
+
+.track-artwork::before {
+    width: 42%;
+    aspect-ratio: 1;
+    content: "";
+    border: 0.75rem solid var(--color-white);
+    border-radius: var(--radius-circle);
+    background: var(--color-pink-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.track-artwork::after {
+    position: absolute;
+    width: 18%;
+    aspect-ratio: 1;
+    content: "";
+    border-radius: var(--radius-circle);
+    background: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.track-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.track-play-icon {
+    display: inline-grid;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-circle);
+    background: var(--color-pink-100);
+    box-shadow: var(--shadow-xs);
+}
+
+.track-play-icon::before {
+    width: 0;
+    height: 0;
+    margin-left: var(--space-1);
+    content: "";
+    border-block: 0.45rem solid transparent;
+    border-left: 0.7rem solid var(--color-accent-strong);
+}
+
+.album-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-raised);
+    pointer-events: none;
+}
+
+.album-decoration {
+    position: absolute;
+    display: block;
+    width: clamp(1rem, 4vw, 2rem);
+    aspect-ratio: 1;
+    opacity: 0.62;
+    animation: album-decoration-float var(--duration-float) var(--ease-standard) infinite;
+}
+
+.album-decoration-heart {
+    top: 9%;
+    left: 8%;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
+    background: var(--color-pink-400);
+    transform: rotate(45deg);
+}
+
+.album-decoration-heart::before,
+.album-decoration-heart::after {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: "";
+    border-radius: var(--radius-circle);
+    background: var(--color-pink-400);
+}
+
+.album-decoration-heart::before {
+    left: -50%;
+}
+
+.album-decoration-heart::after {
+    top: -50%;
+}
+
+.album-decoration-sparkle {
+    top: 13%;
+    right: 10%;
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation-delay: 700ms;
+}
+
+.album-decoration-flower {
+    right: 7%;
+    bottom: 13%;
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow:
+        0 -0.6rem 0 var(--color-pink-200),
+        0.6rem 0 0 var(--color-lavender-200),
+        0 0.6rem 0 var(--color-pink-200),
+        -0.6rem 0 0 var(--color-lavender-200);
+    animation-delay: 1100ms;
+}
+
+.album-decoration-pixel {
+    bottom: 10%;
+    left: 8%;
+    background: var(--color-lavender-200);
+    box-shadow:
+        var(--space-2) 0 0 var(--color-pink-300),
+        0 var(--space-2) 0 var(--color-peach-200),
+        var(--space-2) var(--space-2) 0 var(--color-white);
+    image-rendering: pixelated;
+    animation-delay: 1500ms;
+}
+
+@keyframes album-background-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(var(--space-8), calc(var(--space-6) * -1), 0);
+    }
+}
+
+@keyframes album-decoration-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(0, calc(var(--space-4) * -1), 0);
+    }
+}
+
+@media (min-width: 48rem) {
+    .album-home {
+        padding-block: var(--space-16);
+    }
+
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+}
+
+@media (min-width: 64rem) {
+    .album-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 80rem) {
+    .album-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-background,
+    .album-decoration {
+        animation: none;
+    }
+}

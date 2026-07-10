@@ -6,16 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Ashika</title>
 
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
+    <main class="landing-page" aria-labelledby="landing-title">
+        <h1 id="landing-title" class="visually-hidden">For Ashika</h1>
 
-    <h1>For Ashika ❤️</h1>
-    <p>If you're reading this, you're exactly where you're supposed to be boboo baba.</p>
+        <div class="landing-background" aria-hidden="true"></div>
+
+        <div class="landing-decorations" aria-hidden="true">
+            <span class="landing-decoration landing-decoration-heart"></span>
+            <span class="landing-decoration landing-decoration-flower"></span>
+            <span class="landing-decoration landing-decoration-sparkle"></span>
+            <span class="landing-decoration landing-decoration-bow"></span>
+            <span class="landing-decoration landing-decoration-star"></span>
+            <span class="landing-decoration landing-decoration-cloud"></span>
+        </div>
+
+        <section class="gift-stage" aria-label="Open the gift">
+            <div class="pixel-cat" aria-hidden="true">
+                <span class="cat-ear cat-ear-left"></span>
+                <span class="cat-ear cat-ear-right"></span>
+                <span class="cat-head"></span>
+                <span class="cat-body"></span>
+                <span class="cat-tail"></span>
+                <span class="cat-leg cat-leg-front"></span>
+                <span class="cat-leg cat-leg-back"></span>
+                <span class="cat-heart"></span>
+            </div>
+
+            <button class="button button-cta gift-button" type="button" data-album-target="album.html"
+                aria-disabled="true" tabindex="-1">
+                <span aria-hidden="true">&#10024;</span>
+                Open My Gift
+                <span aria-hidden="true">&#10024;</span>
+            </button>
+        </section>
+    </main>
 
     <script src="assets/js/script.js"></script>
-
 </body>
 
 </html>
