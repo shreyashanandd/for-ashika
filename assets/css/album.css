@@ -68,15 +68,21 @@ body {
 
 .track-card {
     position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
     overflow: hidden;
+    gap: var(--space-3);
+    min-height: 100%;
+    padding: var(--space-5);
     text-decoration: none;
+    box-shadow: var(--shadow-md);
 }
 
 .track-card:hover,
 .track-card:focus-visible {
-    transform: translateY(calc(var(--space-1) * -1)) scale(1.02);
+    transform: translateY(calc(var(--space-2) * -1));
     border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
 }
 
 .track-card:focus-visible {
@@ -102,52 +108,78 @@ body {
     display: grid;
     position: relative;
     width: 100%;
+    flex: none;
     overflow: hidden;
-    aspect-ratio: 1;
-    place-items: center;
-    border-radius: var(--radius-lg);
-    background:
-        radial-gradient(circle at 32% 28%, var(--color-white), transparent 28%),
-        radial-gradient(circle at 70% 72%, var(--color-lavender-200), transparent 32%),
-        linear-gradient(135deg, var(--color-pink-100), var(--color-peach-100));
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    background: var(--color-pink-100);
+    box-shadow: var(--shadow-md);
 }
 
-.track-artwork::before {
-    width: 42%;
-    aspect-ratio: 1;
-    content: "";
-    border: 0.75rem solid var(--color-white);
-    border-radius: var(--radius-circle);
-    background: var(--color-pink-300);
-    box-shadow: var(--shadow-sm);
+.track-artwork img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform var(--transition-soft);
 }
 
-.track-artwork::after {
-    position: absolute;
-    width: 18%;
-    aspect-ratio: 1;
-    content: "";
-    border-radius: var(--radius-circle);
-    background: var(--color-accent);
-    box-shadow: var(--shadow-glow);
+.track-card:hover .track-artwork img,
+.track-card:focus-visible .track-artwork img {
+    transform: scale(1.025);
 }
 
 .track-card-body {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
     gap: var(--space-4);
+    height: 4.5rem;
+}
+
+.track-card-details {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.track-card .album-card-title,
+.track-card .album-card-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-card .album-card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.track-card .album-card-meta {
+    white-space: nowrap;
 }
 
 .track-play-icon {
     display: inline-grid;
     flex: 0 0 auto;
-    width: 2.5rem;
+    width: 2.875rem;
     aspect-ratio: 1;
     place-items: center;
     border-radius: var(--radius-circle);
     background: var(--color-pink-100);
-    box-shadow: var(--shadow-xs);
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--transition-bounce),
+        box-shadow var(--transition-base),
+        background-color var(--transition-base);
+}
+
+.track-card:hover .track-play-icon,
+.track-card:focus-visible .track-play-icon {
+    background: var(--color-pink-200);
+    box-shadow: var(--shadow-md);
+    transform: scale(1.08);
 }
 
 .track-play-icon::before {

@@ -1,0 +1,50 @@
+<section class="music-player" data-music-player data-track-id aria-labelledby="music-player-title">
+    <div class="music-player-artwork-wrap">
+        <img class="music-player-artwork" data-music-player-artwork alt="">
+    </div>
+
+    <header class="music-player-header">
+        <p class="caption">Now playing</p>
+        <h2 id="music-player-title" class="music-player-title" data-music-player-title></h2>
+        <p class="music-player-artist" data-music-player-artist></p>
+    </header>
+
+    <audio data-music-player-audio preload="metadata"></audio>
+
+    <div class="music-player-controls">
+        <button class="music-player-play-button" type="button" data-music-player-toggle aria-label="Play">
+            <span class="music-player-play-icon" aria-hidden="true"></span>
+            <span class="music-player-pause-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <div class="music-player-waveform" data-music-player-waveform aria-hidden="true">
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+    </div>
+
+    <div class="music-player-seek">
+        <label class="visually-hidden" for="music-player-seek">Seek through track</label>
+        <input id="music-player-seek" class="music-player-seek-input" type="range" min="0" max="0" value="0" step="0.1"
+            data-music-player-seek aria-label="Seek through track">
+        <div class="music-player-progress" aria-hidden="true">
+            <span class="music-player-progress-fill" data-music-player-progress></span>
+            <span class="music-player-progress-handle" data-music-player-handle></span>
+        </div>
+    </div>
+
+    <div class="music-player-time" aria-live="off">
+        <time data-music-player-current datetime="PT0S">0:00</time>
+        <time data-music-player-duration datetime="PT0S">0:00</time>
+    </div>
+</section>

@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Track Page
+   Shared full-screen presentation for QR track chapters.
+   ========================================================================== */
+
+body {
+    min-height: 100svh;
+}
+
+.track-page {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    padding-block: var(--space-5) var(--space-10);
+    background:
+        radial-gradient(circle at 12% 8%, var(--color-white), transparent 20rem),
+        radial-gradient(circle at 88% 14%, var(--color-lavender-100), transparent 22rem),
+        radial-gradient(circle at 50% 100%, var(--color-peach-100), transparent 26rem),
+        linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100));
+}
+
+.track-page-background {
+    position: absolute;
+    inset: -12%;
+    z-index: var(--z-base);
+    background:
+        linear-gradient(90deg, transparent 96%, var(--color-pink-200) 96%),
+        linear-gradient(0deg, transparent 96%, var(--color-pink-200) 96%);
+    background-size: 3rem 3rem;
+    opacity: 0.2;
+    animation: track-page-background-drift 24s var(--ease-standard) infinite alternate;
+}
+
+.track-page-header,
+.track-page-content {
+    position: relative;
+    z-index: var(--z-raised);
+}
+
+.track-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.track-page-back {
+    gap: var(--space-2);
+}
+
+.track-page-back::before {
+    content: "←";
+    font-size: var(--text-lg);
+    line-height: 1;
+}
+
+.track-page-content {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-4);
+    width: min(100% - (var(--container-padding) * 2), 34rem);
+    margin: auto;
+    padding-top: var(--space-6);
+}
+
+.track-page-subtitle {
+    padding: var(--space-2) var(--space-4);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-accent-strong);
+    background: var(--color-surface-glass);
+    box-shadow: var(--shadow-xs);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: capitalize;
+}
+
+.track-page-player-host {
+    width: 100%;
+}
+
+.track-page .music-player {
+    width: 100%;
+    background: rgb(255 255 255 / 90%);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(1rem);
+}
+
+.track-page .music-player-artwork {
+    width: min(100%, 20rem);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.track-page-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-raised);
+    pointer-events: none;
+}
+
+.track-page-decoration {
+    position: absolute;
+    display: block;
+    width: clamp(1rem, 4vw, 2rem);
+    aspect-ratio: 1;
+    opacity: 0.62;
+    animation: track-page-decoration-float var(--duration-float) var(--ease-standard) infinite;
+}
+
+.track-page-decoration-heart {
+    top: 16%;
+    left: 8%;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
+    background: var(--color-pink-400);
+    transform: rotate(45deg);
+}
+
+.track-page-decoration-heart::before,
+.track-page-decoration-heart::after {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: "";
+    border-radius: var(--radius-circle);
+    background: var(--color-pink-400);
+}
+
+.track-page-decoration-heart::before {
+    left: -50%;
+}
+
+.track-page-decoration-heart::after {
+    top: -50%;
+}
+
+.track-page-decoration-sparkle {
+    top: 12%;
+    right: 10%;
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation-delay: 700ms;
+}
+
+.track-page-decoration-flower {
+    right: 8%;
+    bottom: 18%;
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow:
+        0 -0.6rem 0 var(--color-pink-200),
+        0.6rem 0 0 var(--color-lavender-200),
+        0 0.6rem 0 var(--color-pink-200),
+        -0.6rem 0 0 var(--color-lavender-200);
+    animation-delay: 1100ms;
+}
+
+.track-page-decoration-pixel {
+    bottom: 14%;
+    left: 10%;
+    background: var(--color-lavender-200);
+    box-shadow:
+        var(--space-2) 0 0 var(--color-pink-300),
+        0 var(--space-2) 0 var(--color-peach-200),
+        var(--space-2) var(--space-2) 0 var(--color-white);
+    image-rendering: pixelated;
+    animation-delay: 1500ms;
+}
+
+@keyframes track-page-background-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(var(--space-8), calc(var(--space-6) * -1), 0);
+    }
+}
+
+@keyframes track-page-decoration-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(0, calc(var(--space-4) * -1), 0);
+    }
+}
+
+@media (min-width: 48rem) {
+    .track-page {
+        padding-block: var(--space-8) var(--space-12);
+    }
+
+    .track-page-content {
+        gap: var(--space-5);
+        padding-top: var(--space-8);
+    }
+
+    .track-page .music-player-artwork {
+        width: min(100%, 22rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track-page-background,
+    .track-page-decoration {
+        animation: none;
+    }
+}

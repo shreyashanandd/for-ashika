@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "title": "Kal Chaudhvin Ki Raat Thi",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/1.jpg",
+    "audioFile": "assets/audio/ashika-normalized/1.mp3",
+    "type": "song",
+    "theme": "rose"
+  },
+  {
+    "id": 2,
+    "title": "Kalank (Title Track)",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/2.jpg",
+    "audioFile": "assets/audio/ashika-normalized/2.mp3",
+    "type": "song",
+    "theme": "blush"
+  },
+  {
+    "id": 3,
+    "title": "Hothon Se Chhoo Lo Tum",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/3.jpg",
+    "audioFile": "assets/audio/ashika-normalized/3.mp3",
+    "type": "song",
+    "theme": "lavender"
+  },
+  {
+    "id": 4,
+    "title": "Lag Ja Gale",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/4.jpg",
+    "audioFile": "assets/audio/ashika-normalized/4.mp3",
+    "type": "song",
+    "theme": "peach"
+  },
+  {
+    "id": 5,
+    "title": "Aapki Nazron Ne Samjha",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/5.jpg",
+    "audioFile": "assets/audio/ashika-normalized/5.mp3",
+    "type": "song",
+    "theme": "rose"
+  },
+  {
+    "id": 6,
+    "title": "Tay Hai",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/6.jpg",
+    "audioFile": "assets/audio/ashika-normalized/6.mp3",
+    "type": "song",
+    "theme": "blush"
+  },
+  {
+    "id": 7,
+    "title": "Tose Naina",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/7.jpg",
+    "audioFile": "assets/audio/ashika-normalized/7.mp3",
+    "type": "song",
+    "theme": "lavender"
+  },
+  {
+    "id": 8,
+    "title": "Ajeeb Dastaan Hai Yeh",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/8.jpg",
+    "audioFile": "assets/audio/ashika-normalized/8.mp3",
+    "type": "song",
+    "theme": "peach"
+  },
+  {
+    "id": 9,
+    "title": "Jahan Mein Aisa Kaun Hai",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/9.jpg",
+    "audioFile": "assets/audio/ashika-normalized/9.mp3",
+    "type": "song",
+    "theme": "rose"
+  },
+  {
+    "id": 10,
+    "title": "Khat",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/10.jpg",
+    "audioFile": "assets/audio/ashika-normalized/10.mp3",
+    "type": "song",
+    "theme": "blush"
+  },
+  {
+    "id": 11,
+    "title": "HIM",
+    "artist": "Ashika",
+    "coverImage": "assets/images/covers/11.jpg",
+    "audioFile": "assets/audio/ashika-normalized/11.mp3",
+    "type": "poem",
+    "theme": "lavender"
+  },
+  {
+    "id": 12,
+    "title": "Dekha Hi Nahi",
+    "artist": "Shryesh",
+    "coverImage": "assets/images/covers/12.jpg",
+    "audioFile": "assets/audio/shryesh-normalized/12.mp3",
+    "type": "special",
+    "theme": "peach"
+  }
+]

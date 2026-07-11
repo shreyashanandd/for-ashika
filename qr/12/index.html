@@ -1,17 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Ashika ??</title>
+    <title>For Ashika</title>
 
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/track.css">
 </head>
+
 <body>
+    <main class="track-page" data-track-page data-track-id="12">
+        <div class="track-page-background" aria-hidden="true"></div>
+        <div class="track-page-decorations" aria-hidden="true">
+            <span class="track-page-decoration track-page-decoration-heart"></span>
+            <span class="track-page-decoration track-page-decoration-sparkle"></span>
+            <span class="track-page-decoration track-page-decoration-flower"></span>
+            <span class="track-page-decoration track-page-decoration-pixel"></span>
+        </div>
 
-    <h1>QR $_</h1>
+        <header class="track-page-header container container-md">
+            <a class="button button-secondary track-page-back" href="../../album.html">Back to album</a>
+        </header>
 
-    <script src="../../assets/js/script.js"></script>
+        <section class="track-page-content" aria-label="Track player">
+            <p class="track-page-subtitle" data-track-page-subtitle></p>
+            <div class="track-page-player-host" data-track-player-host></div>
+            <p class="visually-hidden" data-track-page-status aria-live="polite">Loading track.</p>
+        </section>
+    </main>
 
+    <script type="module" src="../track-page.js"></script>
 </body>
+
 </html>
