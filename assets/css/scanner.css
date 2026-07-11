@@ -5,6 +5,7 @@
 
 body {
     min-height: 100svh;
+    scroll-behavior: smooth;
 }
 
 .scanner-hub {
@@ -18,6 +19,7 @@ body {
         radial-gradient(circle at 14% 10%, var(--color-white), transparent 20rem),
         radial-gradient(circle at 88% 16%, var(--color-lavender-100), transparent 22rem),
         radial-gradient(circle at 50% 100%, var(--color-peach-100), transparent 26rem),
+        radial-gradient(circle at 12% 68%, rgb(255 189 217 / 38%), transparent 22rem),
         linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100));
 }
 
@@ -163,91 +165,16 @@ body {
     transform: rotate(-18deg);
 }
 
-.scanner-cat-card {
-    position: relative;
-    width: min(78vw, 13.5rem);
-    margin-bottom: var(--space-5);
-}
-
-.scanner-cat {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    overflow: visible;
-    animation: scanner-cat-breathe 3600ms var(--ease-standard) infinite;
-    transform-origin: 50% 72%;
-}
-
-.scanner-cat-body,
-.scanner-cat-head,
-.scanner-cat-ear,
-.scanner-cat-paw {
-    fill: var(--color-white);
-    stroke: var(--color-rose-600);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 3.5;
-}
-
-.scanner-cat-ear {
-    fill: var(--color-pink-100);
-}
-
-.scanner-cat-tail {
-    fill: none;
-    stroke: var(--color-rose-600);
-    stroke-linecap: round;
-    stroke-width: 13;
-    animation: scanner-cat-tail-wag 3200ms var(--ease-standard) infinite;
-    transform-box: fill-box;
-    transform-origin: 16% 92%;
-}
-
-.scanner-cat-face-mark,
-.scanner-cat-whisker {
-    fill: none;
-    stroke: var(--color-rose-600);
-    stroke-linecap: round;
-    stroke-width: 2.25;
-    opacity: 0.76;
-}
-
-.scanner-cat-eye,
-.scanner-cat-nose {
-    fill: var(--color-rose-700);
-}
-
-.scanner-cat-eyes {
-    animation: scanner-cat-blink 6200ms var(--ease-standard) infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-.scanner-cat-heart {
-    fill: var(--color-pink-500);
-    filter: drop-shadow(0 0.4rem 0.9rem rgb(255 111 174 / 28%));
-}
-
-.scanner-cat-shadow {
-    display: block;
-    width: 62%;
-    height: 0.8rem;
-    margin: -0.55rem auto 0;
-    border-radius: var(--radius-circle);
-    background: rgb(143 47 87 / 10%);
-    filter: blur(0.15rem);
-    animation: scanner-cat-shadow 3600ms var(--ease-standard) infinite;
-}
-
 .scanner-story {
     position: relative;
     z-index: var(--z-raised);
     display: grid;
     align-content: center;
     justify-items: center;
-    min-height: min(48rem, 86svh);
-    padding-block: var(--space-12);
+    min-height: min(46rem, 84svh);
+    padding-block: clamp(var(--space-16), 14vw, var(--space-24));
     text-align: center;
+    animation: scanner-section-reveal 760ms var(--ease-standard) both;
 }
 
 .scanner-story-eyebrow {
@@ -272,7 +199,6 @@ body {
     color: var(--color-accent-strong);
     font-size: var(--text-sm);
     font-weight: var(--font-weight-semibold);
-    text-decoration: none;
 }
 
 .scanner-story-cue span:last-child {
@@ -372,10 +298,11 @@ body {
     z-index: var(--z-raised);
     display: grid;
     justify-items: center;
-    gap: var(--space-4);
-    min-height: min(48rem, 86svh);
+    gap: clamp(var(--space-4), 4vw, var(--space-6));
+    min-height: min(54rem, 92svh);
     padding-block: clamp(var(--space-12), 12vw, var(--space-20));
     text-align: center;
+    animation: scanner-section-reveal 760ms var(--ease-standard) 120ms both;
 }
 
 .scanner-about::before {
@@ -407,16 +334,18 @@ body {
 
 .scanner-about-frame {
     position: relative;
-    width: min(100%, 20rem);
-    margin: var(--space-4) 0 0;
-    padding: clamp(var(--space-3), 4vw, var(--space-5));
+    width: min(100%, 23rem);
+    margin: var(--space-5) 0 0;
+    padding: clamp(var(--space-4), 5vw, var(--space-6));
     border: 0.0625rem solid rgb(217 79 134 / 14%);
     border-radius: var(--radius-xl);
     background:
+        radial-gradient(circle at 16% 12%, rgb(255 255 255 / 86%), transparent 34%),
         linear-gradient(var(--color-white), var(--color-white)) padding-box,
         linear-gradient(135deg, rgb(255 148 194 / 42%), rgb(230 216 255 / 54%)) border-box;
     box-shadow: var(--shadow-lg);
     transform: rotate(-1.2deg);
+    transition: transform var(--transition-soft), box-shadow var(--transition-soft);
 }
 
 .scanner-about-frame::after {
@@ -439,6 +368,13 @@ body {
         radial-gradient(circle at 32% 24%, var(--color-white), transparent 28%),
         linear-gradient(135deg, var(--color-pink-100), var(--color-lavender-100));
     box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .scanner-about-frame:hover {
+        transform: rotate(-0.35deg) translateY(-0.25rem);
+        box-shadow: var(--shadow-glow), var(--shadow-lg);
+    }
 }
 
 .scanner-photo-tape {
@@ -466,14 +402,99 @@ body {
 }
 
 .scanner-about-copy {
-    min-height: 3.5rem;
+    min-height: 4.5rem;
     max-width: 36rem;
     margin-top: var(--space-2);
     padding-inline: var(--space-2);
 }
 
-.scanner-about-cue {
-    margin-top: var(--space-4);
+.scanner-memories {
+    position: relative;
+    z-index: var(--z-raised);
+    padding-block: clamp(var(--space-10), 10vw, var(--space-16));
+    animation: scanner-section-reveal 760ms var(--ease-standard) 220ms both;
+}
+
+.scanner-memories-card {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: clamp(var(--space-6), 7vw, var(--space-10));
+    overflow: visible;
+    text-align: center;
+}
+
+.scanner-memories-card::before,
+.scanner-memories-card::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.scanner-memories-card::before {
+    top: -0.8rem;
+    right: 12%;
+    width: clamp(1.25rem, 4vw, 1.8rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow:
+        0 -0.52rem 0 var(--color-pink-200),
+        0.52rem 0 0 var(--color-lavender-200),
+        0 0.52rem 0 var(--color-pink-200),
+        -0.52rem 0 0 var(--color-lavender-200);
+    opacity: 0.78;
+}
+
+.scanner-memories-card::after {
+    bottom: -0.45rem;
+    left: 10%;
+    width: min(30vw, 8rem);
+    height: 0.125rem;
+    background: repeating-linear-gradient(90deg, rgb(185 61 112 / 28%) 0 0.45rem, transparent 0.45rem 0.8rem);
+    transform: rotate(3deg);
+}
+
+.scanner-memories-tape {
+    position: absolute;
+    top: -0.7rem;
+    width: 4.75rem;
+    height: 1.15rem;
+    border: 0.0625rem solid rgb(217 79 134 / 10%);
+    border-radius: var(--radius-xs);
+    background:
+        repeating-linear-gradient(135deg, rgb(255 255 255 / 26%) 0 0.35rem, transparent 0.35rem 0.7rem),
+        rgb(255 220 202 / 68%);
+    box-shadow: var(--shadow-xs);
+}
+
+.scanner-memories-tape-left {
+    left: 12%;
+    transform: rotate(-8deg);
+}
+
+.scanner-memories-tape-right {
+    right: 12%;
+    transform: rotate(7deg);
+}
+
+.scanner-memories-eyebrow {
+    color: var(--color-accent-strong);
+}
+
+.scanner-memories-copy {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--color-text-soft);
+    font-size: clamp(var(--text-base), 4vw, var(--text-md));
+    line-height: var(--line-height-body);
+}
+
+.scanner-memories-note {
+    max-width: 28rem;
 }
 
 .scanner-content {
@@ -483,8 +504,10 @@ body {
     align-content: center;
     justify-items: center;
     gap: clamp(var(--space-3), 4vw, var(--space-4));
-    padding-block: var(--space-5);
+    padding-block: clamp(var(--space-10), 10vw, var(--space-16));
     text-align: center;
+    scroll-margin-top: var(--space-8);
+    animation: scanner-section-reveal 760ms var(--ease-standard) 320ms both;
 }
 
 .scanner-eyebrow {
@@ -646,6 +669,10 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
+.scanner-content > .scanner-progress {
+    margin-block: var(--space-2);
+}
+
 .scanner-progress-label {
     color: var(--color-accent-strong);
 }
@@ -727,6 +754,13 @@ body {
 
 .scanner-note {
     max-width: 22rem;
+}
+
+.scanner-footer {
+    position: relative;
+    z-index: var(--z-raised);
+    padding-block: var(--space-10) var(--space-2);
+    text-align: center;
 }
 
 .scanner-decorations {
@@ -819,6 +853,66 @@ body {
     animation-delay: 1800ms;
 }
 
+.scanner-butterfly {
+    position: absolute;
+    width: clamp(1.1rem, 4.5vw, 1.9rem);
+    aspect-ratio: 1.22;
+    opacity: 0.58;
+    filter: drop-shadow(0 0.45rem 0.65rem rgb(143 47 87 / 10%));
+    animation: scanner-butterfly-drift 7600ms var(--ease-standard) infinite;
+    will-change: transform;
+}
+
+.scanner-butterfly::before,
+.scanner-butterfly::after {
+    position: absolute;
+    top: 10%;
+    width: 54%;
+    height: 76%;
+    content: "";
+    border-radius: 68% 42% 68% 42%;
+    background:
+        radial-gradient(circle at 50% 32%, var(--color-white) 0 14%, transparent 16%),
+        linear-gradient(135deg, var(--color-pink-300), var(--color-lavender-200));
+}
+
+.scanner-butterfly::before {
+    right: 48%;
+    transform: rotate(-24deg);
+    transform-origin: right center;
+}
+
+.scanner-butterfly::after {
+    left: 48%;
+    transform: rotate(24deg) scaleX(-1);
+    transform-origin: left center;
+}
+
+.scanner-butterfly-one {
+    top: 25%;
+    right: 9%;
+}
+
+.scanner-butterfly-two {
+    top: 48%;
+    left: 7%;
+    width: clamp(0.9rem, 3.7vw, 1.45rem);
+    animation-delay: 1200ms;
+}
+
+.scanner-butterfly-three {
+    right: 14%;
+    bottom: 26%;
+    animation-delay: 2400ms;
+}
+
+.scanner-butterfly-four {
+    bottom: 8%;
+    left: 16%;
+    width: clamp(0.85rem, 3.4vw, 1.35rem);
+    animation-delay: 3600ms;
+}
+
 @keyframes scanner-ambient-glow {
     from {
         transform: translate3d(-3%, -2%, 0) scale(0.95);
@@ -880,58 +974,6 @@ body {
     }
 }
 
-@keyframes scanner-cat-breathe {
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-0.2rem) scale(1.018);
-    }
-}
-
-@keyframes scanner-cat-shadow {
-    0%,
-    100% {
-        opacity: 0.8;
-        transform: scaleX(1);
-    }
-
-    50% {
-        opacity: 0.58;
-        transform: scaleX(0.9);
-    }
-}
-
-@keyframes scanner-cat-blink {
-    0%,
-    42%,
-    46%,
-    100% {
-        transform: scaleY(1);
-    }
-
-    44% {
-        transform: scaleY(0.08);
-    }
-}
-
-@keyframes scanner-cat-tail-wag {
-    0%,
-    100% {
-        transform: rotate(0deg);
-    }
-
-    35% {
-        transform: rotate(4deg);
-    }
-
-    65% {
-        transform: rotate(-3deg);
-    }
-}
-
 @keyframes scanner-story-cue {
     0%,
     100% {
@@ -942,6 +984,33 @@ body {
     50% {
         opacity: 1;
         transform: translateY(var(--space-1)) rotate(45deg);
+    }
+}
+
+@keyframes scanner-section-reveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, var(--space-5), 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes scanner-butterfly-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(-6deg);
+    }
+
+    35% {
+        transform: translate3d(0.7rem, -1rem, 0) rotate(8deg);
+    }
+
+    70% {
+        transform: translate3d(-0.45rem, 0.65rem, 0) rotate(-12deg);
     }
 }
 
@@ -1165,18 +1234,13 @@ body {
         margin-top: var(--space-6);
     }
 
-    .scanner-cat-card {
-        width: min(30vw, 15rem);
-        margin-bottom: var(--space-6);
-    }
-
     .scanner-about {
         min-height: min(50rem, 86svh);
         padding-block: var(--space-20);
     }
 
     .scanner-about-frame {
-        width: min(100%, 22rem);
+        width: min(100%, 25rem);
         margin-top: var(--space-5);
     }
 
@@ -1194,18 +1258,23 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body {
+        scroll-behavior: auto;
+    }
+
     .scanner-hub::before,
     .scanner-background,
     .scanner-story-float,
     .scanner-scrap,
-    .scanner-cat,
-    .scanner-cat-tail,
-    .scanner-cat-eyes,
-    .scanner-cat-shadow,
     .scanner-story-cue span:last-child,
+    .scanner-story,
+    .scanner-about,
+    .scanner-memories,
+    .scanner-content,
     .scanner-frame,
     .scanner-scan-line,
     .scanner-decoration,
+    .scanner-butterfly,
     .scanner-spinner,
     .scanner-success-icon,
     .scanner-error-icon,

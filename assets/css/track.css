@@ -64,7 +64,7 @@ body {
 }
 
 .track-page-back::before {
-    content: "←";
+    content: "\2190";
     font-size: var(--text-lg);
     line-height: 1;
 }
@@ -141,6 +141,368 @@ body {
     clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
     box-shadow: var(--shadow-glow);
     animation: track-page-sparkle-twinkle 3.8s var(--ease-standard) infinite;
+}
+
+.track-page-decorations::before {
+    position: absolute;
+    inset: 12% auto auto 6%;
+    width: clamp(2rem, 8vw, 4rem);
+    aspect-ratio: 1;
+    content: "";
+    opacity: 0.36;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+}
+
+.memory-companion {
+    position: absolute;
+    inset: auto 50% 7% auto;
+    z-index: calc(var(--z-raised) - 1);
+    width: min(76vw, 22rem);
+    max-height: 44svh;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(50%, var(--space-8), 0) scale(0.94);
+    transition:
+        opacity 680ms var(--ease-standard),
+        transform 680ms var(--ease-standard),
+        filter 680ms var(--ease-standard);
+    will-change: transform, opacity;
+    filter: drop-shadow(0 1.2rem 2.2rem rgb(143 47 87 / 12%));
+}
+
+.memory-companion.is-active {
+    opacity: 0.92;
+    transform: translate3d(50%, 0, 0) scale(1);
+}
+
+.memory-companion.is-paused {
+    opacity: 0.56;
+    filter: drop-shadow(0 0.8rem 1.4rem rgb(143 47 87 / 8%));
+}
+
+.memory-companion.is-ending {
+    opacity: 0;
+    transform: translate3d(50%, calc(var(--space-5) * -1), 0) scale(0.98);
+}
+
+.memory-companion path,
+.memory-companion circle,
+.memory-companion rect {
+    vector-effect: non-scaling-stroke;
+}
+
+.mc-particle,
+.mc-star {
+    fill: var(--color-white);
+    opacity: 0.78;
+    animation: memory-companion-twinkle 2400ms var(--ease-standard) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.mc-star {
+    transform: scale(var(--mc-scale, 1));
+}
+
+.mc-particle:nth-child(2n),
+.mc-star:nth-child(2n) {
+    animation-delay: 420ms;
+}
+
+.mc-particle:nth-child(3n),
+.mc-star:nth-child(3n) {
+    animation-delay: 880ms;
+}
+
+.memory-companion-moon .mc-moon circle:first-child {
+    fill: #fffdf4;
+    stroke: rgb(185 61 112 / 16%);
+    stroke-width: 1.5;
+}
+
+.memory-companion-moon .mc-moon circle:last-child {
+    fill: var(--color-pink-100);
+}
+
+.memory-companion-moon .mc-silver {
+    fill: rgb(255 255 255 / 86%);
+}
+
+.memory-companion-rose .mc-rose path {
+    fill: rgb(217 79 134 / 28%);
+    stroke: var(--color-rose-600);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.memory-companion-rose .mc-rose path:last-child {
+    fill: none;
+    stroke: rgb(86 201 149 / 56%);
+}
+
+.memory-companion-rose .mc-gold,
+.memory-companion-rose .mc-petal {
+    fill: rgb(255 220 202 / 86%);
+}
+
+.mc-petal {
+    animation: memory-companion-petal 5800ms var(--ease-standard) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.memory-companion-feather .mc-feather path {
+    fill: rgb(255 255 255 / 78%);
+    stroke: rgb(185 61 112 / 42%);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.memory-companion-feather .mc-feather path:not(:first-child),
+.memory-companion-blossom .mc-mist path,
+.memory-companion-crystal .mc-reflections path,
+.memory-companion-sunrise .mc-birds path,
+.memory-companion-constellation .mc-shooting-stars path {
+    fill: none;
+}
+
+.memory-companion-feather .mc-light {
+    fill: rgb(255 255 255 / 82%);
+}
+
+.memory-companion-blossom .mc-mist path {
+    stroke: rgb(255 255 255 / 58%);
+    stroke-linecap: round;
+    stroke-width: 8;
+}
+
+.memory-companion-blossom .mc-petal {
+    fill: rgb(255 189 217 / 82%);
+    stroke: rgb(217 79 134 / 22%);
+    stroke-width: 1.4;
+}
+
+.memory-companion-crystal .mc-crystal path {
+    fill: rgb(243 236 255 / 68%);
+    stroke: rgb(185 61 112 / 32%);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.memory-companion-crystal .mc-crystal path:not(:first-child),
+.memory-companion-crystal .mc-reflections path {
+    fill: none;
+}
+
+.memory-companion-crystal .mc-reflections path {
+    stroke: rgb(255 255 255 / 78%);
+    stroke-linecap: round;
+    stroke-width: 3;
+    animation: memory-companion-shimmer 2600ms var(--ease-standard) infinite;
+}
+
+.memory-companion-sunrise .mc-sunrise path:first-child {
+    fill: rgb(255 220 202 / 78%);
+    stroke: rgb(217 79 134 / 20%);
+    stroke-width: 1.5;
+}
+
+.memory-companion-sunrise .mc-sunrise path:not(:first-child),
+.memory-companion-sunrise .mc-birds path {
+    fill: none;
+    stroke: rgb(185 61 112 / 38%);
+    stroke-linecap: round;
+    stroke-width: 3;
+}
+
+.memory-companion-butterflies .mc-butterfly path,
+.memory-companion-finale .mc-butterfly path {
+    fill: rgb(230 216 255 / 72%);
+    stroke: rgb(185 61 112 / 22%);
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.mc-butterfly path:first-child,
+.mc-butterfly path:nth-child(2) {
+    animation: memory-companion-butterfly-wing 3200ms var(--ease-standard) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.mc-butterfly path:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.memory-companion-butterflies .mc-flowers circle,
+.memory-companion-finale .mc-finale-flower {
+    fill: rgb(255 220 202 / 82%);
+}
+
+.memory-companion-film .mc-film rect,
+.memory-companion-film .mc-photos rect {
+    fill: rgb(255 255 255 / 64%);
+    stroke: rgb(185 61 112 / 30%);
+    stroke-width: 2;
+}
+
+.memory-companion-film .mc-film path {
+    fill: none;
+    stroke: rgb(185 61 112 / 34%);
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.memory-companion-film .mc-photos {
+    animation: memory-companion-photo 6200ms var(--ease-standard) infinite;
+}
+
+.memory-companion-constellation .mc-constellation path,
+.memory-companion-constellation .mc-shooting-stars path {
+    fill: none;
+    stroke: rgb(255 255 255 / 74%);
+    stroke-linecap: round;
+    stroke-width: 2.2;
+}
+
+.memory-companion-constellation .mc-constellation circle {
+    fill: var(--color-white);
+    filter: drop-shadow(0 0 0.5rem rgb(255 111 174 / 38%));
+}
+
+.memory-companion-letter .mc-letter rect,
+.memory-companion-notebook .mc-notebook rect {
+    fill: rgb(255 255 255 / 68%);
+    stroke: rgb(185 61 112 / 26%);
+    stroke-width: 2;
+}
+
+.memory-companion-letter .mc-letter path,
+.memory-companion-notebook .mc-notebook path,
+.memory-companion-notebook .mc-pen path {
+    fill: none;
+    stroke: rgb(185 61 112 / 42%);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.memory-companion-letter .mc-ink circle,
+.memory-companion-notebook .mc-pen path:first-child,
+.memory-companion-notebook .mc-pen path:nth-child(2) {
+    fill: rgb(185 61 112 / 34%);
+}
+
+.memory-companion-finale .mc-finale-moon {
+    fill: rgb(255 253 244 / 86%);
+}
+
+.memory-companion-finale .mc-finale-rose {
+    fill: rgb(217 79 134 / 32%);
+    stroke: rgb(185 61 112 / 28%);
+    stroke-width: 1.5;
+}
+
+.memory-companion-finale .mc-finale-feather {
+    fill: rgb(255 255 255 / 56%);
+    stroke: rgb(185 61 112 / 22%);
+    stroke-width: 1.5;
+}
+
+body[data-memory-theme="moonlight"] .track-page-decorations::before {
+    border-radius: var(--radius-circle);
+    background: var(--color-white);
+    box-shadow: -0.75rem 0 0 var(--color-pink-100), var(--shadow-glow);
+    animation: track-page-moon-drift 6s var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="butterfly"] .track-page-decorations::before,
+body[data-memory-theme="butterflies"] .track-page-decorations::before {
+    background: var(--color-lavender-200);
+    border-radius: 70% 30% 70% 30%;
+    box-shadow: 1rem 0 0 var(--color-pink-300);
+    transform: rotate(28deg);
+    animation: track-page-butterfly-float 4.8s var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="vintage-paper"] .track-page::after,
+body[data-memory-theme="handwritten"] .track-page::after {
+    position: absolute;
+    right: 8%;
+    bottom: 10%;
+    z-index: var(--z-base);
+    width: min(34vw, 9rem);
+    height: min(22vw, 5.5rem);
+    content: "";
+    border: 0.0625rem solid rgb(185 61 112 / 14%);
+    border-radius: var(--radius-md);
+    background:
+        repeating-linear-gradient(0deg, transparent 0 0.85rem, rgb(185 61 112 / 9%) 0.85rem 0.9rem),
+        rgb(255 255 255 / 42%);
+    box-shadow: var(--shadow-xs);
+    transform: rotate(-7deg);
+    pointer-events: none;
+}
+
+body[data-memory-theme="floral-border"] .track-page-decorations::before {
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow:
+        0 -0.65rem 0 var(--color-pink-200),
+        0.65rem 0 0 var(--color-lavender-200),
+        0 0.65rem 0 var(--color-pink-200),
+        -0.65rem 0 0 var(--color-lavender-200);
+    animation: track-page-decoration-float 5s var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="stars"] .track-page-decorations::before,
+body[data-memory-theme="retro-stars"] .track-page-decorations::before,
+body[data-memory-theme="sparkles"] .track-page-decorations::before {
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow:
+        2.8rem 1.4rem 0 -0.4rem var(--color-peach-200),
+        -1.6rem 3rem 0 -0.45rem var(--color-lavender-200),
+        var(--shadow-glow);
+    animation: track-page-sparkle-twinkle 3.4s var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="soft-clouds"] .track-page-decorations::before {
+    width: clamp(3.25rem, 12vw, 5rem);
+    aspect-ratio: 2.2;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    box-shadow:
+        1rem -0.65rem 0 -0.15rem var(--color-white),
+        2rem 0 0 -0.25rem var(--color-white),
+        var(--shadow-xs);
+    animation: track-page-decoration-float 6s var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="envelope"] .track-page-decorations::before {
+    width: clamp(3rem, 11vw, 5rem);
+    aspect-ratio: 1.55;
+    border: 0.125rem solid rgb(185 61 112 / 24%);
+    border-radius: var(--radius-sm);
+    background:
+        linear-gradient(35deg, transparent 49%, rgb(185 61 112 / 18%) 50%, transparent 51%),
+        linear-gradient(-35deg, transparent 49%, rgb(185 61 112 / 18%) 50%, transparent 51%),
+        rgb(255 255 255 / 56%);
+    box-shadow: var(--shadow-xs);
+    transform: rotate(8deg);
+}
+
+body[data-memory-theme="golden-light"] .track-page-decorations::before {
+    border-radius: var(--radius-circle);
+    background: var(--color-peach-200);
+    box-shadow: 0 0 3rem rgb(255 220 202 / 78%), var(--shadow-glow);
+    animation: track-page-glow-breathe 4.8s var(--ease-standard) infinite;
 }
 
 .track-page-decoration-heart {
@@ -259,6 +621,100 @@ body {
     }
 }
 
+@keyframes track-page-moon-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(0.35rem, -0.55rem, 0);
+    }
+}
+
+@keyframes track-page-butterfly-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(24deg) scale(1);
+    }
+
+    50% {
+        transform: translate3d(0.45rem, -0.75rem, 0) rotate(34deg) scale(1.06);
+    }
+}
+
+@keyframes track-page-glow-breathe {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 0.58;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes memory-companion-twinkle {
+    0%,
+    100% {
+        opacity: 0.34;
+        transform: scale(calc(var(--mc-scale, 1) * 0.8));
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(calc(var(--mc-scale, 1) * 1.12));
+    }
+}
+
+@keyframes memory-companion-petal {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(0.7rem, 1.1rem, 0) rotate(14deg);
+    }
+}
+
+@keyframes memory-companion-shimmer {
+    0%,
+    100% {
+        opacity: 0.32;
+        transform: translate3d(-0.25rem, 0, 0);
+    }
+
+    50% {
+        opacity: 0.92;
+        transform: translate3d(0.35rem, -0.15rem, 0);
+    }
+}
+
+@keyframes memory-companion-butterfly-wing {
+    0%,
+    100% {
+        transform: scaleX(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scaleX(0.88) rotate(3deg);
+    }
+}
+
+@keyframes memory-companion-photo {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(0.35rem, -0.5rem, 0) rotate(3deg);
+    }
+}
+
 @media (min-width: 48rem) {
     .track-page {
         padding-block:
@@ -278,14 +734,38 @@ body {
     .track-page .music-player-artwork-wrap {
         width: min(100%, 22rem);
     }
+
+    .memory-companion {
+        inset: 17% 6% auto auto;
+        width: min(27vw, 20rem);
+        transform: translate3d(var(--space-6), var(--space-4), 0) scale(0.94);
+    }
+
+    .memory-companion.is-active {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .memory-companion.is-ending {
+        transform: translate3d(var(--space-4), calc(var(--space-4) * -1), 0) scale(0.98);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .track-page-background,
     .track-page::before,
     .track-page-decoration,
+    .track-page-decorations::before,
     .track-page-decorations::after,
-    .track-page .music-player-artwork {
+    .track-page .music-player-artwork,
+    .memory-companion,
+    .memory-companion *,
+    .memory-companion .mc-main,
+    .memory-companion .mc-support {
         animation: none;
+        transition-duration: 1ms;
+    }
+
+    .memory-companion.is-active {
+        opacity: 0.62;
     }
 }

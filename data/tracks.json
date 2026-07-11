@@ -6,7 +6,17 @@
     "coverImage": "assets/images/covers/1.jpg",
     "audioFile": "assets/audio/ashika-normalized/1.mp3",
     "type": "song",
-    "theme": "rose"
+    "theme": "rose",
+    "memoryTheme": "moonlight",
+    "aboutSong": "Placeholder: describe the meaning of this song, the emotions carried by its lyrics, and any gentle cultural or poetic context that makes it special.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Ghazal / Romantic"
+    }
   },
   {
     "id": 2,
@@ -15,7 +25,17 @@
     "coverImage": "assets/images/covers/2.jpg",
     "audioFile": "assets/audio/ashika-normalized/2.mp3",
     "type": "song",
-    "theme": "blush"
+    "theme": "blush",
+    "memoryTheme": "butterfly",
+    "aboutSong": "Placeholder: describe the emotional weight of this song, its lyrical mood, and the dramatic feeling behind the melody.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Romantic"
+    }
   },
   {
     "id": 3,
@@ -24,7 +44,17 @@
     "coverImage": "assets/images/covers/3.jpg",
     "audioFile": "assets/audio/ashika-normalized/3.mp3",
     "type": "song",
-    "theme": "lavender"
+    "theme": "lavender",
+    "memoryTheme": "vintage-paper",
+    "aboutSong": "Placeholder: describe the song's tenderness, the emotions behind its words, and the timeless quality that gives it a vintage warmth.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Ghazal / Classic"
+    }
   },
   {
     "id": 4,
@@ -33,7 +63,17 @@
     "coverImage": "assets/images/covers/4.jpg",
     "audioFile": "assets/audio/ashika-normalized/4.mp3",
     "type": "song",
-    "theme": "peach"
+    "theme": "peach",
+    "memoryTheme": "floral-border",
+    "aboutSong": "Placeholder: describe the longing in this song, the delicacy of its lyrics, and why it feels emotionally enduring.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Classic"
+    }
   },
   {
     "id": 5,
@@ -42,7 +82,17 @@
     "coverImage": "assets/images/covers/5.jpg",
     "audioFile": "assets/audio/ashika-normalized/5.mp3",
     "type": "song",
-    "theme": "rose"
+    "theme": "rose",
+    "memoryTheme": "stars",
+    "aboutSong": "Placeholder: describe the gentle devotion in this song, its emotional sincerity, and the graceful character of its composition.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Classic"
+    }
   },
   {
     "id": 6,
@@ -51,7 +101,17 @@
     "coverImage": "assets/images/covers/6.jpg",
     "audioFile": "assets/audio/ashika-normalized/6.mp3",
     "type": "song",
-    "theme": "blush"
+    "theme": "blush",
+    "memoryTheme": "sparkles",
+    "aboutSong": "Placeholder: describe the song's emotional promise, the feeling behind its lyrics, and the atmosphere it creates.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Romantic"
+    }
   },
   {
     "id": 7,
@@ -60,7 +120,17 @@
     "coverImage": "assets/images/covers/7.jpg",
     "audioFile": "assets/audio/ashika-normalized/7.mp3",
     "type": "song",
-    "theme": "lavender"
+    "theme": "lavender",
+    "memoryTheme": "butterflies",
+    "aboutSong": "Placeholder: describe the soulful emotion of this song, its lyrical intimacy, and the way its melody feels delicate and expressive.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Soulful"
+    }
   },
   {
     "id": 8,
@@ -69,7 +139,17 @@
     "coverImage": "assets/images/covers/8.jpg",
     "audioFile": "assets/audio/ashika-normalized/8.mp3",
     "type": "song",
-    "theme": "peach"
+    "theme": "peach",
+    "memoryTheme": "retro-stars",
+    "aboutSong": "Placeholder: describe the bittersweet storytelling in this song, its classic cinematic mood, and the emotions hidden in its melody.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Retro"
+    }
   },
   {
     "id": 9,
@@ -78,7 +158,17 @@
     "coverImage": "assets/images/covers/9.jpg",
     "audioFile": "assets/audio/ashika-normalized/9.mp3",
     "type": "song",
-    "theme": "rose"
+    "theme": "rose",
+    "memoryTheme": "soft-clouds",
+    "aboutSong": "Placeholder: describe the gentle compassion of this song, the emotions carried by its lyrics, and the calm feeling it leaves behind.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Hindi Film / Classic"
+    }
   },
   {
     "id": 10,
@@ -87,7 +177,17 @@
     "coverImage": "assets/images/covers/10.jpg",
     "audioFile": "assets/audio/ashika-normalized/10.mp3",
     "type": "song",
-    "theme": "blush"
+    "theme": "blush",
+    "memoryTheme": "envelope",
+    "aboutSong": "Placeholder: describe the letter-like intimacy of this song, the emotions behind its words, and the personal warmth suggested by its theme.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Indie / Romantic"
+    }
   },
   {
     "id": 11,
@@ -96,7 +196,17 @@
     "coverImage": "assets/images/covers/11.jpg",
     "audioFile": "assets/audio/ashika-normalized/11.mp3",
     "type": "poem",
-    "theme": "lavender"
+    "theme": "lavender",
+    "memoryTheme": "handwritten",
+    "aboutSong": "Placeholder: describe the poem's central feeling, the emotional imagery in its words, and the quiet mood it creates.",
+    "credits": {
+      "originalSinger": "Not applicable",
+      "composer": "Not applicable",
+      "lyricist": "To be added",
+      "filmAlbum": "Original poem",
+      "year": "To be added",
+      "genre": "Poem"
+    }
   },
   {
     "id": 12,
@@ -105,6 +215,16 @@
     "coverImage": "assets/images/covers/12.jpg",
     "audioFile": "assets/audio/shryesh-normalized/12.mp3",
     "type": "special",
-    "theme": "peach"
+    "theme": "peach",
+    "memoryTheme": "golden-light",
+    "aboutSong": "Placeholder: describe the meaning of this special track, the emotions behind its lyrics, and the atmosphere the song is meant to carry.",
+    "credits": {
+      "originalSinger": "To be added",
+      "composer": "To be added",
+      "lyricist": "To be added",
+      "filmAlbum": "To be added",
+      "year": "To be added",
+      "genre": "Special"
+    }
   }
 ]

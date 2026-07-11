@@ -1,3 +1,11 @@
+import {
+    areCoreMemoriesUnlocked,
+    getUnlockedMemories,
+    isFinalGiftUnlocked,
+    progressionRoutes,
+    saveUnlockedMemory,
+} from "../../js/progression.js";
+
 const cameraButton = document.querySelector("[data-camera-button]");
 const scannerFrame = document.querySelector(".scanner-frame");
 const video = document.querySelector("[data-scanner-video]");
@@ -64,22 +72,6 @@ const updateCameraButton = (isScanning) => {
     setButtonContent(isScanning ? "Stop Scanning" : "Open Camera", isScanning ? "scanner-stop-icon" : "scanner-camera-icon");
 };
 
-const getUnlockedMemories = () => {
-    try {
-        const storedMemories = JSON.parse(localStorage.getItem(unlockedMemoriesKey) ?? "[]");
-
-        if (!Array.isArray(storedMemories)) {
-            return [];
-        }
-
-        return storedMemories
-            .map((id) => Number(id))
-            .filter((id, index, memories) => id >= 1 && id <= totalMemories && memories.indexOf(id) === index);
-    } catch {
-        return [];
-    }
-};
-
 const renderUnlockedProgress = () => {
     if (!unlockedCount) {
         return;
@@ -96,31 +88,6 @@ const playUnlockProgressAnimation = () => {
     progressCard.classList.remove("has-new-unlock");
     void progressCard.offsetWidth;
     progressCard.classList.add("has-new-unlock");
-};
-
-const saveUnlockedMemory = (trackId) => {
-    const id = Number(trackId);
-
-    if (!Number.isInteger(id) || id < 1 || id > totalMemories) {
-        return false;
-    }
-
-    const memories = getUnlockedMemories();
-
-    if (memories.includes(id)) {
-        renderUnlockedProgress();
-        return false;
-    }
-
-    try {
-        localStorage.setItem(unlockedMemoriesKey, JSON.stringify([...memories, id].sort((a, b) => a - b)));
-        renderUnlockedProgress();
-        playUnlockProgressAnimation();
-        return true;
-    } catch {
-        renderUnlockedProgress();
-        return false;
-    }
 };
 
 const parseQrData = (data) => {
@@ -157,6 +124,8 @@ const parseQrData = (data) => {
 };
 
 const destinationUrl = (route) => new URL(route, window.location.href).href;
+
+const getRouteTrackId = (route) => Number(route.match(/^qr\/(\d+)\//)?.[1]);
 
 const clearFrameRequest = () => {
     if (frameRequest) {
@@ -241,7 +210,9 @@ const showInvalidMemory = (message) => {
 const unlockMemory = (route) => {
     handlingScan = true;
     const target = destinationUrl(route);
-    const trackId = route.match(/^qr\/(\d+)\//)?.[1];
+    const trackId = getRouteTrackId(route);
+    const isFinalMemory = trackId === 12;
+    const shouldOpenCelebration = isFinalMemory && !isFinalGiftUnlocked() && areCoreMemoriesUnlocked();
 
     stopScanning({ restoreCopy: false });
     scannerFrame?.classList.add("is-success");
@@ -255,13 +226,23 @@ const unlockMemory = (route) => {
         intro.textContent = "Opening this little piece of your story...";
     }
 
-    setCameraStatus("Memory found. Opening now.");
+    setCameraStatus(shouldOpenCelebration ? "All memories found. Opening the gift." : "Memory found. Opening now.");
     if (cameraButton) {
         cameraButton.disabled = true;
     }
 
-    if (trackId) {
-        const isNewUnlock = saveUnlockedMemory(trackId);
+    if (trackId && !shouldOpenCelebration && (!isFinalMemory || isFinalGiftUnlocked())) {
+        let isNewUnlock = false;
+
+        try {
+            isNewUnlock = saveUnlockedMemory(trackId);
+            renderUnlockedProgress();
+            if (isNewUnlock) {
+                playUnlockProgressAnimation();
+            }
+        } catch {
+            renderUnlockedProgress();
+        }
 
         try {
             sessionStorage.setItem(scannerUnlockKey, JSON.stringify({
@@ -277,10 +258,14 @@ const unlockMemory = (route) => {
         }
     }
 
-    void fetch(target, { cache: "force-cache" }).catch(() => undefined);
+    const nextTarget = shouldOpenCelebration
+        ? destinationUrl(progressionRoutes.celebrationFromRoot)
+        : target;
+
+    void fetch(nextTarget, { cache: "force-cache" }).catch(() => undefined);
 
     window.setTimeout(() => {
-        window.location.assign(target);
+        window.location.assign(nextTarget);
     }, 900);
 };
 
@@ -303,7 +288,13 @@ const processFrame = () => {
             const route = parseQrData(decoded.data);
 
             if (route) {
-                unlockMemory(route);
+                const trackId = getRouteTrackId(route);
+
+                if (trackId === 12 && !isFinalGiftUnlocked() && !areCoreMemoriesUnlocked()) {
+                    showInvalidMemory("The final gift opens after the first eleven memories.");
+                } else {
+                    unlockMemory(route);
+                }
             } else {
                 showInvalidMemory("Invalid memory. Keep scanning to find one from this magazine.");
             }

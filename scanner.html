@@ -4,7 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scan a Memory | For Ashika</title>
+    <title>Scan Memories • For Ashika</title>
+    <meta name="description" content="Scan the magazine QR codes to unlock each memory.">
+    <meta name="theme-color" content="#ff6fae">
+    <meta property="og:title" content="Scan Memories • For Ashika">
+    <meta property="og:description" content="Scan the magazine QR codes to unlock each memory.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://forashika.love/scanner.html">
+    <meta property="og:image" content="https://forashika.love/apple-touch-icon.png">
+    <meta property="og:site_name" content="For Ashika">
+    <meta name="application-name" content="For Ashika">
+    <meta name="apple-mobile-web-app-title" content="For Ashika">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
@@ -22,6 +39,10 @@
             <span class="scanner-decoration scanner-decoration-sparkle"></span>
             <span class="scanner-decoration scanner-decoration-cloud"></span>
             <span class="scanner-decoration scanner-decoration-star"></span>
+            <span class="scanner-butterfly scanner-butterfly-one"></span>
+            <span class="scanner-butterfly scanner-butterfly-two"></span>
+            <span class="scanner-butterfly scanner-butterfly-three"></span>
+            <span class="scanner-butterfly scanner-butterfly-four"></span>
         </div>
 
         <section class="scanner-story container container-md" aria-labelledby="scanner-story-title">
@@ -33,43 +54,19 @@
                 <span class="scanner-scrap scanner-scrap-tape"></span>
             </div>
 
-            <div class="scanner-cat-card" aria-hidden="true">
-                <svg class="scanner-cat" viewBox="0 0 180 150" role="img" focusable="false">
-                    <path class="scanner-cat-tail" d="M133 96 C164 90 166 48 140 44 C121 41 114 60 125 70 C134 78 147 67 141 58" />
-                    <path class="scanner-cat-body" d="M54 78 C57 51 78 34 105 39 C130 44 144 64 141 93 C138 121 118 135 91 132 C65 129 50 106 54 78Z" />
-                    <path class="scanner-cat-head" d="M40 60 C39 35 57 18 82 18 C105 18 123 35 123 59 C123 82 104 96 81 96 C57 96 41 82 40 60Z" />
-                    <path class="scanner-cat-ear scanner-cat-ear-left" d="M53 31 L61 6 L78 24Z" />
-                    <path class="scanner-cat-ear scanner-cat-ear-right" d="M100 24 L117 7 L112 34Z" />
-                    <path class="scanner-cat-face-mark" d="M68 73 C76 80 91 80 99 71" />
-                    <g class="scanner-cat-eyes">
-                        <ellipse class="scanner-cat-eye" cx="70" cy="57" rx="4.5" ry="6" />
-                        <ellipse class="scanner-cat-eye" cx="96" cy="57" rx="4.5" ry="6" />
-                    </g>
-                    <path class="scanner-cat-nose" d="M82 65 L87 65 L84.5 69Z" />
-                    <path class="scanner-cat-whisker" d="M62 66 H36" />
-                    <path class="scanner-cat-whisker" d="M64 72 L39 78" />
-                    <path class="scanner-cat-whisker" d="M103 66 H129" />
-                    <path class="scanner-cat-whisker" d="M101 72 L126 79" />
-                    <path class="scanner-cat-paw scanner-cat-paw-left" d="M69 126 C69 117 76 112 84 116 C90 119 91 129 84 134 C77 139 69 135 69 126Z" />
-                    <path class="scanner-cat-paw scanner-cat-paw-right" d="M105 127 C105 118 112 113 120 117 C126 121 126 131 119 135 C112 139 105 135 105 127Z" />
-                    <path class="scanner-cat-heart" d="M139 117 C134 111 124 114 124 123 C124 132 139 139 139 139 C139 139 154 132 154 123 C154 114 144 111 139 117Z" />
-                </svg>
-                <span class="scanner-cat-shadow"></span>
-            </div>
-
-            <p class="caption scanner-story-eyebrow">Before you scan</p>
-            <h1 id="scanner-story-title" class="heading-1 text-balance">This magazine holds twelve little memories.</h1>
+            <p class="caption scanner-story-eyebrow">Before the first memory</p>
+            <h1 id="scanner-story-title" class="heading-1 text-balance">A little journey is waiting inside your magazine.</h1>
 
             <div class="scanner-story-copy">
-                <p>Every QR code unlocks one of them.</p>
-                <p>Some are songs. Some are moments. Some are tiny surprises waiting quietly between the pages.</p>
-                <p>There is no order to follow. Take your time, scan when you feel like it, and enjoy each memory slowly.</p>
+                <p>This is not meant to be rushed.</p>
+                <p>Each page opens slowly, like a pressed flower tucked inside a letter.</p>
+                <p>When you are ready, scroll down and begin with the first memory that finds you.</p>
             </div>
 
-            <a class="scanner-story-cue" href="#memory-scanner" aria-label="Continue to the memory scanner">
-                <span>Begin when you are ready</span>
+            <div class="scanner-story-cue" aria-hidden="true">
+                <span>Scroll gently</span>
                 <span aria-hidden="true"></span>
-            </a>
+            </div>
         </section>
 
         <section class="scanner-about container container-md" aria-labelledby="scanner-about-title">
@@ -80,7 +77,7 @@
                 <span class="scanner-scrap scanner-scrap-doodle"></span>
             </div>
 
-            <p class="caption scanner-about-eyebrow">A tiny page about her</p>
+            <p class="caption scanner-about-eyebrow">The heart of the gift</p>
             <h2 id="scanner-about-title" class="heading-2 text-balance">About Ashika</h2>
 
             <figure class="scanner-about-frame">
@@ -90,17 +87,33 @@
             </figure>
 
             <p class="scanner-about-copy body-large text-muted"><!-- ABOUT_TEXT --></p>
+        </section>
 
-            <a class="scanner-story-cue scanner-about-cue" href="#memory-scanner" aria-label="Continue to the memory scanner">
-                <span>The memories are just below</span>
-                <span aria-hidden="true"></span>
-            </a>
+        <section class="scanner-memories container container-md" aria-labelledby="scanner-memories-title">
+            <div class="scanner-memories-card glass-card">
+                <span class="scanner-memories-tape scanner-memories-tape-left" aria-hidden="true"></span>
+                <span class="scanner-memories-tape scanner-memories-tape-right" aria-hidden="true"></span>
+                <p class="caption scanner-memories-eyebrow">Twelve memories</p>
+                <h2 id="scanner-memories-title" class="heading-2 text-balance">Every QR unlocks one quiet little chapter.</h2>
+                <div class="scanner-memories-copy">
+                    <p>Some memories are songs.</p>
+                    <p>Some are moments.</p>
+                    <p>Some are small surprises waiting between the pages.</p>
+                </div>
+                <p class="scanner-memories-note small text-muted">There is no required order. Open them slowly, one scan at a time.</p>
+            </div>
         </section>
 
         <section class="scanner-content container container-sm">
             <p class="caption scanner-eyebrow">A little magic is waiting</p>
             <h2 id="memory-scanner" class="heading-2 text-balance">Every page hides a memory.</h2>
             <p class="body-large text-muted scanner-intro">Scan the QR codes inside your magazine to unlock them.</p>
+
+            <section class="scanner-progress" aria-labelledby="scanner-progress-title">
+                <p id="scanner-progress-title" class="caption scanner-progress-label">Unlocked Memories</p>
+                <p class="scanner-progress-count" data-unlocked-count aria-live="polite">0 / 12</p>
+                <span class="scanner-progress-sparkle" aria-hidden="true"></span>
+            </section>
 
             <div class="glass-card scanner-card">
                 <div class="scanner-frame" role="region" aria-label="QR scanner viewport">
@@ -148,12 +161,6 @@
                     </span>
                 </div>
 
-                <section class="scanner-progress" aria-labelledby="scanner-progress-title">
-                    <p id="scanner-progress-title" class="caption scanner-progress-label">Unlocked Memories</p>
-                    <p class="scanner-progress-count" data-unlocked-count aria-live="polite">0 / 12</p>
-                    <span class="scanner-progress-sparkle" aria-hidden="true"></span>
-                </section>
-
                 <div class="scanner-actions">
                     <button class="button button-primary scanner-camera-button" type="button" data-camera-button
                         aria-describedby="scanner-camera-status">
@@ -168,9 +175,13 @@
                 <p class="small text-muted scanner-note">The QR codes inside your magazine unlock each memory.</p>
             </div>
         </section>
+
+        <footer class="scanner-footer container container-sm">
+            <p class="small text-muted">Made to be opened slowly, one memory at a time.</p>
+        </footer>
     </main>
 
-    <script src="assets/js/scanner.js"></script>
+    <script type="module" src="assets/js/scanner.js"></script>
 </body>
 
 </html>

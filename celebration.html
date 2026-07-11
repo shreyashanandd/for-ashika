@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every Memory Found • For Ashika</title>
+    <meta name="description" content="A celebration before the final memory unlocks.">
+    <meta name="theme-color" content="#ff6fae">
+    <meta property="og:title" content="Every Memory Found • For Ashika">
+    <meta property="og:description" content="A celebration before the final memory unlocks.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://forashika.love/celebration.html">
+    <meta property="og:image" content="https://forashika.love/apple-touch-icon.png">
+    <meta property="og:site_name" content="For Ashika">
+    <meta name="application-name" content="For Ashika">
+    <meta name="apple-mobile-web-app-title" content="For Ashika">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="assets/css/progression.css">
+</head>
+
+<body>
+    <main class="story-gate" data-celebration-page aria-labelledby="celebration-title">
+        <div class="story-gate-background" aria-hidden="true"></div>
+
+        <div class="story-gate-decorations" aria-hidden="true">
+            <span class="story-butterfly story-butterfly-one"></span>
+            <span class="story-butterfly story-butterfly-two"></span>
+            <span class="story-butterfly story-butterfly-three"></span>
+            <span class="story-flower story-flower-one"></span>
+            <span class="story-flower story-flower-two"></span>
+            <span class="story-sparkle story-sparkle-one"></span>
+            <span class="story-sparkle story-sparkle-two"></span>
+            <span class="story-sparkle story-sparkle-three"></span>
+        </div>
+
+        <section class="story-gate-card glass-card container container-sm">
+            <div class="story-cat-scene" aria-hidden="true">
+                <svg class="story-cat" viewBox="0 0 180 150" focusable="false">
+                    <path class="story-cat-tail" d="M132 96 C164 90 166 48 140 44 C121 41 114 60 125 70 C134 78 147 67 141 58" />
+                    <path class="story-cat-body" d="M54 78 C57 51 78 34 105 39 C130 44 144 64 141 93 C138 121 118 135 91 132 C65 129 50 106 54 78Z" />
+                    <path class="story-cat-head" d="M40 60 C39 35 57 18 82 18 C105 18 123 35 123 59 C123 82 104 96 81 96 C57 96 41 82 40 60Z" />
+                    <path class="story-cat-ear" d="M53 31 L61 6 L78 24Z" />
+                    <path class="story-cat-ear" d="M100 24 L117 7 L112 34Z" />
+                    <g class="story-cat-eyes">
+                        <ellipse cx="70" cy="57" rx="4.5" ry="6" />
+                        <ellipse cx="96" cy="57" rx="4.5" ry="6" />
+                    </g>
+                    <path class="story-cat-nose" d="M82 65 L87 65 L84.5 69Z" />
+                    <path class="story-cat-smile" d="M68 73 C76 80 91 80 99 71" />
+                    <path class="story-cat-heart" d="M139 117 C134 111 124 114 124 123 C124 132 139 139 139 139 C139 139 154 132 154 123 C154 114 144 111 139 117Z" />
+                </svg>
+            </div>
+
+            <p class="caption story-gate-eyebrow">A little celebration</p>
+            <h1 id="celebration-title" class="heading-1 text-balance">Every memory has been found.</h1>
+            <p class="body-large text-muted story-gate-copy" data-celebration-copy>
+                You found all eleven memories hidden inside the magazine. One final gift is waiting quietly for you.
+            </p>
+
+            <button class="story-gift" type="button" data-final-gift-button aria-label="Open the glowing final gift">
+                <span class="story-gift-glow" aria-hidden="true"></span>
+                <span class="story-gift-lid" aria-hidden="true"></span>
+                <span class="story-gift-box" aria-hidden="true"></span>
+                <span class="story-gift-ribbon" aria-hidden="true"></span>
+                <span class="story-gift-label">Open the final gift</span>
+            </button>
+
+            <p class="small text-muted story-gate-status" data-celebration-status role="status">
+                Touch the gift when you are ready.
+            </p>
+
+            <a class="button button-secondary story-gate-fallback" href="scanner.html" data-celebration-fallback hidden>
+                Scan more memories
+            </a>
+        </section>
+    </main>
+
+    <script type="module" src="assets/js/celebration.js"></script>
+</body>
+
+</html>

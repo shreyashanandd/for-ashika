@@ -4,8 +4,10 @@
    ========================================================================== */
 
 :root {
-    --landing-cat-size: clamp(5.5rem, 24vw, 9rem);
-    --landing-button-delay: 4200ms;
+    --landing-cat-size: clamp(7rem, 28vw, 12rem);
+    --landing-button-delay: 9000ms;
+    --landing-gift-size: clamp(8.5rem, 34vw, 13rem);
+    --landing-story-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
@@ -24,9 +26,32 @@ body {
         max(var(--space-6), var(--safe-area-bottom))
         max(var(--space-6), var(--safe-area-left));
     background:
-        radial-gradient(circle at 18% 18%, var(--color-white), transparent 24rem),
-        radial-gradient(circle at 82% 14%, var(--color-lavender-100), transparent 20rem),
+        radial-gradient(circle at 16% 16%, rgb(255 255 255 / 94%), transparent 24rem),
+        radial-gradient(circle at 82% 12%, rgb(243 236 255 / 84%), transparent 22rem),
+        radial-gradient(circle at 58% 82%, rgb(255 220 202 / 72%), transparent 24rem),
         linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100), var(--color-peach-100));
+}
+
+.landing-page::before,
+.landing-page::after {
+    position: absolute;
+    inset: -18%;
+    z-index: var(--z-base);
+    content: "";
+    pointer-events: none;
+}
+
+.landing-page::before {
+    background:
+        radial-gradient(circle at 20% 28%, rgb(255 255 255 / 54%), transparent 18rem),
+        radial-gradient(circle at 76% 70%, rgb(255 148 194 / 18%), transparent 20rem);
+    animation: landing-ambient-shift 16s var(--ease-standard) infinite alternate;
+}
+
+.landing-page::after {
+    background: radial-gradient(circle at 50% 48%, rgb(255 255 255 / 42%), transparent 18rem);
+    opacity: 0.75;
+    animation: landing-stage-glow 7s var(--ease-standard) infinite alternate;
 }
 
 .landing-background {
@@ -38,8 +63,8 @@ body {
         radial-gradient(circle, var(--color-lavender-200) 0 0.125rem, transparent 0.1875rem);
     background-position: 0 0, 1.75rem 1.75rem;
     background-size: 3.5rem 3.5rem;
-    opacity: 0.38;
-    animation: landing-background-drift 18s var(--ease-standard) infinite alternate;
+    opacity: 0.14;
+    animation: landing-background-drift 28s var(--ease-standard) infinite alternate;
     will-change: transform;
 }
 
@@ -47,7 +72,12 @@ body {
     position: absolute;
     inset: 0;
     z-index: var(--z-raised);
+    opacity: 0;
     pointer-events: none;
+}
+
+.landing-page.is-opening .landing-decorations {
+    animation: landing-decorations-whisper 900ms var(--ease-standard) 420ms forwards;
 }
 
 .landing-decoration {
@@ -55,8 +85,8 @@ body {
     display: block;
     width: clamp(1.25rem, 4vw, 2.25rem);
     aspect-ratio: 1;
-    opacity: 0.74;
-    animation: landing-decoration-float var(--duration-float) var(--ease-standard) infinite;
+    opacity: 0.28;
+    animation: landing-decoration-float calc(var(--duration-float) * 1.7) var(--ease-standard) infinite;
     will-change: transform;
 }
 
@@ -72,6 +102,7 @@ body {
     background: var(--color-pink-400);
     border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
     transform: rotate(45deg);
+    opacity: 0.16;
     animation-delay: 100ms;
 }
 
@@ -118,6 +149,7 @@ body {
     left: 15%;
     border-radius: var(--radius-circle);
     background: var(--color-rose-500);
+    opacity: 0.18;
     animation-delay: 1250ms;
 }
 
@@ -179,22 +211,23 @@ body {
     z-index: var(--z-sticky);
     display: grid;
     width: min(100%, 28rem);
-    min-height: min(68svh, 22rem);
+    min-height: min(72svh, 34rem);
     place-items: center;
+    perspective: 55rem;
 }
 
 .landing-cat-scene {
     position: absolute;
-    bottom: 50%;
+    bottom: 37%;
     left: 50%;
     width: var(--landing-cat-size);
     aspect-ratio: 1.25;
-    transform: translate3d(-260%, 20%, 0);
-    animation:
-        landing-cat-walk-in 3000ms var(--ease-standard) 500ms forwards,
-        landing-cat-settle 900ms var(--ease-bounce) 3500ms forwards;
+    opacity: 0;
+    z-index: calc(var(--z-raised) + 1);
+    transform: translate3d(-142vw, 18%, 0) rotate(-5deg) scale(0.88);
+    animation: landing-cat-story 7600ms var(--landing-story-ease) 1050ms forwards;
     transform-origin: 50% 78%;
-    will-change: transform;
+    will-change: transform, opacity;
 }
 
 .landing-cat-scene:hover .landing-cat {
@@ -207,10 +240,16 @@ body {
     width: 100%;
     overflow: visible;
     filter: drop-shadow(0 1rem 1.6rem rgb(143 47 87 / 14%));
-    animation: landing-cat-breathe 3600ms var(--ease-standard) 4300ms infinite;
+    animation:
+        landing-cat-walk-body 480ms var(--ease-standard) 1120ms 10,
+        landing-cat-breathe 4200ms var(--ease-standard) 6900ms infinite;
     transform-origin: 50% 76%;
     transition: transform var(--transition-bounce), filter var(--transition-base);
     will-change: transform;
+}
+
+.landing-cat-aura {
+    fill: rgb(255 255 255 / 34%);
 }
 
 .landing-cat-body,
@@ -224,8 +263,30 @@ body {
     stroke-width: 4;
 }
 
+.landing-cat-body {
+    fill: var(--color-peach-100);
+}
+
+.landing-cat-head {
+    fill: var(--color-white);
+}
+
 .landing-cat-ear {
     fill: var(--color-pink-100);
+    animation: landing-cat-ear-twitch 5400ms var(--ease-standard) 5200ms infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+}
+
+.landing-cat-inner-ear {
+    fill: var(--color-pink-200);
+    opacity: 0.9;
+}
+
+.landing-cat-muzzle {
+    fill: var(--color-pink-50);
+    stroke: none;
+    opacity: 0.92;
 }
 
 .landing-cat-tail {
@@ -233,7 +294,7 @@ body {
     stroke: var(--color-rose-600);
     stroke-linecap: round;
     stroke-width: 15;
-    animation: landing-cat-tail-wag 2800ms var(--ease-standard) 4200ms infinite;
+    animation: landing-cat-tail-wag 3100ms var(--ease-standard) 4700ms infinite;
     transform-box: fill-box;
     transform-origin: 16% 92%;
     will-change: transform;
@@ -241,13 +302,22 @@ body {
 
 .landing-cat-eyes {
     fill: var(--color-rose-700);
-    animation: landing-cat-blink 5600ms var(--ease-standard) 4300ms infinite;
+    animation:
+        landing-cat-blink 5600ms var(--ease-standard) 4200ms infinite,
+        landing-cat-look-story 7600ms var(--ease-standard) 1050ms forwards;
     transform-box: fill-box;
     transform-origin: center;
 }
 
 .landing-cat-nose {
     fill: var(--color-rose-700);
+    animation: landing-cat-sniff 7600ms var(--ease-standard) 1050ms forwards;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.landing-cat-cheek {
+    fill: rgb(255 148 194 / 34%);
 }
 
 .landing-cat-smile,
@@ -259,10 +329,17 @@ body {
     opacity: 0.78;
 }
 
+.landing-cat-paw-left {
+    animation: landing-cat-paw-reach 7600ms var(--ease-standard) 1050ms forwards;
+    transform-box: fill-box;
+    transform-origin: 75% 18%;
+}
+
 .landing-cat-heart {
     fill: var(--color-pink-500);
     filter: drop-shadow(0 0.45rem 1rem rgb(255 111 174 / 30%));
-    animation: landing-heart-pop 1700ms var(--ease-bounce) 3300ms both;
+    opacity: 0;
+    animation: landing-heart-pop 1200ms var(--ease-bounce) 6200ms both;
     transform-box: fill-box;
     transform-origin: center;
 }
@@ -277,8 +354,175 @@ body {
     border-radius: var(--radius-circle);
     background: rgb(143 47 87 / 12%);
     filter: blur(0.22rem);
-    animation: landing-cat-shadow 3600ms var(--ease-standard) 4300ms infinite;
+    animation:
+        landing-cat-walk-shadow 480ms var(--ease-standard) 1120ms 10,
+        landing-cat-shadow 4200ms var(--ease-standard) 6900ms infinite;
     will-change: transform, opacity;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 21%;
+    left: 50%;
+    z-index: var(--z-raised);
+    width: var(--landing-gift-size);
+    aspect-ratio: 1.08;
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1) rotateX(0);
+    animation: gift-calm-presence 4200ms var(--ease-standard) infinite;
+    transform-origin: 50% 86%;
+    will-change: transform, opacity;
+}
+
+.gift-glow {
+    position: absolute;
+    inset: -22%;
+    z-index: var(--z-below);
+    border-radius: var(--radius-circle);
+    background: radial-gradient(circle, rgb(255 111 174 / 28%), transparent 64%);
+    opacity: 0.34;
+    animation: gift-glow-breathe 4200ms var(--ease-standard) infinite;
+}
+
+.gift-box::before,
+.gift-box::after,
+.gift-lid {
+    position: absolute;
+    content: "";
+}
+
+.gift-box::before {
+    right: 8%;
+    bottom: 0;
+    left: 8%;
+    height: 62%;
+    border: 0.0625rem solid rgb(255 255 255 / 76%);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(135deg, rgb(255 255 255 / 72%), transparent 44%),
+        linear-gradient(135deg, var(--color-pink-300), var(--color-peach-200));
+    box-shadow: var(--shadow-lg);
+}
+
+.gift-box::after {
+    right: 12%;
+    bottom: -0.7rem;
+    left: 12%;
+    height: 0.85rem;
+    border-radius: var(--radius-circle);
+    background: rgb(143 47 87 / 13%);
+    filter: blur(0.25rem);
+}
+
+.gift-lid {
+    right: 3%;
+    bottom: 57%;
+    left: 3%;
+    height: 28%;
+    border: 0.0625rem solid rgb(255 255 255 / 78%);
+    border-radius: var(--radius-md);
+    background:
+        linear-gradient(135deg, rgb(255 255 255 / 78%), transparent 42%),
+        linear-gradient(135deg, var(--color-pink-400), var(--color-lavender-200));
+    box-shadow: var(--shadow-md);
+    transform-origin: 18% 90%;
+}
+
+.gift-ribbon {
+    position: absolute;
+    z-index: 1;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--color-rose-500), var(--color-pink-500));
+    box-shadow: var(--shadow-xs);
+}
+
+.gift-ribbon-vertical {
+    top: 20%;
+    bottom: 0;
+    left: 50%;
+    width: 16%;
+    transform: translateX(-50%);
+}
+
+.gift-ribbon-horizontal {
+    right: 8%;
+    bottom: 38%;
+    left: 8%;
+    height: 15%;
+}
+
+.gift-bow,
+.gift-bow-knot {
+    position: absolute;
+    z-index: 2;
+    background: var(--color-rose-500);
+}
+
+.gift-bow {
+    bottom: 78%;
+    width: 31%;
+    height: 22%;
+    border-radius: 70% 30% 70% 30%;
+    box-shadow: var(--shadow-sm);
+}
+
+.gift-bow-left {
+    left: 21%;
+    transform: rotate(-18deg);
+}
+
+.gift-bow-right {
+    right: 21%;
+    transform: scaleX(-1) rotate(-18deg);
+}
+
+.gift-bow-knot {
+    bottom: 79%;
+    left: 50%;
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    transform: translateX(-50%);
+}
+
+.landing-page.is-opening .landing-cat-scene {
+    animation: landing-cat-jump 900ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-box {
+    animation: gift-open-pop 900ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-lid {
+    animation: gift-lid-open 900ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-ribbon-vertical {
+    animation: gift-ribbon-vertical-open 980ms var(--landing-story-ease) forwards;
+}
+
+.landing-page.is-opening .gift-ribbon-horizontal {
+    animation: gift-ribbon-horizontal-open 980ms var(--landing-story-ease) 80ms forwards;
+}
+
+.landing-page.is-opening .gift-bow-left {
+    animation: gift-bow-left-open 960ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-bow-right {
+    animation: gift-bow-right-open 960ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-bow-knot {
+    animation: gift-knot-open 720ms var(--ease-bounce) forwards;
+}
+
+.landing-page.is-opening .gift-glow {
+    animation: gift-burst-glow 1200ms var(--ease-standard) forwards;
+}
+
+.landing-page.is-opening .gift-button {
+    animation: gift-button-press 520ms var(--ease-standard) forwards;
 }
 
 .landing-cat-particle {
@@ -330,27 +574,220 @@ body {
     animation: landing-cat-sparkle-float 6400ms var(--ease-standard) 6100ms infinite;
 }
 
-.gift-button {
-    position: absolute;
-    bottom: 20%;
-    min-width: min(100%, 17rem);
-    min-height: 3.75rem;
+.butterfly-field {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: var(--z-overlay);
+    pointer-events: none;
+}
+
+.butterfly-curtain {
+    position: fixed;
+    z-index: calc(var(--z-overlay) - 1);
+    inset: 0;
+    content: "";
+    background:
+        radial-gradient(circle at 50% 52%, rgb(255 255 255 / 52%), transparent 68%),
+        linear-gradient(115deg, rgb(255 220 238 / 88%), rgb(230 216 255 / 86%));
     opacity: 0;
     pointer-events: none;
-    transform: translateY(var(--space-8)) scale(0.72);
+}
+
+.butterfly-curtain.is-active {
+    animation: butterfly-curtain 3200ms var(--landing-story-ease) forwards;
+}
+
+.butterfly-burst {
+    position: absolute;
+    left: 50%;
+    bottom: 35%;
+    width: var(--butterfly-size, 0.7rem);
+    aspect-ratio: 1;
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.4) rotate(var(--butterfly-rotate, 0deg));
+    animation: butterfly-release var(--butterfly-duration, 1800ms) var(--landing-story-ease) forwards;
+    animation-delay: var(--butterfly-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.butterfly-transition {
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    z-index: 1;
+    width: clamp(2rem, 7vw, 5rem);
+    opacity: 0;
+    filter: drop-shadow(0 0 0.7rem var(--butterfly-glow, rgb(98 229 255 / 78%)));
+    transform: translate3d(var(--flight-start-x), var(--flight-start-y), 0) scale(0.4) rotate(-18deg);
+    animation: butterfly-sweep var(--sweep-duration, 2400ms) var(--landing-story-ease) var(--sweep-delay, 0ms) forwards;
+}
+
+.butterfly-transition:nth-child(3n + 1) {
+    --butterfly-glow: rgb(255 148 194 / 86%);
+}
+
+.butterfly-transition:nth-child(3n + 2) {
+    --butterfly-glow: rgb(179 157 255 / 86%);
+}
+
+.butterfly-transition:nth-child(3n) {
+    --butterfly-glow: rgb(126 222 188 / 86%);
+}
+
+.butterfly-transition::before,
+.butterfly-transition::after {
+    background: linear-gradient(135deg, var(--butterfly-wing, #ff94c2), rgb(255 255 255 / 48%));
+    filter: saturate(1.12) brightness(1.08);
+}
+
+.butterfly-transition:nth-child(3n + 2)::before,
+.butterfly-transition:nth-child(3n + 2)::after {
+    --butterfly-wing: #b39dff;
+}
+
+.butterfly-transition:nth-child(3n)::before,
+.butterfly-transition:nth-child(3n)::after {
+    --butterfly-wing: #7edebc;
+}
+
+.butterfly-burst::before,
+.butterfly-burst::after,
+.landing-butterfly-mascot::before,
+.landing-butterfly-mascot::after {
+    position: absolute;
+    top: 10%;
+    width: 54%;
+    height: 72%;
+    content: "";
+    border-radius: 70% 30% 70% 30%;
+    background: linear-gradient(135deg, var(--color-pink-200), var(--color-lavender-200));
+}
+
+.butterfly-burst::before,
+.landing-butterfly-mascot::before {
+    right: 48%;
+    transform: rotate(-18deg);
+}
+
+.butterfly-burst::after,
+.landing-butterfly-mascot::after {
+    left: 48%;
+    transform: scaleX(-1) rotate(-18deg);
+}
+
+.landing-butterfly-mascot {
+    position: absolute;
+    top: 17%;
+    right: 19%;
+    z-index: var(--z-sticky);
+    display: block;
+    width: clamp(1.4rem, 5vw, 2.4rem);
+    aspect-ratio: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 1rem, 0) scale(0.74);
+}
+
+.landing-page.is-opening .landing-butterfly-mascot {
     animation:
-        gift-button-arrive 900ms var(--ease-bounce) var(--landing-button-delay) forwards,
-        gift-button-glow var(--duration-glow) var(--ease-standard) 5200ms infinite,
-        gift-button-bounce 1800ms var(--ease-bounce) 5400ms infinite;
+        butterfly-mascot-arrive 1500ms var(--ease-bounce) 1080ms forwards,
+        butterfly-mascot-float 4200ms var(--ease-standard) 2700ms infinite;
+}
+
+.gift-button {
+    position: absolute;
+    bottom: 3%;
+    z-index: calc(var(--z-sticky) + 1);
+    min-width: min(100%, 17rem);
+    min-height: 3.75rem;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(var(--space-10)) scale(0.94);
+    animation:
+        gift-button-arrive 960ms var(--landing-story-ease) var(--landing-button-delay) forwards,
+        gift-button-glow 3600ms var(--ease-standard) 8600ms infinite,
+        gift-button-breathe 2800ms var(--ease-standard) 8700ms infinite;
+    overflow: hidden;
 }
 
 .gift-button.is-ready {
+    visibility: visible;
     pointer-events: auto;
 }
 
+.gift-button::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 0 34%, rgb(255 255 255 / 34%) 48%, transparent 62% 100%);
+    transform: translateX(-130%);
+    animation: gift-button-shimmer 3400ms var(--ease-standard) 6200ms infinite;
+}
+
+.gift-button-word,
+.gift-button-sparkle {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    animation: gift-button-word-in 560ms var(--ease-bounce) forwards;
+    animation-delay: var(--landing-button-delay);
+}
+
+.gift-button-word + .gift-button-word {
+    margin-left: 0.22em;
+}
+
+.gift-button-word:nth-of-type(2) {
+    animation-delay: calc(var(--landing-button-delay) + 140ms);
+}
+
+.gift-button-word:nth-of-type(3) {
+    animation-delay: calc(var(--landing-button-delay) + 240ms);
+}
+
+.gift-button-word:nth-of-type(4) {
+    animation-delay: calc(var(--landing-button-delay) + 340ms);
+}
+
+.gift-button-sparkle:first-child {
+    animation-delay: calc(var(--landing-button-delay) + 60ms);
+}
+
+.gift-button-sparkle:last-child {
+    animation-delay: calc(var(--landing-button-delay) + 430ms);
+}
+
 .landing-page.is-leaving {
-    animation: landing-exit var(--duration-slower) var(--ease-standard) forwards;
+    animation: landing-exit 900ms var(--ease-standard) forwards;
     pointer-events: none;
+}
+
+@keyframes landing-ambient-shift {
+    from {
+        transform: translate3d(-2%, -1%, 0) scale(0.98);
+    }
+
+    to {
+        transform: translate3d(2%, 1%, 0) scale(1.04);
+    }
+}
+
+@keyframes landing-stage-glow {
+    from {
+        transform: scale(0.92);
+        opacity: 0.52;
+    }
+
+    to {
+        transform: scale(1.06);
+        opacity: 0.84;
+    }
 }
 
 @keyframes landing-background-drift {
@@ -360,6 +797,18 @@ body {
 
     to {
         transform: translate3d(var(--space-8), calc(var(--space-8) * -1), 0) scale(1.04);
+    }
+}
+
+@keyframes landing-decorations-whisper {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -374,31 +823,68 @@ body {
     }
 }
 
-@keyframes landing-cat-walk-in {
+@keyframes landing-cat-story {
     0% {
-        transform: translate3d(-260%, 20%, 0);
+        opacity: 0;
+        transform: translate3d(-142vw, 20%, 0) rotate(-8deg) scale(0.88);
     }
 
-    72% {
-        transform: translate3d(-58%, 20%, 0);
+    8% {
+        opacity: 1;
+    }
+
+    24% {
+        opacity: 1;
+        transform: translate3d(-92%, 8%, 0) rotate(8deg) scale(0.98);
+    }
+
+    38% {
+        transform: translate3d(-30%, -20%, 0) rotate(-4deg) scale(1.015);
+    }
+
+    52% {
+        transform: translate3d(28%, -25%, 0) rotate(10deg) scale(1.01);
+    }
+
+    66% {
+        transform: translate3d(58%, 8%, 0) rotate(4deg) scale(0.96, 1.035);
+    }
+
+    78% {
+        transform: translate3d(20%, 34%, 0) rotate(-5deg) scale(0.98);
+    }
+
+    90% {
+        transform: translate3d(-108%, 28%, 0) rotate(3deg) scale(1.015, 0.985);
     }
 
     100% {
-        transform: translate3d(-50%, 20%, 0);
+        opacity: 1;
+        transform: translate3d(-50%, 8%, 0) rotate(0deg) scale(1);
     }
 }
 
-@keyframes landing-cat-settle {
-    0% {
-        transform: translate3d(-50%, 20%, 0) scale(1);
-    }
-
-    60% {
-        transform: translate3d(-50%, 17%, 0) scale(1.025);
-    }
-
+@keyframes landing-cat-walk-body {
+    0%,
     100% {
-        transform: translate3d(-50%, 20%, 0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    45% {
+        transform: translate3d(0, -0.18rem, 0) scale(1.012, 0.992);
+    }
+}
+
+@keyframes landing-cat-walk-shadow {
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scaleX(0.9);
+    }
+
+    45% {
+        opacity: 0.38;
+        transform: scaleX(0.78);
     }
 }
 
@@ -438,6 +924,198 @@ body {
 
     46% {
         transform: scaleY(0.08);
+    }
+}
+
+@keyframes landing-cat-look-story {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    42%,
+    57% {
+        translate: 0.14rem 0.22rem;
+    }
+
+    70%,
+    80% {
+        translate: -0.1rem 0.06rem;
+    }
+
+    88%,
+    96% {
+        translate: 0.18rem 0.16rem;
+    }
+}
+
+@keyframes landing-cat-sniff {
+    0%,
+    48%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    58%,
+    63% {
+        transform: translate3d(0.08rem, 0.08rem, 0) scale(1.08);
+    }
+}
+
+@keyframes landing-cat-paw-reach {
+    0%,
+    80%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    88% {
+        transform: translate3d(0.45rem, 0.28rem, 0) rotate(9deg);
+    }
+
+    94% {
+        transform: translate3d(0.28rem, 0.1rem, 0) rotate(4deg);
+    }
+}
+
+@keyframes gift-calm-presence {
+    0%,
+    100% {
+        transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(-50%, -0.08rem, 0) scale(1.006);
+    }
+}
+
+@keyframes gift-glow-breathe {
+    0%,
+    100% {
+        opacity: 0.42;
+        transform: scale(0.92);
+    }
+
+    50% {
+        opacity: 0.78;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes gift-open-pop {
+    0% {
+        transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    24% {
+        transform: translate3d(-50%, 0.18rem, 0) scale(1.04, 0.96);
+    }
+
+    58% {
+        transform: translate3d(-50%, -0.5rem, 0) scale(1.035, 1.02);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0) scale(1.01);
+    }
+}
+
+@keyframes gift-lid-open {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate3d(-0.85rem, -1.65rem, 0) rotate(-20deg);
+    }
+}
+
+@keyframes gift-ribbon-vertical-open {
+    to {
+        opacity: 0;
+        transform: translateX(-50%) scaleY(0.08);
+    }
+}
+
+@keyframes gift-ribbon-horizontal-open {
+    to {
+        opacity: 0;
+        transform: scaleX(0.12);
+    }
+}
+
+@keyframes gift-bow-left-open {
+    to {
+        opacity: 0;
+        transform: translate3d(-1.6rem, -1.2rem, 0) rotate(-52deg) scale(0.8);
+    }
+}
+
+@keyframes gift-bow-right-open {
+    to {
+        opacity: 0;
+        transform: translate3d(1.6rem, -1.2rem, 0) scaleX(-1) rotate(-52deg) scale(0.8);
+    }
+}
+
+@keyframes gift-knot-open {
+    to {
+        opacity: 0;
+        transform: translate3d(-50%, -1.4rem, 0) scale(0.55);
+    }
+}
+
+@keyframes gift-burst-glow {
+    0% {
+        opacity: 0.72;
+        transform: scale(1);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.52);
+    }
+
+    100% {
+        opacity: 0.34;
+        transform: scale(1.22);
+    }
+}
+
+@keyframes landing-cat-jump {
+    0% {
+        opacity: 1;
+        transform: translate3d(-50%, 2%, 0) scale(1);
+    }
+
+    18% {
+        transform: translate3d(-50%, 8%, 0) scale(1.08, 0.9);
+    }
+
+    58% {
+        opacity: 1;
+        transform: translate3d(-50%, -68%, 0) rotate(-7deg) scale(0.96, 1.12);
+    }
+
+    100% {
+        opacity: 0.94;
+        transform: translate3d(-50%, -36%, 0) rotate(3deg) scale(1);
+    }
+}
+
+@keyframes landing-cat-ear-twitch {
+    0%,
+    70%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    74% {
+        transform: rotate(-4deg);
+    }
+
+    78% {
+        transform: rotate(3deg);
     }
 }
 
@@ -504,7 +1182,7 @@ body {
 @keyframes gift-button-arrive {
     from {
         opacity: 0;
-        transform: translateY(var(--space-8)) scale(0.72);
+        transform: translateY(var(--space-10)) scale(0.94);
     }
 
     to {
@@ -524,14 +1202,143 @@ body {
     }
 }
 
-@keyframes gift-button-bounce {
+@keyframes gift-button-breathe {
     0%,
     100% {
         transform: translateY(0) scale(1);
     }
 
     50% {
-        transform: translateY(calc(var(--space-2) * -1)) scale(1.015);
+        transform: translateY(calc(var(--space-1) * -1)) scale(1.012);
+    }
+}
+
+@keyframes gift-button-shimmer {
+    0%,
+    62% {
+        transform: translateX(-130%);
+    }
+
+    100% {
+        transform: translateX(130%);
+    }
+}
+
+@keyframes gift-button-word-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gift-button-press {
+    to {
+        opacity: 0;
+        transform: translateY(calc(var(--space-3) * -1)) scale(0.94);
+    }
+}
+
+@keyframes butterfly-release {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, 0, 0) scale(0.2) rotate(var(--butterfly-rotate, 0deg));
+    }
+
+    16% {
+        opacity: 1;
+        transform:
+            translate3d(
+                calc(-50% + var(--butterfly-start-x, 0rem)),
+                -1.1rem,
+                0
+            )
+            scale(calc(var(--butterfly-scale, 1) * 0.72))
+            rotate(calc(var(--butterfly-rotate, 0deg) - 10deg));
+    }
+
+    52% {
+        opacity: 0.95;
+        transform:
+            translate3d(
+                calc(-50% + var(--butterfly-mid-x, 0rem)),
+                var(--butterfly-mid-y, -7rem),
+                0
+            )
+            scale(var(--butterfly-scale, 1))
+            rotate(calc(var(--butterfly-rotate, 0deg) + var(--butterfly-sway, 18deg)));
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate3d(
+                calc(-50% + var(--butterfly-x, 0rem)),
+                var(--butterfly-y, -12rem),
+                0
+            )
+            scale(var(--butterfly-scale, 1))
+            rotate(calc(var(--butterfly-rotate, 0deg) + 38deg));
+    }
+}
+
+@keyframes butterfly-curtain {
+    0%,
+    12% {
+        opacity: 0;
+    }
+
+    38%,
+    76% {
+        opacity: 0.74;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes butterfly-sweep {
+    0% {
+        opacity: 0;
+        transform: translate3d(var(--flight-start-x), var(--flight-start-y), 0) scale(0.42) rotate(-18deg);
+    }
+
+    18% {
+        opacity: 0.95;
+        transform: translate3d(var(--flight-start-x), var(--flight-start-y), 0) scale(var(--sweep-scale, 0.9)) rotate(8deg);
+    }
+
+    48% {
+        opacity: 1;
+        transform: translate3d(var(--flight-mid-x), var(--flight-mid-y), 0) scale(var(--sweep-scale, 0.9)) rotate(-8deg);
+    }
+
+    74% {
+        opacity: 0.9;
+        transform: translate3d(var(--flight-mid-x), var(--flight-mid-y), 0) scale(var(--sweep-scale, 0.9)) rotate(14deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--flight-end-x), var(--flight-end-y), 0) scale(0.58) rotate(28deg);
+    }
+}
+
+@keyframes butterfly-mascot-arrive {
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes butterfly-mascot-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(0, -0.45rem, 0) rotate(5deg);
     }
 }
 
@@ -548,7 +1355,12 @@ body {
     }
 
     .gift-button {
-        bottom: 18%;
+        bottom: 2%;
+    }
+
+    .landing-butterfly-mascot {
+        top: 16%;
+        right: 26%;
     }
 }
 
@@ -558,16 +1370,31 @@ body {
     }
 
     .landing-cat-scene {
-        transform: translate3d(-50%, 20%, 0);
+        opacity: 1;
+        transform: translate3d(-50%, 2%, 0);
     }
 
+    .landing-page::before,
+    .landing-page::after,
+    .landing-background,
+    .landing-decoration,
+    .gift-box,
+    .gift-glow,
+    .landing-butterfly-mascot,
     .landing-cat,
+    .landing-cat-ear,
     .landing-cat-tail,
     .landing-cat-eyes,
     .landing-cat-heart,
     .landing-cat-shadow,
-    .landing-cat-particle {
+    .landing-cat-particle,
+    .butterfly-burst {
         animation: none;
+    }
+
+    .gift-box {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
     }
 
     .gift-button {

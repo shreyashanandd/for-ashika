@@ -1,4 +1,4 @@
-<section class="music-player" data-music-player data-track-id aria-labelledby="music-player-title">
+<section class="music-player" data-music-player data-track-id aria-labelledby="music-player-title" tabindex="0">
     <div class="music-player-artwork-wrap">
         <span class="music-player-artwork-glow" aria-hidden="true"></span>
         <img class="music-player-artwork" data-music-player-artwork alt="">
@@ -16,9 +16,16 @@
     </header>
 
     <audio data-music-player-audio preload="metadata"></audio>
+    <p class="visually-hidden" data-music-player-status aria-live="polite">Loading memory audio.</p>
 
     <div class="music-player-controls">
-        <button class="music-player-play-button" type="button" data-music-player-toggle aria-label="Play">
+        <button class="music-player-repeat-button" type="button" data-music-player-repeat aria-label="Repeat off"
+            aria-pressed="false">
+            <span class="music-player-repeat-icon" aria-hidden="true"></span>
+        </button>
+
+        <button class="music-player-play-button" type="button" data-music-player-toggle aria-label="Play"
+            aria-pressed="false" aria-keyshortcuts="Space Enter K">
             <span class="music-player-play-icon" aria-hidden="true"></span>
             <span class="music-player-pause-icon" aria-hidden="true"></span>
         </button>
@@ -54,26 +61,23 @@
         <time data-music-player-duration datetime="PT0S">0:00</time>
     </div>
 
-    <section class="lyrics-component" data-lyrics-component hidden aria-labelledby="lyrics-component-title">
-        <div class="lyrics-component-header">
-            <p class="caption">Synchronized lyrics</p>
-            <h3 id="lyrics-component-title" class="lyrics-component-title">Follow along</h3>
-        </div>
-        <div class="lyrics-list" data-lyrics-list tabindex="0" aria-live="polite"></div>
-    </section>
-
     <div class="memory-actions">
-        <button class="button button-secondary memory-about-button" type="button" data-memory-about-toggle
+        <button class="button button-secondary memory-panel-button" type="button" data-song-panel-trigger="about"
             aria-haspopup="dialog" aria-expanded="false">
             About this Memory
         </button>
+        <button class="button button-secondary memory-panel-button" type="button" data-song-panel-trigger="credits"
+            aria-haspopup="dialog" aria-expanded="false">
+            Credits
+        </button>
     </div>
 
-    <div class="memory-panel-backdrop" data-memory-panel-backdrop hidden></div>
-    <aside class="memory-panel" data-memory-panel hidden role="dialog" aria-modal="true" aria-labelledby="memory-panel-title">
-        <button class="button button-icon memory-panel-close" type="button" data-memory-panel-close aria-label="Close memory details">×</button>
-        <p class="caption">A note for later</p>
-        <h3 id="memory-panel-title" class="memory-panel-title">About this Memory</h3>
-        <p class="memory-panel-copy" data-memory-panel-copy><!-- MEMORY_ABOUT_TEXT --></p>
+    <div class="song-panel-backdrop" data-song-panel-backdrop hidden aria-hidden="true"></div>
+    <aside class="song-panel" data-song-panel hidden role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="song-panel-title">
+        <button class="button button-icon song-panel-close" type="button" data-song-panel-close aria-label="Close song details">&times;</button>
+        <p class="caption" data-song-panel-eyebrow>Memory notes</p>
+        <h3 id="song-panel-title" class="song-panel-title" data-song-panel-title>About this Memory</h3>
+        <div class="song-panel-content" data-song-panel-content></div>
     </aside>
 </section>

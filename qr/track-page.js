@@ -1,4 +1,11 @@
 import { initMusicPlayer } from "../js/audio.js";
+import {
+    markCoreMemoriesComplete,
+    markDarkArchiveReady,
+    progressionRoutes,
+    saveUnlockedMemory,
+    shouldGateFinalMemory,
+} from "../js/progression.js";
 import { getTrackById } from "../js/tracks.js";
 
 const page = document.querySelector("[data-track-page]");
@@ -47,10 +54,49 @@ const configureBackNavigation = (trackId) => {
     backLink.setAttribute("aria-label", "Scan another memory");
 };
 
+const configureProgression = (trackId, player) => {
+    const id = Number(trackId);
+
+    if (!Number.isInteger(id)) {
+        return;
+    }
+
+    if (id >= 1 && id <= 11) {
+        try {
+            saveUnlockedMemory(id);
+        } catch {
+            // Playback should remain available if storage is unavailable.
+        }
+    }
+
+    player.addEventListener("memory-player:ended", () => {
+        if (id === 11) {
+            markCoreMemoriesComplete();
+            window.setTimeout(() => {
+                window.location.assign(progressionRoutes.celebration);
+            }, 700);
+        }
+
+        if (id === 12) {
+            try {
+                saveUnlockedMemory(id);
+                markDarkArchiveReady();
+            } catch {
+                // The final song should still complete even without storage.
+            }
+        }
+    });
+};
+
 const loadTrackPage = async () => {
     const trackId = page?.dataset.trackId;
 
     if (!trackId || !playerHost) {
+        return;
+    }
+
+    if (Number(trackId) === 12 && shouldGateFinalMemory()) {
+        window.location.replace(progressionRoutes.celebration);
         return;
     }
 
@@ -76,9 +122,11 @@ const loadTrackPage = async () => {
 
         player.dataset.trackId = String(track.id);
         playerHost.replaceChildren(player);
+        configureProgression(trackId, player);
 
-        document.title = `${track.title} | For Ashika`;
+        document.title = `${track.title} \u2022 For Ashika`;
         document.body.dataset.trackTheme = track.theme;
+        document.body.dataset.memoryTheme = track.memoryTheme;
 
         if (subtitle) {
             subtitle.textContent = formatTrackType(track.type);

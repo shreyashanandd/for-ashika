@@ -102,6 +102,7 @@
     /* Transitions and animation durations */
     --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
     --duration-fast: 150ms;
     --duration-base: 240ms;
     --duration-slow: 420ms;
@@ -150,6 +151,8 @@
 
 html {
     min-height: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     color: var(--color-text);
     background: var(--color-background);
     font-family: var(--font-body);
@@ -163,12 +166,14 @@ html {
 body {
     min-height: 100%;
     margin: 0;
+    overflow-x: hidden;
     color: var(--color-text);
     background: var(--color-background);
     font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: var(--font-weight-regular);
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -181,6 +186,11 @@ svg {
     max-width: 100%;
 }
 
+img,
+video {
+    height: auto;
+}
+
 button,
 input,
 textarea,
@@ -191,6 +201,7 @@ select {
 button {
     border: 0;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -550,5 +561,22 @@ p {
 @media (min-width: 64rem) {
     :root {
         --container-padding: var(--space-10);
+    }
+}
+
+@supports (min-height: 100dvh) {
+    body {
+        min-height: 100dvh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
     }
 }
