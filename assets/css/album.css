@@ -11,12 +11,24 @@ body {
     position: relative;
     min-height: 100svh;
     overflow: hidden;
-    padding-block: var(--space-12);
+    padding-block:
+        max(var(--space-10), var(--safe-area-top))
+        max(var(--space-12), var(--safe-area-bottom));
     background:
         radial-gradient(circle at 12% 8%, var(--color-white), transparent 22rem),
         radial-gradient(circle at 88% 18%, var(--color-lavender-100), transparent 20rem),
         radial-gradient(circle at 50% 100%, var(--color-peach-100), transparent 24rem),
         linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100));
+}
+
+.album-home::before {
+    position: absolute;
+    inset: -20%;
+    z-index: var(--z-base);
+    content: "";
+    background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 52%), transparent 38%);
+    animation: album-ambient-glow 18s var(--ease-standard) infinite alternate;
+    pointer-events: none;
 }
 
 .album-background {
@@ -40,8 +52,8 @@ body {
 .album-hero {
     display: grid;
     justify-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-10);
+    gap: clamp(var(--space-2), 3vw, var(--space-3));
+    margin-bottom: clamp(var(--space-8), 10vw, var(--space-10));
 }
 
 .album-greeting {
@@ -78,11 +90,18 @@ body {
     box-shadow: var(--shadow-md);
 }
 
-.track-card:hover,
 .track-card:focus-visible {
     transform: translateY(calc(var(--space-2) * -1));
     border-color: var(--color-border-strong);
     box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .track-card:hover {
+        transform: translateY(calc(var(--space-2) * -1));
+        border-color: var(--color-border-strong);
+        box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
 }
 
 .track-card:focus-visible {
@@ -114,6 +133,8 @@ body {
     border-radius: var(--radius-md);
     background: var(--color-pink-100);
     box-shadow: var(--shadow-md);
+    animation: album-artwork-enter var(--duration-slow) var(--ease-bounce) both;
+    will-change: transform, opacity;
 }
 
 .track-artwork img {
@@ -125,9 +146,14 @@ body {
     transition: transform var(--transition-soft);
 }
 
-.track-card:hover .track-artwork img,
 .track-card:focus-visible .track-artwork img {
-    transform: scale(1.025);
+    transform: scale(1.035);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .track-card:hover .track-artwork img {
+        transform: scale(1.035);
+    }
 }
 
 .track-card-body {
@@ -135,7 +161,7 @@ body {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: var(--space-4);
-    height: 4.5rem;
+    min-height: 4.5rem;
 }
 
 .track-card-details {
@@ -175,11 +201,18 @@ body {
         background-color var(--transition-base);
 }
 
-.track-card:hover .track-play-icon,
 .track-card:focus-visible .track-play-icon {
     background: var(--color-pink-200);
     box-shadow: var(--shadow-md);
     transform: scale(1.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .track-card:hover .track-play-icon {
+        background: var(--color-pink-200);
+        box-shadow: var(--shadow-md);
+        transform: scale(1.08);
+    }
 }
 
 .track-play-icon::before {
@@ -205,6 +238,19 @@ body {
     aspect-ratio: 1;
     opacity: 0.62;
     animation: album-decoration-float var(--duration-float) var(--ease-standard) infinite;
+}
+
+.album-decorations::after {
+    position: absolute;
+    top: 38%;
+    left: 5%;
+    width: 0.75rem;
+    aspect-ratio: 1;
+    content: "";
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation: album-sparkle-twinkle 3.6s var(--ease-standard) infinite;
 }
 
 .album-decoration-heart {
@@ -277,6 +323,41 @@ body {
     }
 }
 
+@keyframes album-ambient-glow {
+    from {
+        transform: translate3d(-2%, -1%, 0) scale(0.96);
+    }
+
+    to {
+        transform: translate3d(3%, 2%, 0) scale(1.05);
+    }
+}
+
+@keyframes album-artwork-enter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-3)) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes album-sparkle-twinkle {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.82) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.12) rotate(18deg);
+    }
+}
+
 @keyframes album-decoration-float {
     0%,
     100% {
@@ -290,7 +371,9 @@ body {
 
 @media (min-width: 48rem) {
     .album-home {
-        padding-block: var(--space-16);
+        padding-block:
+            max(var(--space-16), var(--safe-area-top))
+            max(var(--space-16), var(--safe-area-bottom));
     }
 
     .album-grid {
@@ -313,7 +396,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .album-background,
-    .album-decoration {
+    .album-home::before,
+    .album-decoration,
+    .album-decorations::after,
+    .track-artwork {
         animation: none;
     }
 }

@@ -18,7 +18,11 @@ body {
     min-height: 100svh;
     overflow: hidden;
     place-items: center;
-    padding: var(--space-6);
+    padding:
+        max(var(--space-6), var(--safe-area-top))
+        max(var(--space-6), var(--safe-area-right))
+        max(var(--space-6), var(--safe-area-bottom))
+        max(var(--space-6), var(--safe-area-left));
     background:
         radial-gradient(circle at 18% 18%, var(--color-white), transparent 24rem),
         radial-gradient(circle at 82% 14%, var(--color-lavender-100), transparent 20rem),
@@ -36,6 +40,7 @@ body {
     background-size: 3.5rem 3.5rem;
     opacity: 0.38;
     animation: landing-background-drift 18s var(--ease-standard) infinite alternate;
+    will-change: transform;
 }
 
 .landing-decorations {
@@ -52,6 +57,7 @@ body {
     aspect-ratio: 1;
     opacity: 0.74;
     animation: landing-decoration-float var(--duration-float) var(--ease-standard) infinite;
+    will-change: transform;
 }
 
 .landing-decoration::before,
@@ -173,115 +179,130 @@ body {
     z-index: var(--z-sticky);
     display: grid;
     width: min(100%, 28rem);
-    min-height: 22rem;
+    min-height: min(68svh, 22rem);
     place-items: center;
 }
 
-.pixel-cat {
+.landing-cat-scene {
     position: absolute;
     bottom: 50%;
     left: 50%;
     width: var(--landing-cat-size);
-    aspect-ratio: 1.2;
-    image-rendering: pixelated;
-    transform: translate(-260%, 20%);
+    aspect-ratio: 1.25;
+    transform: translate3d(-260%, 20%, 0);
     animation:
-        cat-walk-in 3000ms var(--ease-standard) 500ms forwards,
-        cat-settle 900ms var(--ease-bounce) 3500ms forwards;
+        landing-cat-walk-in 3000ms var(--ease-standard) 500ms forwards,
+        landing-cat-settle 900ms var(--ease-bounce) 3500ms forwards;
+    transform-origin: 50% 78%;
+    will-change: transform;
 }
 
-.cat-head,
-.cat-body,
-.cat-ear,
-.cat-tail,
-.cat-leg,
-.cat-heart {
+.landing-cat-scene:hover .landing-cat {
+    transform: translate3d(0, -0.35rem, 0) scale(1.025);
+}
+
+.landing-cat {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 1rem 1.6rem rgb(143 47 87 / 14%));
+    animation: landing-cat-breathe 3600ms var(--ease-standard) 4300ms infinite;
+    transform-origin: 50% 76%;
+    transition: transform var(--transition-bounce), filter var(--transition-base);
+    will-change: transform;
+}
+
+.landing-cat-body,
+.landing-cat-head,
+.landing-cat-ear,
+.landing-cat-paw {
+    fill: var(--color-white);
+    stroke: var(--color-rose-600);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+}
+
+.landing-cat-ear {
+    fill: var(--color-pink-100);
+}
+
+.landing-cat-tail {
+    fill: none;
+    stroke: var(--color-rose-600);
+    stroke-linecap: round;
+    stroke-width: 15;
+    animation: landing-cat-tail-wag 2800ms var(--ease-standard) 4200ms infinite;
+    transform-box: fill-box;
+    transform-origin: 16% 92%;
+    will-change: transform;
+}
+
+.landing-cat-eyes {
+    fill: var(--color-rose-700);
+    animation: landing-cat-blink 5600ms var(--ease-standard) 4300ms infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.landing-cat-nose {
+    fill: var(--color-rose-700);
+}
+
+.landing-cat-smile,
+.landing-cat-whisker {
+    fill: none;
+    stroke: var(--color-rose-600);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+    opacity: 0.78;
+}
+
+.landing-cat-heart {
+    fill: var(--color-pink-500);
+    filter: drop-shadow(0 0.45rem 1rem rgb(255 111 174 / 30%));
+    animation: landing-heart-pop 1700ms var(--ease-bounce) 3300ms both;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.landing-cat-shadow {
     position: absolute;
-    display: block;
-}
-
-.cat-head,
-.cat-body,
-.cat-ear,
-.cat-tail,
-.cat-leg {
-    background: var(--color-text);
-    box-shadow: var(--shadow-xs);
-}
-
-.cat-head {
-    top: 20%;
+    right: 18%;
+    bottom: 4%;
     left: 18%;
-    width: 42%;
-    aspect-ratio: 1;
-    border-radius: var(--radius-xs);
+    z-index: 1;
+    height: 0.85rem;
+    border-radius: var(--radius-circle);
+    background: rgb(143 47 87 / 12%);
+    filter: blur(0.22rem);
+    animation: landing-cat-shadow 3600ms var(--ease-standard) 4300ms infinite;
+    will-change: transform, opacity;
 }
 
-.cat-body {
+.landing-cat-particle {
+    position: absolute;
+    z-index: 3;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.landing-cat-particle-heart {
+    top: 14%;
     right: 12%;
-    bottom: 18%;
-    width: 54%;
-    height: 42%;
-    border-radius: var(--radius-sm);
-}
-
-.cat-ear {
-    top: 7%;
-    width: 16%;
-    aspect-ratio: 1;
-    transform: rotate(45deg);
-}
-
-.cat-ear-left {
-    left: 22%;
-}
-
-.cat-ear-right {
-    left: 42%;
-}
-
-.cat-tail {
-    right: 1%;
-    bottom: 44%;
-    width: 12%;
-    height: 44%;
-    border-radius: var(--radius-pill);
-    transform: rotate(24deg);
-    transform-origin: bottom center;
-    animation: cat-tail-sway 700ms var(--ease-standard) 700ms 5;
-}
-
-.cat-leg {
-    bottom: 8%;
-    width: 11%;
-    height: 22%;
-    border-radius: var(--radius-xs);
-    animation: cat-step 520ms var(--ease-standard) 700ms 6;
-}
-
-.cat-leg-front {
-    left: 48%;
-}
-
-.cat-leg-back {
-    right: 20%;
-    animation-delay: 960ms;
-}
-
-.cat-heart {
-    top: 35%;
-    left: 62%;
-    width: 26%;
+    width: 0.85rem;
     aspect-ratio: 1;
     background: var(--color-accent);
     border-radius: var(--radius-xs) var(--radius-xs) 0 var(--radius-xs);
-    box-shadow: var(--shadow-glow);
     transform: rotate(45deg);
-    animation: heart-drop 1300ms var(--ease-bounce) 3300ms forwards;
+    animation: landing-cat-heart-float 5200ms var(--ease-standard) 5200ms infinite;
 }
 
-.cat-heart::before,
-.cat-heart::after {
+.landing-cat-particle-heart::before,
+.landing-cat-particle-heart::after {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -290,18 +311,30 @@ body {
     background: var(--color-accent);
 }
 
-.cat-heart::before {
+.landing-cat-particle-heart::before {
     left: -50%;
 }
 
-.cat-heart::after {
+.landing-cat-particle-heart::after {
     top: -50%;
+}
+
+.landing-cat-particle-sparkle {
+    top: 2%;
+    left: 18%;
+    width: 0.9rem;
+    aspect-ratio: 1;
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation: landing-cat-sparkle-float 6400ms var(--ease-standard) 6100ms infinite;
 }
 
 .gift-button {
     position: absolute;
     bottom: 20%;
     min-width: min(100%, 17rem);
+    min-height: 3.75rem;
     opacity: 0;
     pointer-events: none;
     transform: translateY(var(--space-8)) scale(0.72);
@@ -317,6 +350,7 @@ body {
 
 .landing-page.is-leaving {
     animation: landing-exit var(--duration-slower) var(--ease-standard) forwards;
+    pointer-events: none;
 }
 
 @keyframes landing-background-drift {
@@ -340,70 +374,130 @@ body {
     }
 }
 
-@keyframes cat-walk-in {
+@keyframes landing-cat-walk-in {
     0% {
-        transform: translate(-260%, 20%);
+        transform: translate3d(-260%, 20%, 0);
     }
 
     72% {
-        transform: translate(-58%, 20%);
+        transform: translate3d(-58%, 20%, 0);
     }
 
     100% {
-        transform: translate(-50%, 20%);
+        transform: translate3d(-50%, 20%, 0);
     }
 }
 
-@keyframes cat-settle {
+@keyframes landing-cat-settle {
     0% {
-        transform: translate(-50%, 20%) scale(1);
+        transform: translate3d(-50%, 20%, 0) scale(1);
     }
 
     60% {
-        transform: translate(-50%, 17%) scale(1.025);
+        transform: translate3d(-50%, 17%, 0) scale(1.025);
     }
 
     100% {
-        transform: translate(-50%, 20%) scale(1);
+        transform: translate3d(-50%, 20%, 0) scale(1);
     }
 }
 
-@keyframes cat-tail-sway {
+@keyframes landing-cat-breathe {
     0%,
     100% {
-        transform: rotate(24deg);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 
     50% {
-        transform: rotate(38deg);
+        transform: translate3d(0, -0.25rem, 0) scale(1.018);
     }
 }
 
-@keyframes cat-step {
+@keyframes landing-cat-tail-wag {
     0%,
     100% {
-        transform: translateY(0);
+        transform: rotate(0deg);
     }
 
-    50% {
-        transform: translateY(calc(var(--space-1) * -1));
+    36% {
+        transform: rotate(5deg);
+    }
+
+    68% {
+        transform: rotate(-4deg);
     }
 }
 
-@keyframes heart-drop {
+@keyframes landing-cat-blink {
+    0%,
+    44%,
+    48%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(0.08);
+    }
+}
+
+@keyframes landing-heart-pop {
     0% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(45deg) scale(1);
+        opacity: 0;
+        transform: scale(0.2);
     }
 
-    72% {
+    72%,
+    100% {
         opacity: 1;
-        transform: translate3d(-48%, 260%, 0) rotate(45deg) scale(1.08);
+        transform: scale(1);
+    }
+}
+
+@keyframes landing-cat-shadow {
+    0%,
+    100% {
+        opacity: 0.8;
+        transform: scaleX(1);
+    }
+
+    50% {
+        opacity: 0.58;
+        transform: scaleX(0.9);
+    }
+}
+
+@keyframes landing-cat-heart-float {
+    0%,
+    68% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(45deg) scale(0.7);
+    }
+
+    78% {
+        opacity: 0.8;
     }
 
     100% {
         opacity: 0;
-        transform: translate3d(-54%, 310%, 0) rotate(45deg) scale(1.9);
+        transform: translate3d(0.6rem, -2.2rem, 0) rotate(45deg) scale(1.15);
+    }
+}
+
+@keyframes landing-cat-sparkle-float {
+    0%,
+    72% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.65) rotate(0deg);
+    }
+
+    82% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-0.5rem, -1.8rem, 0) scale(1.1) rotate(28deg);
     }
 }
 
@@ -450,7 +544,7 @@ body {
 
 @media (min-width: 48rem) {
     .gift-stage {
-        min-height: 28rem;
+        min-height: min(70svh, 28rem);
     }
 
     .gift-button {
@@ -463,12 +557,17 @@ body {
         overflow: auto;
     }
 
-    .pixel-cat {
-        transform: translate(-50%, 20%);
+    .landing-cat-scene {
+        transform: translate3d(-50%, 20%, 0);
     }
 
-    .cat-heart {
-        opacity: 0;
+    .landing-cat,
+    .landing-cat-tail,
+    .landing-cat-eyes,
+    .landing-cat-heart,
+    .landing-cat-shadow,
+    .landing-cat-particle {
+        animation: none;
     }
 
     .gift-button {

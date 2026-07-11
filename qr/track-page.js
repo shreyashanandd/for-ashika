@@ -5,6 +5,9 @@ const page = document.querySelector("[data-track-page]");
 const playerHost = document.querySelector("[data-track-player-host]");
 const status = document.querySelector("[data-track-page-status]");
 const subtitle = document.querySelector("[data-track-page-subtitle]");
+const backLink = document.querySelector(".track-page-back");
+const scannerUnlockKey = "forAshika:scannerUnlock";
+const scannerUnlockMaxAge = 5 * 60 * 1000;
 
 const formatTrackType = (type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`;
 
@@ -14,12 +17,44 @@ const setStatus = (message) => {
     }
 };
 
+const wasOpenedFromScanner = (trackId) => {
+    try {
+        const storedUnlock = sessionStorage.getItem(scannerUnlockKey);
+
+        if (!storedUnlock) {
+            return false;
+        }
+
+        sessionStorage.removeItem(scannerUnlockKey);
+
+        const unlock = JSON.parse(storedUnlock);
+        const isCurrentTrack = String(unlock.trackId) === String(trackId);
+        const isFreshUnlock = Date.now() - Number(unlock.createdAt) <= scannerUnlockMaxAge;
+
+        return isCurrentTrack && isFreshUnlock;
+    } catch {
+        return false;
+    }
+};
+
+const configureBackNavigation = (trackId) => {
+    if (!backLink || !wasOpenedFromScanner(trackId)) {
+        return;
+    }
+
+    backLink.href = "../../scanner.html";
+    backLink.textContent = "Scan Another Memory";
+    backLink.setAttribute("aria-label", "Scan another memory");
+};
+
 const loadTrackPage = async () => {
     const trackId = page?.dataset.trackId;
 
     if (!trackId || !playerHost) {
         return;
     }
+
+    configureBackNavigation(trackId);
 
     try {
         const [track, response] = await Promise.all([

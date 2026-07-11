@@ -12,12 +12,24 @@ body {
     display: grid;
     min-height: 100svh;
     overflow: hidden;
-    padding-block: var(--space-5) var(--space-10);
+    padding-block:
+        max(var(--space-5), var(--safe-area-top))
+        max(var(--space-10), var(--safe-area-bottom));
     background:
         radial-gradient(circle at 12% 8%, var(--color-white), transparent 20rem),
         radial-gradient(circle at 88% 14%, var(--color-lavender-100), transparent 22rem),
         radial-gradient(circle at 50% 100%, var(--color-peach-100), transparent 26rem),
         linear-gradient(135deg, var(--color-pink-50), var(--color-pink-100));
+}
+
+.track-page::before {
+    position: absolute;
+    inset: -20%;
+    z-index: var(--z-base);
+    content: "";
+    background: radial-gradient(circle at 52% 42%, rgb(255 255 255 / 48%), transparent 38%);
+    animation: track-page-ambient-glow 20s var(--ease-standard) infinite alternate;
+    pointer-events: none;
 }
 
 .track-page-background {
@@ -30,6 +42,7 @@ body {
     background-size: 3rem 3rem;
     opacity: 0.2;
     animation: track-page-background-drift 24s var(--ease-standard) infinite alternate;
+    will-change: transform;
 }
 
 .track-page-header,
@@ -42,10 +55,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    padding-top: var(--space-1);
 }
 
 .track-page-back {
     gap: var(--space-2);
+    max-width: 100%;
 }
 
 .track-page-back::before {
@@ -58,7 +73,7 @@ body {
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: var(--space-4);
+    gap: clamp(var(--space-3), 4vw, var(--space-4));
     width: min(100% - (var(--container-padding) * 2), 34rem);
     margin: auto;
     padding-top: var(--space-6);
@@ -73,6 +88,7 @@ body {
     box-shadow: var(--shadow-xs);
     font-size: var(--text-sm);
     font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-compact);
     text-transform: capitalize;
 }
 
@@ -87,10 +103,14 @@ body {
     backdrop-filter: blur(1rem);
 }
 
+.track-page .music-player-artwork-wrap {
+    width: min(100%, 20rem, 58svh);
+}
+
 .track-page .music-player-artwork {
-    width: min(100%, 20rem);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
+    animation: track-page-artwork-enter var(--duration-slow) var(--ease-bounce) both;
 }
 
 .track-page-decorations {
@@ -107,6 +127,20 @@ body {
     aspect-ratio: 1;
     opacity: 0.62;
     animation: track-page-decoration-float var(--duration-float) var(--ease-standard) infinite;
+    will-change: transform;
+}
+
+.track-page-decorations::after {
+    position: absolute;
+    top: 42%;
+    right: 6%;
+    width: 0.6875rem;
+    aspect-ratio: 1;
+    content: "";
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    box-shadow: var(--shadow-glow);
+    animation: track-page-sparkle-twinkle 3.8s var(--ease-standard) infinite;
 }
 
 .track-page-decoration-heart {
@@ -179,6 +213,41 @@ body {
     }
 }
 
+@keyframes track-page-ambient-glow {
+    from {
+        transform: translate3d(-3%, -1%, 0) scale(0.95);
+    }
+
+    to {
+        transform: translate3d(3%, 2%, 0) scale(1.06);
+    }
+}
+
+@keyframes track-page-artwork-enter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-3)) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes track-page-sparkle-twinkle {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.82) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.92;
+        transform: scale(1.12) rotate(-18deg);
+    }
+}
+
 @keyframes track-page-decoration-float {
     0%,
     100% {
@@ -192,7 +261,9 @@ body {
 
 @media (min-width: 48rem) {
     .track-page {
-        padding-block: var(--space-8) var(--space-12);
+        padding-block:
+            max(var(--space-8), var(--safe-area-top))
+            max(var(--space-12), var(--safe-area-bottom));
     }
 
     .track-page-content {
@@ -201,13 +272,20 @@ body {
     }
 
     .track-page .music-player-artwork {
+        width: 100%;
+    }
+
+    .track-page .music-player-artwork-wrap {
         width: min(100%, 22rem);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .track-page-background,
-    .track-page-decoration {
+    .track-page::before,
+    .track-page-decoration,
+    .track-page-decorations::after,
+    .track-page .music-player-artwork {
         animation: none;
     }
 }

@@ -125,6 +125,11 @@
     --container-lg: 64rem;
     --container-xl: 72rem;
     --container-padding: var(--space-5);
+    --tap-target: 2.75rem;
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
 
     /* Z-index */
     --z-below: -1;
@@ -152,6 +157,7 @@ html {
     line-height: var(--line-height-body);
     letter-spacing: var(--letter-spacing-normal);
     text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(217 79 134 / 14%);
 }
 
 body {
@@ -162,6 +168,8 @@ body {
     font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: var(--font-weight-regular);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
 }
 
 img,
@@ -182,12 +190,14 @@ select {
 
 button {
     border: 0;
+    touch-action: manipulation;
 }
 
 a {
     color: inherit;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.18em;
+    touch-action: manipulation;
 }
 
 :focus-visible {
@@ -217,18 +227,18 @@ h6 {
 
 h1,
 .heading-1 {
-    font-size: clamp(var(--text-3xl), 10vw, var(--text-4xl));
+    font-size: clamp(var(--text-3xl), 9vw, var(--text-4xl));
     line-height: var(--line-height-tight);
 }
 
 h2,
 .heading-2 {
-    font-size: clamp(var(--text-2xl), 8vw, var(--text-3xl));
+    font-size: clamp(var(--text-2xl), 7.5vw, var(--text-3xl));
 }
 
 h3,
 .heading-3 {
-    font-size: clamp(var(--text-xl), 6vw, var(--text-2xl));
+    font-size: clamp(var(--text-xl), 5.75vw, var(--text-2xl));
 }
 
 h4,
