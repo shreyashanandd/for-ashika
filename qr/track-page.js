@@ -14,7 +14,9 @@ const status = document.querySelector("[data-track-page-status]");
 const subtitle = document.querySelector("[data-track-page-subtitle]");
 const backLink = document.querySelector(".track-page-back");
 const scannerUnlockKey = "forAshika:scannerUnlock";
+const memoryDiscoveryKey = "forAshika:memoryDiscovery";
 const scannerUnlockMaxAge = 5 * 60 * 1000;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const formatTrackType = (type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`;
 
@@ -42,6 +44,51 @@ const wasOpenedFromScanner = (trackId) => {
     } catch {
         return false;
     }
+};
+
+const consumeFreshSessionTrack = (key, trackId) => {
+    try {
+        const storedValue = sessionStorage.getItem(key);
+
+        if (!storedValue) {
+            return false;
+        }
+
+        sessionStorage.removeItem(key);
+
+        const unlock = JSON.parse(storedValue);
+        const isCurrentTrack = String(unlock.trackId) === String(trackId);
+        const isFreshUnlock = Date.now() - Number(unlock.createdAt) <= scannerUnlockMaxAge;
+
+        return isCurrentTrack && isFreshUnlock;
+    } catch {
+        return false;
+    }
+};
+
+const playDiscoveryArrival = (player) => {
+    if (!page) {
+        return;
+    }
+
+    if (prefersReducedMotion) {
+        page.classList.remove("is-discovery-arriving");
+        page.classList.add("is-discovery-ready");
+        player.dispatchEvent(new CustomEvent("memory-player:preview"));
+        return;
+    }
+
+    window.requestAnimationFrame(() => {
+        page.classList.add("is-discovery-ready");
+    });
+
+    window.setTimeout(() => {
+        player.dispatchEvent(new CustomEvent("memory-player:preview"));
+    }, 280);
+
+    window.setTimeout(() => {
+        page.classList.remove("is-discovery-arriving");
+    }, 2600);
 };
 
 const configureBackNavigation = (trackId) => {
@@ -100,6 +147,8 @@ const loadTrackPage = async () => {
         return;
     }
 
+    const shouldPlayDiscoveryArrival = consumeFreshSessionTrack(memoryDiscoveryKey, trackId);
+    page?.classList.toggle("is-discovery-arriving", shouldPlayDiscoveryArrival);
     configureBackNavigation(trackId);
 
     try {
@@ -134,6 +183,10 @@ const loadTrackPage = async () => {
 
         setStatus("");
         await initMusicPlayer(player);
+
+        if (shouldPlayDiscoveryArrival) {
+            playDiscoveryArrival(player);
+        }
     } catch (error) {
         setStatus("This track could not be loaded. Please try again.");
         console.error(error);

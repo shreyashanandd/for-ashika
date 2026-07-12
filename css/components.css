@@ -208,6 +208,7 @@
         opacity var(--transition-soft),
         transform var(--transition-soft),
         box-shadow var(--transition-soft);
+    touch-action: manipulation;
 }
 
 .music-player.is-ready {
@@ -429,6 +430,10 @@ img.music-player-artwork {
     box-shadow: var(--shadow-glow), var(--shadow-sm);
 }
 
+.music-player-repeat-button[aria-pressed="true"] .music-player-repeat-icon {
+    animation: music-player-repeat-settle 680ms var(--ease-premium) both;
+}
+
 @media (hover: hover) and (pointer: fine) {
     .music-player-repeat-button:hover {
         transform: translateY(-0.125rem) scale(1.04);
@@ -486,6 +491,7 @@ img.music-player-artwork {
 
 .music-player.is-playing .music-player-play-button {
     animation-play-state: running;
+    transform: scale(0.985);
 }
 
 .music-player.is-buffering .music-player-play-button {
@@ -529,6 +535,26 @@ img.music-player-artwork {
 .music-player.is-playing .music-player-pause-icon {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
+}
+
+.music-player-play-button::after {
+    position: absolute;
+    inset: -0.42rem;
+    content: "";
+    border-radius: inherit;
+    background: radial-gradient(circle, rgb(255 255 255 / 34%), transparent 66%);
+    opacity: 0;
+    transform: scale(0.82);
+    transition:
+        opacity var(--transition-soft),
+        transform var(--transition-soft);
+    pointer-events: none;
+}
+
+.music-player-play-button:active::after,
+.music-player.is-playing .music-player-play-button::after {
+    opacity: 0.72;
+    transform: scale(1);
 }
 
 .music-player-seek {
@@ -630,6 +656,12 @@ img.music-player-artwork {
 
 .music-player.is-seeking .music-player-progress-handle {
     transform: translate(-50%, -50%) scale(1.16);
+}
+
+.music-player.is-seeking .music-player-progress {
+    box-shadow:
+        inset 0 0.0625rem 0.25rem rgb(143 47 87 / 8%),
+        0 0 0 0.25rem rgb(255 111 174 / 10%);
 }
 
 .music-player-time {
@@ -800,6 +832,20 @@ img.music-player-artwork {
     }
 }
 
+@keyframes music-player-repeat-settle {
+    0% {
+        transform: rotate(0deg) scale(0.92);
+    }
+
+    56% {
+        transform: rotate(180deg) scale(1.08);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
 .song-panel[hidden],
 .song-panel-backdrop[hidden] {
     display: none;
@@ -826,10 +872,12 @@ img.music-player-artwork {
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
-    background: rgb(43 29 39 / 18%);
-    backdrop-filter: blur(0.25rem);
+    background: rgb(43 29 39 / 20%);
+    backdrop-filter: blur(0.55rem);
     opacity: 0;
-    transition: opacity var(--transition-base);
+    transition:
+        opacity 420ms var(--ease-standard),
+        backdrop-filter 520ms var(--ease-standard);
 }
 
 .song-panel-backdrop.is-open {
@@ -858,9 +906,11 @@ img.music-player-artwork {
     background: rgb(255 255 255 / 94%);
     box-shadow: var(--shadow-lg);
     backdrop-filter: blur(1rem);
-    transform: translate3d(0, 100%, 0);
-    transition: transform var(--transition-soft);
+    --song-panel-drag: 0px;
+    transform: translate3d(0, calc(100% + var(--song-panel-drag)), 0);
+    transition: transform 560ms var(--ease-bounce);
     will-change: transform;
+    touch-action: pan-y;
 }
 
 .song-panel::-webkit-scrollbar {
@@ -875,7 +925,11 @@ img.music-player-artwork {
 }
 
 .song-panel.is-open {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, var(--song-panel-drag), 0);
+}
+
+.song-panel.is-dragging {
+    transition-duration: 0ms;
 }
 
 .song-panel-close {
@@ -891,6 +945,41 @@ img.music-player-artwork {
     gap: var(--space-4);
 }
 
+.song-panel [data-song-panel-eyebrow],
+.song-panel-title,
+.song-panel-content,
+.song-panel-close {
+    opacity: 0;
+    transform: translate3d(0, var(--space-3), 0);
+    transition:
+        opacity 520ms var(--ease-standard),
+        transform 640ms var(--ease-premium);
+}
+
+.song-panel.is-open [data-song-panel-eyebrow] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 80ms;
+}
+
+.song-panel.is-open .song-panel-title {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 150ms;
+}
+
+.song-panel.is-open .song-panel-content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 230ms;
+}
+
+.song-panel.is-open .song-panel-close {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 320ms;
+}
+
 .song-panel-copy {
     color: var(--color-text-soft);
     font-size: var(--text-base);
@@ -899,9 +988,48 @@ img.music-player-artwork {
 
 .song-credits-list {
     display: grid;
+    gap: var(--space-3);
+    margin: 0;
+}
+
+.song-credit-row {
+    display: grid;
     grid-template-columns: minmax(7rem, max-content) 1fr;
     gap: var(--space-3) var(--space-4);
-    margin: 0;
+    opacity: 0;
+    transform: translate3d(var(--space-3), 0, 0);
+    transition:
+        opacity 520ms var(--ease-standard),
+        transform 640ms var(--ease-premium);
+}
+
+.song-panel.is-open .song-credit-row {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.song-panel.is-open .song-credit-row:nth-child(1) {
+    transition-delay: 260ms;
+}
+
+.song-panel.is-open .song-credit-row:nth-child(2) {
+    transition-delay: 330ms;
+}
+
+.song-panel.is-open .song-credit-row:nth-child(3) {
+    transition-delay: 400ms;
+}
+
+.song-panel.is-open .song-credit-row:nth-child(4) {
+    transition-delay: 470ms;
+}
+
+.song-panel.is-open .song-credit-row:nth-child(5) {
+    transition-delay: 540ms;
+}
+
+.song-panel.is-open .song-credit-row:nth-child(6) {
+    transition-delay: 610ms;
 }
 
 .song-credits-list dt {
@@ -1002,6 +1130,7 @@ img.music-player-artwork {
             var(--space-6);
         border-radius: var(--radius-xl) 0 0 var(--radius-xl);
         transform: translate3d(100%, 0, 0);
+        transition: transform 560ms var(--ease-premium);
     }
 
     .song-panel.is-open {
@@ -1046,6 +1175,7 @@ img.music-player-artwork {
     .music-player-repeat-button,
     .music-player-particles span,
     .music-player-play-button,
+    .music-player-repeat-button[aria-pressed="true"] .music-player-repeat-icon,
     .waveform-bar {
         animation: none;
     }
@@ -1053,7 +1183,9 @@ img.music-player-artwork {
     .music-player,
     .music-player *,
     .song-panel,
-    .song-panel-backdrop {
+    .song-panel-backdrop,
+    .song-panel *,
+    .song-credit-row {
         transition-duration: 1ms !important;
     }
 

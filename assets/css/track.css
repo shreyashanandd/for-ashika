@@ -96,6 +96,72 @@ body {
     width: 100%;
 }
 
+.track-page.is-discovery-arriving .track-page-subtitle,
+.track-page.is-discovery-arriving .track-page-player-host {
+    opacity: 0;
+    transform: translate3d(0, var(--space-4), 0) scale(0.985);
+}
+
+.track-page.is-discovery-ready .track-page-subtitle {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 780ms var(--ease-standard),
+        transform 940ms var(--ease-premium);
+}
+
+.track-page.is-discovery-ready .track-page-player-host {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 880ms var(--ease-standard) 160ms,
+        transform 1080ms var(--ease-premium) 160ms;
+}
+
+.track-page.is-discovery-arriving .music-player-artwork-wrap,
+.track-page.is-discovery-arriving .music-player-header,
+.track-page.is-discovery-arriving .music-player-controls,
+.track-page.is-discovery-arriving .music-player-waveform,
+.track-page.is-discovery-arriving .music-player-seek,
+.track-page.is-discovery-arriving .music-player-time,
+.track-page.is-discovery-arriving .memory-actions {
+    opacity: 0;
+    transform: translate3d(0, var(--space-3), 0);
+}
+
+.track-page.is-discovery-ready .music-player-artwork-wrap,
+.track-page.is-discovery-ready .music-player-header,
+.track-page.is-discovery-ready .music-player-controls,
+.track-page.is-discovery-ready .music-player-waveform,
+.track-page.is-discovery-ready .music-player-seek,
+.track-page.is-discovery-ready .music-player-time,
+.track-page.is-discovery-ready .memory-actions {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 760ms var(--ease-standard),
+        transform 900ms var(--ease-premium);
+}
+
+.track-page.is-discovery-ready .music-player-artwork-wrap {
+    transition-delay: 260ms;
+}
+
+.track-page.is-discovery-ready .music-player-header {
+    transition-delay: 420ms;
+}
+
+.track-page.is-discovery-ready .music-player-controls,
+.track-page.is-discovery-ready .music-player-waveform {
+    transition-delay: 560ms;
+}
+
+.track-page.is-discovery-ready .music-player-seek,
+.track-page.is-discovery-ready .music-player-time,
+.track-page.is-discovery-ready .memory-actions {
+    transition-delay: 680ms;
+}
+
 .track-page .music-player {
     width: 100%;
     background: rgb(255 255 255 / 90%);
@@ -715,6 +781,413 @@ body[data-memory-theme="golden-light"] .track-page-decorations::before {
     }
 }
 
+/* ==========================================================================
+   Memory Companion Engine
+   Configuration-driven atmosphere layer for QR memories.
+   ========================================================================== */
+
+.track-page.has-memory-companion {
+    isolation: isolate;
+}
+
+.memory-companion-layer {
+    position: absolute;
+    inset: 0;
+    z-index: calc(var(--z-raised) - 1);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.memory-companion-ambient {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(88vw, 42rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    opacity: 0.28;
+    background:
+        radial-gradient(circle,
+            var(--memory-ambient-core, rgb(255 255 255 / 60%)) 0 12%,
+            var(--memory-ambient-color, rgb(255 255 255 / 36%)) 28%,
+            var(--memory-ambient-edge, rgb(255 255 255 / 0%)) 68%);
+    filter: blur(2.4rem);
+    transform: translate3d(-50%, -50%, 0) scale(0.86);
+    transition:
+        opacity 1400ms var(--ease-standard),
+        transform 1800ms var(--ease-standard);
+    will-change: opacity, transform;
+}
+
+.memory-companion-figure {
+    position: absolute;
+    right: max(4vw, var(--space-4));
+    bottom: clamp(10rem, 20svh, 16rem);
+    width: clamp(8.75rem, 32vw, 14rem);
+    overflow: visible;
+    opacity: 0;
+    transform: translate3d(0, 4.5rem, 0) scale(0.88);
+    transform-origin: center;
+    filter: drop-shadow(0 1.25rem 2.4rem rgb(101 119 158 / 18%));
+    transition:
+        opacity 900ms var(--ease-standard),
+        filter 1200ms var(--ease-standard);
+    will-change: transform, opacity;
+}
+
+.memory-companion-particles {
+    position: absolute;
+    inset: 0;
+    opacity: 0.24;
+    transition: opacity 1200ms var(--ease-standard);
+}
+
+.memory-companion-particle {
+    position: absolute;
+    top: var(--memory-particle-y);
+    left: var(--memory-particle-x);
+    width: var(--memory-particle-size);
+    aspect-ratio: 1;
+    border-radius: var(--radius-circle);
+    opacity: 0;
+    background: var(--memory-waveform-active, var(--color-white));
+    box-shadow:
+        0 0 0.45rem var(--memory-progress-glow, rgb(255 255 255 / 46%)),
+        0 0 1rem rgb(255 255 255 / 28%);
+    transform: translate3d(-50%, -50%, 0) scale(0.62);
+    will-change: transform, opacity;
+}
+
+.memory-companion-star::before {
+    position: absolute;
+    inset: -160%;
+    content: "";
+    background: inherit;
+    clip-path: polygon(50% 0, 58% 39%, 100% 50%, 58% 61%, 50% 100%, 42% 61%, 0 50%, 42% 39%);
+}
+
+.track-page.is-memory-previewing .memory-companion-ambient,
+.track-page.is-memory-playing .memory-companion-ambient,
+.track-page.is-memory-settled .memory-companion-ambient {
+    opacity: 0.7;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+.track-page.is-memory-paused .memory-companion-ambient {
+    opacity: 0.36;
+    transform: translate3d(-50%, -50%, 0) scale(0.94);
+}
+
+.track-page.is-memory-ending .memory-companion-ambient {
+    opacity: 0;
+    transform: translate3d(-50%, -42%, 0) scale(0.78);
+}
+
+.track-page.is-memory-previewing .memory-companion-figure,
+.track-page.is-memory-playing .memory-companion-figure {
+    animation:
+        memory-companion-rise 1900ms var(--ease-premium) var(--memory-entry-delay) forwards,
+        memory-companion-float 7200ms var(--ease-standard) calc(var(--memory-entry-delay) + 1900ms) infinite;
+}
+
+.track-page.is-memory-settled .memory-companion-figure {
+    opacity: 0.96;
+}
+
+.track-page.is-memory-paused .memory-companion-figure {
+    opacity: 0.66;
+    transform: translate3d(0, 0.8rem, 0) scale(0.98);
+    animation: memory-companion-float-paused 11000ms var(--ease-standard) infinite;
+    filter: drop-shadow(0 0.8rem 1.5rem rgb(101 119 158 / 12%));
+}
+
+.track-page.is-memory-ending .memory-companion-figure {
+    opacity: 0;
+    animation: memory-companion-sleep 1900ms var(--ease-standard) forwards;
+}
+
+.track-page.is-memory-previewing .memory-companion-particles,
+.track-page.is-memory-playing .memory-companion-particles,
+.track-page.is-memory-settled .memory-companion-particles {
+    opacity: 0.82;
+}
+
+.track-page.is-memory-paused .memory-companion-particles {
+    opacity: 0.34;
+}
+
+.track-page.is-memory-ending .memory-companion-particles {
+    opacity: 0;
+}
+
+.track-page.is-memory-previewing .memory-companion-particle,
+.track-page.is-memory-playing .memory-companion-particle,
+.track-page.is-memory-settled .memory-companion-particle {
+    animation:
+        memory-companion-star-arrive 1200ms var(--ease-standard) calc(var(--memory-entry-delay) + var(--memory-particle-delay)) forwards,
+        memory-companion-star-twinkle var(--memory-particle-duration) var(--ease-standard) calc(var(--memory-entry-delay) + var(--memory-particle-delay) + 1200ms) infinite;
+}
+
+.memory-companion-layer-moonlight .memory-companion-ambient {
+    top: 52%;
+    width: min(96vw, 46rem);
+}
+
+.memory-companion-moonlight .memory-moon-aura {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: memory-companion-moon-breathe 6400ms var(--ease-standard) infinite;
+}
+
+.memory-companion-moonlight .memory-moon-aura path {
+    fill: rgb(220 230 255 / 24%);
+}
+
+.memory-companion-moonlight .memory-moon-body {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.memory-companion-moonlight .memory-moon-shape {
+    fill: url(#moonlightMoonGradient);
+    stroke: rgb(255 255 255 / 72%);
+    stroke-width: 1.25;
+}
+
+.memory-companion-moonlight .memory-moon-rim {
+    fill: none;
+    stroke: url(#moonlightRim);
+    stroke-linecap: round;
+    stroke-width: 2;
+    opacity: 0.64;
+}
+
+.memory-companion-moonlight .memory-moon-crater {
+    fill: url(#moonlightCraterGradient);
+}
+
+.memory-companion-moonlight .memory-moon-crater-soft {
+    opacity: 0.72;
+}
+
+.memory-companion-moonlight .memory-moon-smile {
+    fill: none;
+    stroke: rgb(123 139 178 / 28%);
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.memory-companion-moonlight .memory-moon-texture {
+    fill: none;
+    stroke: rgb(123 139 178 / 16%);
+    stroke-linecap: round;
+    stroke-width: 1.35;
+}
+
+.memory-companion-moonlight .memory-moon-sparkles {
+    fill: rgb(255 255 255 / 78%);
+    opacity: 0.78;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: memory-companion-moon-sparkle 5200ms var(--ease-standard) infinite;
+}
+
+body[data-memory-theme="moonlight"] .track-page-decorations::before {
+    opacity: 0;
+    animation: none;
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] {
+    --memory-thumb-highlight: rgb(255 255 255 / 92%);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"].is-playing .music-player-artwork {
+    box-shadow:
+        0 1.1rem 2.8rem rgb(116 132 170 / 18%),
+        0 0 2.4rem var(--memory-artwork-glow, rgb(208 222 255 / 48%)),
+        var(--shadow-md);
+    filter: saturate(1.01) brightness(1.02);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"].is-playing .music-player-artwork-glow {
+    background:
+        conic-gradient(from 0deg,
+            transparent 0 18%,
+            var(--memory-artwork-glow, rgb(208 222 255 / 58%)),
+            var(--memory-artwork-glow-soft, rgb(255 255 255 / 68%)),
+            rgb(196 210 242 / 38%),
+            transparent 74%),
+        radial-gradient(circle, rgb(255 255 255 / 72%), transparent 68%);
+    filter: blur(0.1rem);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .music-player-progress {
+    background:
+        linear-gradient(90deg, rgb(255 255 255 / 34%), transparent 38%),
+        rgb(218 229 255 / 46%);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .music-player-progress-fill {
+    background:
+        linear-gradient(90deg, var(--memory-progress-accent), var(--memory-progress-strong)),
+        var(--memory-progress-accent);
+    box-shadow: 0 0 0.75rem var(--memory-progress-glow);
+    transition: transform 130ms var(--ease-standard);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .music-player-progress-handle {
+    border-color: rgb(255 255 255 / 88%);
+    background:
+        radial-gradient(circle at 34% 30%, var(--memory-thumb-highlight), rgb(255 249 229 / 88%) 34%, rgb(183 198 232) 100%);
+    box-shadow:
+        0 0 0.45rem var(--memory-progress-glow),
+        var(--shadow-sm);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .music-player-progress-handle::after {
+    position: absolute;
+    top: 22%;
+    right: 20%;
+    width: 38%;
+    aspect-ratio: 1;
+    content: "";
+    border-radius: var(--radius-circle);
+    background: rgb(151 169 207 / 34%);
+    box-shadow: -0.26rem 0.22rem 0 -0.08rem rgb(151 169 207 / 24%);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .music-player-waveform {
+    color: var(--memory-waveform-color);
+    transition: color 900ms var(--ease-standard);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"].is-playing .music-player-waveform {
+    color: var(--memory-waveform-active);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"] .waveform-bar {
+    opacity: 0.38;
+    transition:
+        opacity 900ms var(--ease-standard),
+        background-color 900ms var(--ease-standard),
+        box-shadow 900ms var(--ease-standard);
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"].is-playing .waveform-bar {
+    opacity: 0.66;
+    box-shadow: 0 0 0.75rem rgb(204 219 255 / 34%);
+    animation-duration: 1250ms;
+}
+
+.track-page .music-player[data-memory-companion-theme="moonlight"].is-memory-paused .waveform-bar {
+    opacity: 0.28;
+    animation-duration: 1800ms;
+}
+
+@keyframes memory-companion-rise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 4.5rem, 0) scale(0.88);
+    }
+
+    62% {
+        opacity: 0.92;
+        transform: translate3d(0, -0.35rem, 0) scale(1.015);
+    }
+
+    100% {
+        opacity: 0.96;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes memory-companion-float {
+    0%,
+    100% {
+        opacity: 0.96;
+        transform: translate3d(0, 0, 0) rotate(-0.8deg) scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translate3d(-0.28rem, -0.72rem, 0) rotate(1.4deg) scale(1.01);
+    }
+}
+
+@keyframes memory-companion-float-paused {
+    0%,
+    100% {
+        transform: translate3d(0, 0.75rem, 0) rotate(-0.3deg) scale(0.98);
+    }
+
+    50% {
+        transform: translate3d(-0.12rem, 0.34rem, 0) rotate(0.3deg) scale(0.985);
+    }
+}
+
+@keyframes memory-companion-sleep {
+    0% {
+        opacity: 0.72;
+        transform: translate3d(0, 0.5rem, 0) scale(0.98);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 5rem, 0) scale(0.88);
+    }
+}
+
+@keyframes memory-companion-star-arrive {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, 0.8rem, 0) scale(0.38);
+    }
+
+    100% {
+        opacity: var(--memory-particle-opacity);
+        transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+}
+
+@keyframes memory-companion-star-twinkle {
+    0%,
+    100% {
+        opacity: var(--memory-particle-dim-opacity);
+        transform: translate3d(-50%, -50%, 0) scale(0.82);
+    }
+
+    48% {
+        opacity: var(--memory-particle-opacity);
+        transform: translate3d(calc(-50% + var(--memory-particle-drift-x)), calc(-62% + var(--memory-particle-drift-y)), 0) scale(1.04);
+    }
+}
+
+@keyframes memory-companion-moon-breathe {
+    0%,
+    100% {
+        opacity: 0.78;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.035);
+    }
+}
+
+@keyframes memory-companion-moon-sparkle {
+    0%,
+    100% {
+        opacity: 0.54;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.03);
+    }
+}
+
 @media (min-width: 48rem) {
     .track-page {
         padding-block:
@@ -748,6 +1221,18 @@ body[data-memory-theme="golden-light"] .track-page-decorations::before {
     .memory-companion.is-ending {
         transform: translate3d(var(--space-4), calc(var(--space-4) * -1), 0) scale(0.98);
     }
+
+    .memory-companion-figure {
+        top: 19%;
+        right: max(6vw, calc(50vw - 28rem));
+        bottom: auto;
+        width: clamp(11rem, 19vw, 15rem);
+    }
+
+    .memory-companion-layer-moonlight .memory-companion-ambient {
+        top: 50%;
+        left: 50%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -760,12 +1245,36 @@ body[data-memory-theme="golden-light"] .track-page-decorations::before {
     .memory-companion,
     .memory-companion *,
     .memory-companion .mc-main,
-    .memory-companion .mc-support {
+    .memory-companion .mc-support,
+    .memory-companion-layer,
+    .memory-companion-layer *,
+    .memory-companion-figure,
+    .memory-companion-particle {
         animation: none;
         transition-duration: 1ms;
     }
 
     .memory-companion.is-active {
         opacity: 0.62;
+    }
+
+    .track-page.is-memory-previewing .memory-companion-figure,
+    .track-page.is-memory-playing .memory-companion-figure,
+    .track-page.is-memory-settled .memory-companion-figure {
+        opacity: 0.62;
+        transform: translate3d(0, 0, 0) scale(0.96);
+    }
+
+    .track-page.is-memory-previewing .memory-companion-particle,
+    .track-page.is-memory-playing .memory-companion-particle,
+    .track-page.is-memory-settled .memory-companion-particle {
+        opacity: 0.28;
+        transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+
+    .track-page.is-memory-ending .memory-companion-figure,
+    .track-page.is-memory-ending .memory-companion-particle,
+    .track-page.is-memory-ending .memory-companion-ambient {
+        opacity: 0;
     }
 }

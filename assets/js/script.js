@@ -1,70 +1,176 @@
 const landingPage = document.querySelector(".landing-page");
+const catScene = document.querySelector(".landing-cat-scene");
 const giftButton = document.querySelector("[data-album-target]");
-const butterflyField = document.querySelector("[data-butterfly-field]");
-const butterflyCurtain = document.querySelector("[data-butterfly-curtain]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const buttonReadyDelay = 9000;
-const transitionDelay = prefersReducedMotion ? 120 : 3200;
+const catEntranceDelay = 1050;
+const catIdleTimers = [];
+const transitionTimers = [];
 
-const butterflyPaths = [
-    { x: -18, y: -13, midX: -6, midY: -7, startX: -0.4, rotate: -18, scale: 0.86, sway: 26, delay: 0, duration: 1900, size: 0.58 },
-    { x: 15, y: -15, midX: 4, midY: -8, startX: 0.3, rotate: 14, scale: 0.72, sway: -20, delay: 90, duration: 2080, size: 0.52 },
-    { x: -8, y: -20, midX: -2, midY: -10, startX: -0.1, rotate: 34, scale: 0.95, sway: 24, delay: 150, duration: 2200, size: 0.64 },
-    { x: 7, y: -22, midX: 1.5, midY: -11, startX: 0.1, rotate: -28, scale: 1.04, sway: -26, delay: 210, duration: 2360, size: 0.7 },
-    { x: -24, y: -9, midX: -8, midY: -5, startX: -0.5, rotate: 8, scale: 0.68, sway: 18, delay: 270, duration: 1980, size: 0.5 },
-    { x: 24, y: -10, midX: 8, midY: -6, startX: 0.5, rotate: 28, scale: 0.78, sway: -16, delay: 330, duration: 2140, size: 0.56 },
-    { x: -31, y: -18, midX: -10, midY: -10, startX: -0.2, rotate: -38, scale: 0.76, sway: 32, delay: 390, duration: 2500, size: 0.54 },
-    { x: 32, y: -19, midX: 11, midY: -10, startX: 0.2, rotate: 42, scale: 0.82, sway: -30, delay: 470, duration: 2620, size: 0.6 },
-    { x: -3, y: -26, midX: -5, midY: -13, startX: 0, rotate: -8, scale: 0.9, sway: 18, delay: 560, duration: 2720, size: 0.62 },
-    { x: 18, y: -24, midX: 6, midY: -12, startX: 0.25, rotate: -16, scale: 0.88, sway: -22, delay: 650, duration: 2860, size: 0.58 },
-    { x: -36, y: -13, midX: -13, midY: -7, startX: -0.4, rotate: 30, scale: 0.62, sway: 26, delay: 760, duration: 2440, size: 0.48 },
-    { x: 38, y: -14, midX: 13, midY: -8, startX: 0.4, rotate: -32, scale: 0.66, sway: -24, delay: 850, duration: 2520, size: 0.5 },
-];
+const bloomTiming = {
+    start: 760,
+    retireScene: 1480,
+    revealPreview: 2060,
+    navigate: 3670,
+};
 
-const releaseButterflies = () => {
-    if (!butterflyField || prefersReducedMotion) {
+const randomBetween = (min, max) => Math.round(min + Math.random() * (max - min));
+
+const clearTimers = (timers) => {
+    while (timers.length) {
+        window.clearTimeout(timers.pop());
+    }
+};
+
+const scheduleTransition = (callback, delay) => {
+    const timer = window.setTimeout(callback, delay);
+    transitionTimers.push(timer);
+};
+
+const stopCatIdle = () => {
+    clearTimers(catIdleTimers);
+
+    landingPage?.classList.remove(
+        "is-cat-blinking",
+        "is-cat-ear-twitching",
+        "is-cat-head-tilting",
+        "is-cat-looking-gift",
+        "is-cat-looking-visitor",
+        "is-opening",
+    );
+};
+
+const cueCatMotion = (className, duration, propertyName) => {
+    if (!landingPage || landingPage.classList.contains("is-opening")) {
         return;
     }
 
-    const fragment = document.createDocumentFragment();
+    if (propertyName) {
+        landingPage.style.setProperty(propertyName, `${duration}ms`);
+    }
 
-    const transitionPaths = butterflyPaths.concat(butterflyPaths.slice(0, 6));
+    landingPage.classList.add(className);
 
-    transitionPaths.forEach((path, index) => {
-        const butterfly = document.createElement("span");
-        butterfly.className = "butterfly-burst butterfly-transition";
-        butterfly.style.setProperty("--butterfly-x", `${path.x}rem`);
-        butterfly.style.setProperty("--butterfly-y", `${path.y}rem`);
-        butterfly.style.setProperty("--butterfly-mid-x", `${path.midX}rem`);
-        butterfly.style.setProperty("--butterfly-mid-y", `${path.midY}rem`);
-        butterfly.style.setProperty("--butterfly-start-x", `${path.startX}rem`);
-        butterfly.style.setProperty("--butterfly-rotate", `${path.rotate}deg`);
-        butterfly.style.setProperty("--butterfly-scale", String(path.scale));
-        butterfly.style.setProperty("--butterfly-sway", `${path.sway}deg`);
-        butterfly.style.setProperty("--butterfly-delay", `${path.delay}ms`);
-        butterfly.style.setProperty("--butterfly-duration", `${path.duration}ms`);
-        butterfly.style.setProperty("--butterfly-size", `${path.size}rem`);
-        butterfly.style.setProperty("--sweep-top", `${6 + ((index * 13) % 88)}%`);
-        butterfly.style.setProperty("--sweep-delay", `${index * 75}ms`);
-        butterfly.style.setProperty("--sweep-duration", `${2200 + (index % 4) * 180}ms`);
-        butterfly.style.setProperty("--sweep-scale", `${0.72 + (index % 5) * 0.1}`);
-        const lane = index % 6;
-        const row = Math.floor(index / 6);
-        const startX = [-58, -42, -24, 24, 42, 58][lane];
-        const endX = [52, 38, 20, -20, -38, -52][lane];
-        butterfly.style.setProperty("--flight-start-x", `${startX + row * 4}vw`);
-        butterfly.style.setProperty("--flight-start-y", `${35 + row * 10}vh`);
-        butterfly.style.setProperty("--flight-mid-x", `${(lane - 2.5) * 9}vw`);
-        butterfly.style.setProperty("--flight-mid-y", `${(row - 1) * 12}vh`);
-        butterfly.style.setProperty("--flight-end-x", `${endX - row * 3}vw`);
-        butterfly.style.setProperty("--flight-end-y", `${-34 + row * 12}vh`);
-        fragment.append(butterfly);
-    });
-
-    butterflyField.replaceChildren(fragment);
-    butterflyField.classList.add("is-releasing");
-    butterflyCurtain?.classList.add("is-active");
+    const timer = window.setTimeout(() => {
+        landingPage.classList.remove(className);
+    }, duration + 80);
+    catIdleTimers.push(timer);
 };
+
+const scheduleCatMotion = ({ className, minDelay, maxDelay, minDuration, maxDuration, propertyName }) => {
+    const scheduleNext = () => {
+        const timer = window.setTimeout(() => {
+            if (!landingPage?.classList.contains("is-cat-settled") || landingPage.classList.contains("is-opening")) {
+                return;
+            }
+
+            cueCatMotion(className, randomBetween(minDuration, maxDuration), propertyName);
+            scheduleNext();
+        }, randomBetween(minDelay, maxDelay));
+
+        catIdleTimers.push(timer);
+    };
+
+    scheduleNext();
+};
+
+const scheduleIdleRhythmVariations = () => {
+    const scheduleNext = () => {
+        const timer = window.setTimeout(() => {
+            if (!landingPage?.classList.contains("is-cat-settled") || landingPage.classList.contains("is-opening")) {
+                return;
+            }
+
+            landingPage.style.setProperty("--cat-breathe-duration", `${randomBetween(4400, 5900)}ms`);
+            landingPage.style.setProperty("--cat-tail-duration", `${randomBetween(4300, 6400)}ms`);
+            scheduleNext();
+        }, randomBetween(5200, 11200));
+
+        catIdleTimers.push(timer);
+    };
+
+    scheduleNext();
+};
+
+const startCatIdle = () => {
+    if (!landingPage || prefersReducedMotion) {
+        return;
+    }
+
+    stopCatIdle();
+    landingPage.style.setProperty("--cat-breathe-duration", `${randomBetween(4400, 5600)}ms`);
+    landingPage.style.setProperty("--cat-tail-duration", `${randomBetween(4300, 6100)}ms`);
+
+    scheduleCatMotion({ className: "is-cat-blinking", minDelay: 1400, maxDelay: 5200, minDuration: 160, maxDuration: 260, propertyName: "--cat-blink-duration" });
+    scheduleCatMotion({ className: "is-cat-ear-twitching", minDelay: 4600, maxDelay: 11800, minDuration: 420, maxDuration: 680, propertyName: "--cat-ear-duration" });
+    scheduleCatMotion({ className: "is-cat-head-tilting", minDelay: 3400, maxDelay: 9200, minDuration: 980, maxDuration: 1600, propertyName: "--cat-tilt-duration" });
+    scheduleCatMotion({ className: "is-cat-looking-gift", minDelay: 2600, maxDelay: 7600, minDuration: 860, maxDuration: 1280, propertyName: "--cat-look-duration" });
+    scheduleCatMotion({ className: "is-cat-looking-visitor", minDelay: 6200, maxDelay: 14000, minDuration: 900, maxDuration: 1400, propertyName: "--cat-look-duration" });
+    scheduleIdleRhythmVariations();
+};
+
+const cleanLandingState = () => {
+    stopCatIdle();
+
+    landingPage?.classList.remove(
+        "is-cat-entering",
+        "is-cat-observing",
+        "is-cat-settled",
+        "is-button-revealed",
+        "is-cat-blinking",
+        "is-cat-ear-twitching",
+        "is-cat-head-tilting",
+        "is-cat-looking-gift",
+        "is-cat-looking-visitor",
+    );
+
+    if (giftButton) {
+        giftButton.classList.remove("is-ready");
+        giftButton.setAttribute("aria-disabled", "true");
+        giftButton.setAttribute("tabindex", "-1");
+    }
+};
+
+const createNextPagePreview = (target) => new Promise((resolve) => {
+    if (!landingPage || prefersReducedMotion || landingPage.querySelector(".memory-page-preview")) {
+        resolve();
+        return;
+    }
+
+    const preview = document.createElement("iframe");
+    const previewUrl = new URL(target, window.location.href);
+    let previewLoaded = false;
+    let previewCanReveal = false;
+
+    const revealPreview = () => {
+        if (previewLoaded && previewCanReveal) {
+            landingPage.classList.add("is-memory-preview-visible");
+        }
+    };
+
+    previewUrl.searchParams.set("landingPreview", "1");
+    preview.className = "memory-page-preview";
+    preview.src = previewUrl.href;
+    preview.title = "";
+    preview.tabIndex = -1;
+    preview.setAttribute("sandbox", "allow-same-origin");
+    preview.setAttribute("aria-hidden", "true");
+
+    preview.addEventListener("load", () => {
+        previewLoaded = true;
+        landingPage.classList.add("is-memory-preview-loaded");
+        revealPreview();
+        resolve();
+    }, { once: true });
+
+    landingPage.append(preview);
+
+    scheduleTransition(() => {
+        previewCanReveal = true;
+        revealPreview();
+    }, bloomTiming.revealPreview);
+
+    scheduleTransition(resolve, bloomTiming.navigate);
+});
 
 if (giftButton) {
     const setGiftButtonReady = () => {
@@ -73,28 +179,80 @@ if (giftButton) {
         giftButton.removeAttribute("tabindex");
     };
 
-    const readyTimer = prefersReducedMotion
-        ? window.setTimeout(setGiftButtonReady, 0)
-        : window.setTimeout(setGiftButtonReady, buttonReadyDelay);
+    if (prefersReducedMotion) {
+        landingPage?.classList.add("is-cat-settled", "is-button-revealed");
+        setGiftButtonReady();
+    } else {
+        window.setTimeout(() => landingPage?.classList.add("is-cat-entering"), catEntranceDelay);
+
+        catScene?.addEventListener("animationend", (event) => {
+            if (event.animationName === "landing-cat-enter") {
+                landingPage?.classList.remove("is-cat-entering");
+                landingPage?.classList.add("is-cat-observing");
+            }
+
+            if (event.animationName === "landing-cat-observe") {
+                landingPage?.classList.remove("is-cat-observing");
+                landingPage?.classList.add("is-cat-settled", "is-button-revealed");
+                setGiftButtonReady();
+                startCatIdle();
+            }
+        });
+    }
 
     giftButton.addEventListener("click", () => {
         if (!giftButton.classList.contains("is-ready")) {
             return;
         }
 
-        window.clearTimeout(readyTimer);
+        const target = giftButton.dataset.albumTarget || "scanner.html";
+        let hasNavigated = false;
+
+        clearTimers(transitionTimers);
         giftButton.classList.remove("is-ready");
         giftButton.setAttribute("aria-disabled", "true");
         giftButton.setAttribute("tabindex", "-1");
+        stopCatIdle();
+
+        if (prefersReducedMotion) {
+            window.location.assign(target);
+            return;
+        }
+
+        void fetch(target, { cache: "force-cache" }).catch(() => undefined);
+        const previewReady = createNextPagePreview(target);
+
         landingPage?.classList.add("is-opening");
-        releaseButterflies();
 
-        window.setTimeout(() => {
-            landingPage?.classList.add("is-leaving");
-        }, prefersReducedMotion ? 0 : 2200);
+        scheduleTransition(() => {
+            landingPage?.classList.add("is-memory-blooming");
+        }, bloomTiming.start);
 
-        window.setTimeout(() => {
-            window.location.href = giftButton.dataset.albumTarget || "scanner.html";
-        }, transitionDelay);
+        scheduleTransition(() => {
+            cleanLandingState();
+            landingPage?.classList.add("is-memory-scene-retired");
+        }, bloomTiming.retireScene);
+
+        const navigateWhenCovered = () => {
+            if (hasNavigated) {
+                return;
+            }
+
+            hasNavigated = true;
+            cleanLandingState();
+            landingPage?.classList.add(
+                "is-memory-blooming",
+                "is-memory-scene-retired",
+                "is-memory-navigating",
+            );
+
+            window.setTimeout(() => {
+                window.location.assign(target);
+            }, 180);
+        };
+
+        scheduleTransition(() => {
+            previewReady.then(navigateWhenCovered);
+        }, bloomTiming.navigate);
     });
 }

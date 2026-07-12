@@ -1194,9 +1194,147 @@ body {
     border-color: var(--color-success) !important;
 }
 
+.scanner-frame.is-discovering .scanner-corner {
+    border-color: rgb(255 255 255 / 94%);
+    filter: drop-shadow(0 0 0.75rem rgb(255 189 217 / 70%));
+    transition:
+        border-color 520ms var(--ease-standard),
+        filter 520ms var(--ease-standard),
+        transform 520ms var(--ease-premium);
+}
+
+.scanner-frame.is-discovering .scanner-corner-top-left,
+.scanner-frame.is-discovering .scanner-corner-bottom-right {
+    transform: scale(1.08);
+}
+
+.scanner-frame.is-discovering .scanner-corner-top-right,
+.scanner-frame.is-discovering .scanner-corner-bottom-left {
+    transform: scale(0.96);
+}
+
 .scanner-frame.is-success .scanner-scan-line {
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.memory-discovery {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: grid;
+    place-items: center;
+    padding:
+        max(var(--space-6), var(--safe-area-top))
+        max(var(--space-5), var(--safe-area-right))
+        max(var(--space-6), var(--safe-area-bottom))
+        max(var(--space-5), var(--safe-area-left));
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.memory-discovery[hidden] {
+    display: none;
+}
+
+.memory-discovery::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: rgb(255 247 251 / 28%);
+    opacity: 0;
+    backdrop-filter: blur(0.2rem);
+    transition: opacity 720ms var(--ease-standard);
+}
+
+.memory-discovery-card {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    width: min(100%, 22rem);
+    gap: var(--space-2);
+    padding: clamp(var(--space-5), 7vw, var(--space-8));
+    text-align: center;
+    opacity: 0;
+    transform: translate3d(0, var(--space-5), 0) scale(0.94);
+    transition:
+        opacity 760ms var(--ease-standard),
+        transform 920ms var(--ease-bounce),
+        filter 760ms var(--ease-standard);
+    will-change: transform, opacity;
+}
+
+.memory-discovery-icon {
+    display: grid;
+    width: 3.6rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-circle);
+    background:
+        radial-gradient(circle at 34% 28%, rgb(255 255 255 / 92%), transparent 36%),
+        linear-gradient(135deg, var(--color-lavender-100), var(--color-pink-100));
+    box-shadow: 0 0 2.2rem rgb(255 189 217 / 32%);
+    font-size: var(--text-xl);
+}
+
+.memory-discovery-eyebrow {
+    color: var(--color-accent-strong);
+}
+
+.memory-discovery-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(var(--text-xl), 6vw, var(--text-2xl));
+    line-height: var(--line-height-heading);
+}
+
+.memory-discovery-subtitle {
+    max-width: 16rem;
+    line-height: var(--line-height-compact);
+}
+
+.memory-discovery-bloom {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    z-index: 1;
+    width: 150vmax;
+    aspect-ratio: 1;
+    border-radius: 46% 54% 51% 49% / 50% 45% 55% 50%;
+    opacity: 0;
+    background:
+        radial-gradient(circle at 46% 48%, rgb(255 255 255 / 98%) 0 10%, transparent 18%),
+        radial-gradient(circle at 54% 52%, rgb(255 247 236 / 90%) 0 26%, transparent 48%),
+        radial-gradient(ellipse at 44% 58%, rgb(255 220 202 / 64%) 0 36%, transparent 66%),
+        radial-gradient(ellipse at 58% 42%, rgb(255 189 217 / 34%) 0 35%, transparent 72%);
+    filter: blur(2.6rem);
+    transform: translate3d(-50%, -50%, 0) scale(0.025) rotate(-8deg);
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.memory-discovery.is-card-visible::before {
+    opacity: 1;
+}
+
+.memory-discovery.is-card-visible .memory-discovery-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.memory-discovery.is-blooming .memory-discovery-card {
+    filter: blur(0.02rem);
+    transform: translate3d(0, calc(var(--space-2) * -1), 0) scale(1.035);
+}
+
+.memory-discovery.is-blooming .memory-discovery-bloom {
+    animation: scanner-memory-bloom 1420ms var(--ease-premium) forwards;
+}
+
+.memory-discovery.is-navigating .memory-discovery-card {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--space-3) * -1), 0) scale(1.045);
 }
 
 @keyframes scanner-success-glow {
@@ -1211,6 +1349,28 @@ body {
     100% {
         transform: scale(1.02);
         box-shadow: 0 0 2rem rgba(86, 201, 149, 0.44), var(--shadow-md);
+    }
+}
+
+@keyframes scanner-memory-bloom {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(0.025) rotate(-8deg);
+    }
+
+    28% {
+        opacity: 0.82;
+        transform: translate3d(-50%, -50%, 0) scale(0.18) rotate(-3deg);
+    }
+
+    72% {
+        opacity: 0.96;
+        transform: translate3d(-50%, -50%, 0) scale(0.86) rotate(4deg);
+    }
+
+    100% {
+        opacity: 0.92;
+        transform: translate3d(-50%, -50%, 0) scale(1.24) rotate(7deg);
     }
 }
 
@@ -1282,9 +1442,21 @@ body {
     .scanner-progress.has-new-unlock,
     .scanner-progress.has-new-unlock .scanner-progress-sparkle,
     .scanner-frame.has-invalid-scan,
-    .scanner-frame.is-success {
+    .scanner-frame.is-success,
+    .memory-discovery,
+    .memory-discovery *,
+    .memory-discovery::before {
         animation: none !important;
         transform: none !important;
         box-shadow: none !important;
+        transition-duration: 1ms !important;
+    }
+
+    .memory-discovery.is-card-visible .memory-discovery-card {
+        opacity: 1;
+    }
+
+    .memory-discovery.is-blooming .memory-discovery-bloom {
+        opacity: 0.9;
     }
 }

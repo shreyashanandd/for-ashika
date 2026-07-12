@@ -1,203 +1,309 @@
-const companionById = {
-    1: "moon",
-    2: "rose",
-    3: "feather",
-    4: "blossom",
-    5: "crystal",
-    6: "sunrise",
-    7: "butterflies",
-    8: "film",
-    9: "constellation",
-    10: "letter",
-    11: "notebook",
-    12: "finale",
+const companionRegistry = new Map();
+
+const DEFAULT_TIMING = {
+    entryDelay: 1000,
+    settleDelay: 2600,
+    exitDuration: 1800,
 };
 
-const makeParticle = (x, y, r = 1.6, className = "mc-particle") =>
-    `<circle class="${className}" cx="${x}" cy="${y}" r="${r}" />`;
-
-const makeStar = (x, y, scale = 1, className = "mc-star") =>
-    `<path class="${className}" style="--mc-scale:${scale}" d="M${x} ${y - 7} L${x + 2.2} ${y - 2.2} L${x + 7} ${y} L${x + 2.2} ${y + 2.2} L${x} ${y + 7} L${x - 2.2} ${y + 2.2} L${x - 7} ${y} L${x - 2.2} ${y - 2.2}Z" />`;
-
-const butterfly = (x, y, scale = 1) => `
-    <g class="mc-butterfly" style="--mc-scale:${scale}" transform="translate(${x} ${y})">
-        <path d="M0 0 C-18 -17 -34 -8 -27 12 C-19 32 -4 22 0 4Z" />
-        <path d="M0 0 C18 -17 34 -8 27 12 C19 32 4 22 0 4Z" />
-        <path d="M0 -2 C-3 9 -2 20 0 29 C2 20 3 9 0 -2Z" />
-    </g>`;
-
-const templates = {
-    moon: `
-        <g class="mc-main mc-moon">
-            <circle cx="136" cy="88" r="38" />
-            <circle cx="154" cy="74" r="36" />
-        </g>
-        <g class="mc-support mc-silver">
-            ${makeStar(48, 56, 0.8)}${makeStar(230, 72, 0.6)}${makeStar(78, 180, 0.55)}
-            ${makeParticle(50, 122)}${makeParticle(222, 148, 1.2)}${makeParticle(174, 196, 1.4)}
-        </g>`,
-    rose: `
-        <g class="mc-main mc-rose" transform="translate(142 116)">
-            <path d="M0 -44 C22 -46 35 -24 23 -8 C42 -3 43 26 17 31 C7 51 -25 42 -24 18 C-45 6 -31 -24 -9 -20 C-18 -33 -9 -43 0 -44Z" />
-            <path d="M-5 -23 C14 -23 21 -4 8 8 C23 13 13 32 -4 24 C-22 35 -35 9 -16 -3 C-27 -17 -16 -27 -5 -23Z" />
-            <path d="M-4 44 C10 16 32 4 55 -2" />
-        </g>
-        <g class="mc-support mc-gold">
-            <path class="mc-petal" d="M58 78 C77 64 95 71 88 88 C76 100 63 94 58 78Z" />
-            <path class="mc-petal" d="M216 154 C234 142 248 154 238 170 C223 180 212 170 216 154Z" />
-            ${makeParticle(74, 176, 1.4)}${makeParticle(216, 62, 1.5)}${makeParticle(198, 210, 1.2)}
-        </g>`,
-    feather: `
-        <g class="mc-main mc-feather" transform="translate(132 118) rotate(-18)">
-            <path d="M0 -76 C44 -50 42 13 -4 78 C-18 35 -31 -24 0 -76Z" />
-            <path d="M0 -66 C-5 -12 -5 38 -4 80" />
-            <path d="M-4 -22 C-24 -16 -35 -4 -42 12" />
-            <path d="M-3 5 C19 2 33 13 44 29" />
-        </g>
-        <g class="mc-support mc-light">
-            ${makeParticle(72, 78, 1.8)}${makeParticle(214, 98, 1.3)}${makeParticle(76, 194, 1.2)}${makeParticle(210, 204, 1.5)}
-        </g>`,
-    blossom: `
-        <g class="mc-support mc-mist">
-            <path d="M22 174 C82 142 138 202 236 164" />
-            <path d="M54 206 C112 178 168 224 246 194" />
-        </g>
-        <g class="mc-main mc-blossoms">
-            <path class="mc-petal" d="M94 70 C111 57 127 70 118 88 C102 98 89 87 94 70Z" />
-            <path class="mc-petal" d="M172 112 C192 101 205 120 190 136 C172 143 160 126 172 112Z" />
-            <path class="mc-petal" d="M82 188 C101 176 117 190 106 207 C90 216 76 205 82 188Z" />
-        </g>`,
-    crystal: `
-        <g class="mc-main mc-crystal" transform="translate(142 126)">
-            <path d="M0 -72 L45 -24 L24 62 L-25 62 L-45 -24Z" />
-            <path d="M0 -72 L0 62" />
-            <path d="M-45 -24 L45 -24" />
-            <path d="M0 -72 L-25 62" />
-            <path d="M0 -72 L24 62" />
-        </g>
-        <g class="mc-support mc-reflections">
-            <path d="M60 72 L92 60" /><path d="M198 82 L236 62" /><path d="M54 190 L94 174" />
-            ${makeStar(218, 176, 0.7)}${makeStar(74, 126, 0.55)}
-        </g>`,
-    sunrise: `
-        <g class="mc-main mc-sunrise">
-            <path d="M60 168 A82 82 0 0 1 224 168Z" />
-            <path d="M26 170 H258" />
-            <path d="M142 38 V82" /><path d="M70 76 L98 104" /><path d="M214 76 L186 104" />
-        </g>
-        <g class="mc-support mc-birds">
-            <path d="M58 72 C70 60 82 60 94 72 C106 60 118 60 130 72" />
-            <path d="M186 104 C195 95 204 95 213 104 C222 95 231 95 240 104" />
-        </g>`,
-    butterflies: `
-        <g class="mc-main mc-butterfly-field">
-            ${butterfly(138, 114, 1.05)}${butterfly(76, 78, 0.72)}${butterfly(216, 176, 0.65)}
-        </g>
-        <g class="mc-support mc-flowers">
-            <circle cx="64" cy="206" r="7" /><circle cx="56" cy="198" r="6" /><circle cx="72" cy="198" r="6" />
-            <circle cx="214" cy="72" r="6" /><circle cx="206" cy="65" r="5" /><circle cx="222" cy="65" r="5" />
-        </g>`,
-    film: `
-        <g class="mc-main mc-film" transform="translate(62 74) rotate(-7)">
-            <rect width="164" height="92" rx="14" />
-            <path d="M18 0 V92 M146 0 V92" />
-            <path d="M34 18 H130 V74 H34Z" />
-            <path d="M0 18 H18 M0 38 H18 M0 58 H18 M0 78 H18 M146 18 H164 M146 38 H164 M146 58 H164 M146 78 H164" />
-        </g>
-        <g class="mc-support mc-photos">
-            <rect x="38" y="178" width="52" height="38" rx="6" />
-            <rect x="196" y="48" width="48" height="36" rx="6" />
-        </g>`,
-    constellation: `
-        <g class="mc-main mc-constellation">
-            <path d="M58 166 L104 96 L158 132 L218 68" />
-            <circle cx="58" cy="166" r="4" /><circle cx="104" cy="96" r="4" /><circle cx="158" cy="132" r="4" /><circle cx="218" cy="68" r="4" />
-        </g>
-        <g class="mc-support mc-shooting-stars">
-            <path d="M52 60 L106 38" /><path d="M188 202 L244 176" />
-            ${makeStar(132, 52, 0.55)}${makeStar(224, 128, 0.45)}
-        </g>`,
-    letter: `
-        <g class="mc-main mc-letter" transform="translate(74 76)">
-            <rect width="140" height="96" rx="14" />
-            <path d="M12 22 L70 62 L128 22" />
-            <path d="M34 118 C82 90 120 112 156 84" />
-        </g>
-        <g class="mc-support mc-ink">
-            <circle cx="216" cy="190" r="5" /><circle cx="228" cy="202" r="2.5" />
-        </g>`,
-    notebook: `
-        <g class="mc-main mc-notebook" transform="translate(72 62)">
-            <rect width="118" height="146" rx="12" />
-            <path d="M24 34 H92 M24 58 H96 M24 82 H84 M24 106 H92" />
-            <path d="M10 18 V134" />
-        </g>
-        <g class="mc-support mc-pen" transform="translate(178 84) rotate(23)">
-            <path d="M0 0 H72 L58 14 H0Z" />
-            <path d="M58 14 L68 30 L72 0" />
-            <path d="M4 126 C28 96 54 112 76 78" />
-        </g>`,
-    finale: `
-        <g class="mc-main mc-finale">
-            <circle class="mc-finale-moon" cx="92" cy="80" r="26" />
-            ${butterfly(176, 104, 0.8)}
-            <path class="mc-finale-rose" d="M80 194 C92 174 116 180 108 202 C98 222 76 214 80 194Z" />
-            <path class="mc-finale-feather" d="M184 188 C216 166 226 120 198 84 C186 124 180 156 184 188Z" />
-            ${makeStar(220, 66, 0.56)}${makeStar(62, 132, 0.5)}
-            <circle class="mc-finale-flower" cx="142" cy="214" r="7" />
-        </g>`,
+const DEFAULT_CONFIG = {
+    id: "default",
+    className: "",
+    timing: DEFAULT_TIMING,
+    cssVars: {},
+    companion: null,
+    particles: [],
 };
 
-const resolveCompanionType = (track) => {
-    if (/him/i.test(track.title)) {
-        return "notebook";
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+const mergeConfig = (config) => ({
+    ...DEFAULT_CONFIG,
+    ...config,
+    timing: {
+        ...DEFAULT_TIMING,
+        ...(config.timing ?? {}),
+    },
+    cssVars: {
+        ...(config.cssVars ?? {}),
+    },
+    particles: [...(config.particles ?? [])],
+});
+
+export const registerMemoryCompanion = (key, config) => {
+    if (!key || !config) {
+        return;
     }
 
-    if (/dekha hi nahi/i.test(track.title)) {
-        return "finale";
-    }
-
-    return companionById[Number(track.id)] ?? "finale";
+    companionRegistry.set(key, mergeConfig({ ...config, id: config.id ?? key }));
 };
 
-const createCompanion = (track) => {
-    const type = resolveCompanionType(track);
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+const createSvgCompanion = (config) => {
+    if (!config.companion?.svg) {
+        return null;
+    }
 
-    svg.classList.add("memory-companion", `memory-companion-${type}`);
-    svg.setAttribute("viewBox", "0 0 284 256");
+    const svg = document.createElementNS(SVG_NAMESPACE, "svg");
+    svg.classList.add("memory-companion-figure");
+
+    if (config.companion.className) {
+        svg.classList.add(config.companion.className);
+    }
+
+    svg.setAttribute("viewBox", config.companion.viewBox ?? "0 0 240 240");
     svg.setAttribute("aria-hidden", "true");
-    svg.dataset.memoryCompanion = type;
-    svg.innerHTML = templates[type] ?? templates.finale;
+    svg.dataset.memoryCompanionFigure = config.id;
+    svg.innerHTML = config.companion.svg;
 
     return svg;
 };
 
-export const initMemoryCompanion = (player, track) => {
-    const host = player.closest("[data-track-page]") ?? player;
+const createParticle = (particle, index) => {
+    const element = document.createElement("span");
+    element.className = `memory-companion-particle ${particle.className ?? ""}`.trim();
+    element.style.setProperty("--memory-particle-x", particle.x ?? "50%");
+    element.style.setProperty("--memory-particle-y", particle.y ?? "50%");
+    element.style.setProperty("--memory-particle-size", particle.size ?? "0.25rem");
+    element.style.setProperty("--memory-particle-delay", `${particle.delay ?? index * 180}ms`);
+    element.style.setProperty("--memory-particle-duration", `${particle.duration ?? 4200}ms`);
+    element.style.setProperty("--memory-particle-opacity", String(particle.opacity ?? 0.56));
+    element.style.setProperty("--memory-particle-dim-opacity", String((particle.opacity ?? 0.56) * 0.62));
+    element.style.setProperty("--memory-particle-drift-x", particle.driftX ?? "0.1rem");
+    element.style.setProperty("--memory-particle-drift-y", particle.driftY ?? "-0.38rem");
 
-    if (!host || host.querySelector("[data-memory-companion]")) {
+    return element;
+};
+
+const createLayer = (config) => {
+    const layer = document.createElement("div");
+    layer.classList.add("memory-companion-layer");
+
+    if (config.className) {
+        layer.classList.add(config.className);
+    }
+
+    layer.dataset.memoryCompanion = config.id;
+    layer.setAttribute("aria-hidden", "true");
+    layer.style.setProperty("--memory-entry-delay", `${config.timing.entryDelay}ms`);
+    layer.style.setProperty("--memory-settle-delay", `${config.timing.settleDelay}ms`);
+    layer.style.setProperty("--memory-exit-duration", `${config.timing.exitDuration}ms`);
+
+    const ambient = document.createElement("span");
+    ambient.className = "memory-companion-ambient";
+    layer.append(ambient);
+
+    const companion = createSvgCompanion(config);
+
+    if (companion) {
+        layer.append(companion);
+    }
+
+    if (config.particles.length) {
+        const particleLayer = document.createElement("span");
+        particleLayer.className = "memory-companion-particles";
+        config.particles.forEach((particle, index) => {
+            particleLayer.append(createParticle(particle, index));
+        });
+        layer.append(particleLayer);
+    }
+
+    return layer;
+};
+
+const resolveCompanionConfig = (track) => {
+    const keys = [
+        track?.memoryCompanion,
+        track?.memoryTheme,
+        track?.theme,
+        String(track?.id ?? ""),
+    ].filter(Boolean);
+
+    for (const key of keys) {
+        if (companionRegistry.has(key)) {
+            return companionRegistry.get(key);
+        }
+    }
+
+    return null;
+};
+
+const applyCssVars = (elements, cssVars) => {
+    Object.entries(cssVars).forEach(([property, value]) => {
+        elements.forEach((element) => {
+            element.style.setProperty(property, value);
+        });
+    });
+};
+
+const setState = (host, player, state) => {
+    const states = ["is-memory-previewing", "is-memory-playing", "is-memory-paused", "is-memory-ending", "is-memory-settled"];
+    host.classList.remove(...states);
+    player.classList.remove(...states);
+
+    if (!state) {
         return;
     }
 
-    const companion = createCompanion(track);
-    host.append(companion);
+    host.classList.add(state);
+    player.classList.add(state);
+};
+
+const scheduleSettle = (host, player, timers, delay) => {
+    timers.push(window.setTimeout(() => {
+        if (host.classList.contains("is-memory-playing") || host.classList.contains("is-memory-previewing")) {
+            host.classList.add("is-memory-settled");
+            player.classList.add("is-memory-settled");
+        }
+    }, delay));
+};
+
+const clearTimers = (timers) => {
+    while (timers.length) {
+        window.clearTimeout(timers.pop());
+    }
+};
+
+const moonlightStars = Array.from({ length: 11 }, (_, index) => {
+    const positions = [
+        ["12%", "18%", "0.18rem", 0, "-0.18rem", "-0.42rem"],
+        ["21%", "34%", "0.12rem", 520, "0.12rem", "-0.28rem"],
+        ["74%", "18%", "0.16rem", 760, "0.22rem", "-0.36rem"],
+        ["86%", "34%", "0.11rem", 1120, "-0.08rem", "-0.24rem"],
+        ["69%", "55%", "0.13rem", 1460, "0.16rem", "-0.34rem"],
+        ["16%", "63%", "0.1rem", 1820, "-0.1rem", "-0.22rem"],
+        ["82%", "72%", "0.14rem", 2140, "0.2rem", "-0.4rem"],
+        ["32%", "14%", "0.1rem", 2480, "-0.14rem", "-0.2rem"],
+        ["58%", "28%", "0.12rem", 2860, "0.1rem", "-0.32rem"],
+        ["9%", "79%", "0.11rem", 3200, "-0.2rem", "-0.24rem"],
+        ["91%", "12%", "0.1rem", 3520, "0.08rem", "-0.18rem"],
+    ][index];
+
+    return {
+        className: "memory-companion-star",
+        x: positions[0],
+        y: positions[1],
+        size: positions[2],
+        delay: positions[3],
+        duration: 5200 + index * 190,
+        opacity: index % 3 === 0 ? 0.74 : 0.52,
+        driftX: positions[4],
+        driftY: positions[5],
+    };
+});
+
+registerMemoryCompanion("moonlight", {
+    className: "memory-companion-layer-moonlight",
+    timing: {
+        entryDelay: 1000,
+        settleDelay: 4200,
+        exitDuration: 1900,
+    },
+    cssVars: {
+        "--memory-ambient-color": "rgb(231 238 255 / 54%)",
+        "--memory-ambient-core": "rgb(255 255 255 / 78%)",
+        "--memory-ambient-edge": "rgb(189 204 235 / 26%)",
+        "--memory-progress-accent": "rgb(218 229 255)",
+        "--memory-progress-strong": "rgb(139 156 196)",
+        "--memory-progress-glow": "rgb(204 219 255 / 54%)",
+        "--memory-artwork-glow": "rgb(208 222 255 / 58%)",
+        "--memory-artwork-glow-soft": "rgb(255 255 255 / 68%)",
+        "--memory-waveform-color": "rgb(151 169 207)",
+        "--memory-waveform-active": "rgb(236 242 255)",
+    },
+    companion: {
+        className: "memory-companion-moonlight",
+        viewBox: "0 0 240 240",
+        svg: `
+            <defs>
+                <radialGradient id="moonlightMoonGradient" cx="34%" cy="26%" r="74%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="44%" stop-color="#fffaf0" />
+                    <stop offset="78%" stop-color="#e9efff" />
+                    <stop offset="100%" stop-color="#cfdaf6" />
+                </radialGradient>
+                <radialGradient id="moonlightCraterGradient" cx="40%" cy="35%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#9fb1d7" stop-opacity="0.32" />
+                </radialGradient>
+                <filter id="moonlightSoftGlow" x="-55%" y="-55%" width="210%" height="210%">
+                    <feGaussianBlur stdDeviation="8.5" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+                <linearGradient id="moonlightRim" x1="72" x2="166" y1="70" y2="162" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.78" />
+                    <stop offset="1" stop-color="#9fb1d7" stop-opacity="0.28" />
+                </linearGradient>
+            </defs>
+            <g class="memory-moon-aura" filter="url(#moonlightSoftGlow)">
+                <path d="M54 119 C56 76 84 48 123 45 C164 42 188 73 187 113 C186 153 158 183 118 181 C79 179 52 158 54 119Z" />
+            </g>
+            <g class="memory-moon-body">
+                <path class="memory-moon-shape" d="M72 118 C72 85 93 61 124 58 C157 55 176 80 175 114 C174 149 151 170 119 168 C88 166 71 149 72 118Z" />
+                <path class="memory-moon-rim" d="M86 85 C108 61 151 61 166 94 C177 119 165 151 139 160" />
+                <circle class="memory-moon-crater memory-moon-crater-large" cx="106" cy="101" r="9" />
+                <circle class="memory-moon-crater" cx="139" cy="130" r="7" />
+                <circle class="memory-moon-crater memory-moon-crater-soft" cx="133" cy="92" r="5" />
+                <circle class="memory-moon-crater memory-moon-crater-soft" cx="111" cy="142" r="4" />
+                <path class="memory-moon-texture" d="M91 119 C103 114 116 116 126 123 M131 107 C142 104 151 108 157 116 M96 133 C104 138 113 139 121 136" />
+                <path class="memory-moon-smile" d="M101 128 C112 137 132 138 144 127" />
+            </g>
+            <g class="memory-moon-sparkles">
+                <path d="M58 72 L61 81 L70 84 L61 87 L58 96 L55 87 L46 84 L55 81Z" />
+                <path d="M183 68 L185 75 L192 77 L185 79 L183 86 L181 79 L174 77 L181 75Z" />
+                <circle cx="69" cy="157" r="2.5" />
+                <circle cx="185" cy="154" r="2" />
+            </g>
+        `,
+    },
+    particles: moonlightStars,
+});
+
+export const initMemoryCompanion = (player, track) => {
+    const config = resolveCompanionConfig(track);
+    const host = player.closest("[data-track-page]") ?? player;
+
+    if (!config || !host || host.querySelector("[data-memory-companion]")) {
+        return;
+    }
+
+    const timers = [];
+    const layer = createLayer(config);
+    host.append(layer);
+
+    host.dataset.memoryCompanionTheme = config.id;
+    player.dataset.memoryCompanionTheme = config.id;
+    host.classList.add("has-memory-companion");
+    player.classList.add("has-memory-companion");
+
+    applyCssVars([host, player], config.cssVars);
 
     player.addEventListener("memory-player:play", () => {
-        companion.classList.remove("is-ending", "is-paused");
-        companion.classList.add("is-active");
+        clearTimers(timers);
+        setState(host, player, "is-memory-playing");
+        scheduleSettle(host, player, timers, config.timing.settleDelay);
+    });
+
+    player.addEventListener("memory-player:preview", () => {
+        clearTimers(timers);
+        setState(host, player, "is-memory-previewing");
+        scheduleSettle(host, player, timers, config.timing.settleDelay);
     });
 
     player.addEventListener("memory-player:pause", () => {
-        companion.classList.toggle("is-paused", companion.classList.contains("is-active"));
+        clearTimers(timers);
+        if (host.classList.contains("is-memory-playing") || host.classList.contains("is-memory-settled")) {
+            setState(host, player, "is-memory-paused");
+        }
     });
 
     player.addEventListener("memory-player:ended", () => {
-        companion.classList.remove("is-paused");
-        companion.classList.add("is-ending");
-
-        window.setTimeout(() => {
-            companion.classList.remove("is-active", "is-ending");
-        }, 720);
+        clearTimers(timers);
+        setState(host, player, "is-memory-ending");
+        timers.push(window.setTimeout(() => {
+            setState(host, player, null);
+        }, config.timing.exitDuration));
     });
 };

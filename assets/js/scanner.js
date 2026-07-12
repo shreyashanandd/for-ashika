@@ -5,6 +5,7 @@ import {
     progressionRoutes,
     saveUnlockedMemory,
 } from "../../js/progression.js";
+import { getTrackById } from "../../js/tracks.js";
 
 const cameraButton = document.querySelector("[data-camera-button]");
 const scannerFrame = document.querySelector(".scanner-frame");
@@ -28,8 +29,10 @@ const canvasContext = canvas.getContext("2d", { willReadFrequently: true });
 const originalEyebrow = eyebrow?.textContent ?? "A little magic is waiting";
 const originalIntro = intro?.textContent ?? "Scan the QR codes inside your magazine to unlock them.";
 const scannerUnlockKey = "forAshika:scannerUnlock";
+const memoryDiscoveryKey = "forAshika:memoryDiscovery";
 const unlockedMemoriesKey = "forAshika:unlockedMemories";
 const totalMemories = 12;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let activeStream = null;
 let frameRequest = 0;
@@ -37,6 +40,7 @@ let invalidTimer = 0;
 let scanningActive = false;
 let handlingScan = false;
 let sessionId = 0;
+let discoveryOverlay = null;
 
 const setHidden = (element, hidden) => {
     if (element) {
@@ -127,6 +131,61 @@ const destinationUrl = (route) => new URL(route, window.location.href).href;
 
 const getRouteTrackId = (route) => Number(route.match(/^qr\/(\d+)\//)?.[1]);
 
+const getDiscoverySubtitle = (track) => track?.discoverySubtitle || "Every memory begins somewhere.";
+
+const createDiscoveryOverlay = () => {
+    if (discoveryOverlay) {
+        return discoveryOverlay;
+    }
+
+    discoveryOverlay = document.createElement("section");
+    discoveryOverlay.className = "memory-discovery";
+    discoveryOverlay.hidden = true;
+    discoveryOverlay.setAttribute("aria-live", "polite");
+    discoveryOverlay.setAttribute("aria-label", "Memory unlocked");
+    discoveryOverlay.innerHTML = `
+        <div class="memory-discovery-bloom" aria-hidden="true"></div>
+        <article class="memory-discovery-card glass-card">
+            <span class="memory-discovery-icon" aria-hidden="true">\ud83c\udf19</span>
+            <p class="caption memory-discovery-eyebrow">Memory Unlocked</p>
+            <h2 class="memory-discovery-title" data-memory-discovery-title></h2>
+            <p class="small text-muted memory-discovery-subtitle" data-memory-discovery-subtitle></p>
+        </article>
+    `;
+    document.querySelector(".scanner-hub")?.append(discoveryOverlay);
+
+    return discoveryOverlay;
+};
+
+const setDiscoveryContent = (track) => {
+    const overlay = createDiscoveryOverlay();
+    const title = overlay.querySelector("[data-memory-discovery-title]");
+    const subtitle = overlay.querySelector("[data-memory-discovery-subtitle]");
+
+    if (title) {
+        title.textContent = track?.title ?? "A memory";
+    }
+
+    if (subtitle) {
+        subtitle.textContent = getDiscoverySubtitle(track);
+    }
+};
+
+const saveDiscoveryHandoff = (trackId) => {
+    try {
+        sessionStorage.setItem(scannerUnlockKey, JSON.stringify({
+            trackId,
+            createdAt: Date.now(),
+        }));
+        sessionStorage.setItem(memoryDiscoveryKey, JSON.stringify({
+            trackId,
+            createdAt: Date.now(),
+        }));
+    } catch {
+        // Navigation still works if private browsing blocks session storage.
+    }
+};
+
 const clearFrameRequest = () => {
     if (frameRequest) {
         window.cancelAnimationFrame(frameRequest);
@@ -150,7 +209,7 @@ const stopScanning = ({ restoreCopy = true } = {}) => {
         video.hidden = true;
     }
 
-    scannerFrame?.classList.remove("is-scanning", "is-loading");
+    scannerFrame?.classList.remove("is-scanning", "is-loading", "is-discovering");
     setHidden(loadingOverlay, true);
     updateCameraButton(false);
 
@@ -207,16 +266,19 @@ const showInvalidMemory = (message) => {
     }, 1200);
 };
 
-const unlockMemory = (route) => {
+const unlockMemory = async (route) => {
     handlingScan = true;
     const target = destinationUrl(route);
     const trackId = getRouteTrackId(route);
     const isFinalMemory = trackId === 12;
     const shouldOpenCelebration = isFinalMemory && !isFinalGiftUnlocked() && areCoreMemoriesUnlocked();
+    const track = trackId ? await getTrackById(trackId).catch(() => null) : null;
+    const overlay = createDiscoveryOverlay();
 
     stopScanning({ restoreCopy: false });
-    scannerFrame?.classList.add("is-success");
+    scannerFrame?.classList.add("is-success", "is-discovering");
     setHidden(successOverlay, false);
+    setDiscoveryContent(track);
 
     if (eyebrow) {
         eyebrow.textContent = "Memory unlocked!";
@@ -244,14 +306,7 @@ const unlockMemory = (route) => {
             renderUnlockedProgress();
         }
 
-        try {
-            sessionStorage.setItem(scannerUnlockKey, JSON.stringify({
-                trackId,
-                createdAt: Date.now(),
-            }));
-        } catch {
-            // Navigation still works if private browsing blocks session storage.
-        }
+        saveDiscoveryHandoff(trackId);
 
         if (isNewUnlock) {
             setCameraStatus("New memory unlocked. Opening now.");
@@ -264,9 +319,28 @@ const unlockMemory = (route) => {
 
     void fetch(nextTarget, { cache: "force-cache" }).catch(() => undefined);
 
+    if (prefersReducedMotion) {
+        window.location.assign(nextTarget);
+        return;
+    }
+
+    window.setTimeout(() => {
+        overlay.hidden = false;
+        document.body.classList.add("is-memory-discovery-active");
+        overlay.classList.add("is-card-visible");
+    }, 260);
+
+    window.setTimeout(() => {
+        overlay.classList.add("is-blooming");
+    }, 1360);
+
+    window.setTimeout(() => {
+        overlay.classList.add("is-navigating");
+    }, 2180);
+
     window.setTimeout(() => {
         window.location.assign(nextTarget);
-    }, 900);
+    }, 2460);
 };
 
 const processFrame = () => {
@@ -293,7 +367,7 @@ const processFrame = () => {
                 if (trackId === 12 && !isFinalGiftUnlocked() && !areCoreMemoriesUnlocked()) {
                     showInvalidMemory("The final gift opens after the first eleven memories.");
                 } else {
-                    unlockMemory(route);
+                    void unlockMemory(route);
                 }
             } else {
                 showInvalidMemory("Invalid memory. Keep scanning to find one from this magazine.");
@@ -338,7 +412,7 @@ const startScanning = async () => {
     }
 
     const currentSession = ++sessionId;
-    scannerFrame?.classList.remove("is-error", "is-success", "has-invalid-scan");
+    scannerFrame?.classList.remove("is-error", "is-success", "is-discovering", "has-invalid-scan");
     setHidden(errorOverlay, true);
     setHidden(successOverlay, true);
     setHidden(invalidOverlay, true);

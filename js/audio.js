@@ -215,11 +215,14 @@ const createCreditsList = (credits = {}) => {
     list.className = "song-credits-list";
 
     Object.entries(creditLabels).forEach(([key, label]) => {
+        const row = document.createElement("div");
         const term = document.createElement("dt");
         const detail = document.createElement("dd");
+        row.className = "song-credit-row";
         term.textContent = label;
         detail.textContent = credits[key] || "Placeholder";
-        list.append(term, detail);
+        row.append(term, detail);
+        list.append(row);
     });
 
     return list;
@@ -263,6 +266,7 @@ const setPanelOpen = (player, open, panelType = "about") => {
 
     if (open) {
         renderSongPanel(player, panelType);
+        state.songPanel.dataset.panelType = panelType;
         state.songPanel.hidden = false;
         state.songBackdrop.hidden = false;
         state.songPanel.setAttribute("aria-hidden", "false");
@@ -303,6 +307,48 @@ const configureSongPanels = (player) => {
     });
     state.songClose?.addEventListener("click", () => setPanelOpen(player, false));
     state.songBackdrop?.addEventListener("click", () => setPanelOpen(player, false));
+
+    let dragStartY = 0;
+    let dragOffset = 0;
+    let isDraggingPanel = false;
+
+    state.songPanel?.addEventListener("pointerdown", (event) => {
+        if (window.matchMedia("(min-width: 48rem)").matches || event.target.closest("button, a")) {
+            return;
+        }
+
+        isDraggingPanel = true;
+        dragStartY = event.clientY;
+        dragOffset = 0;
+        state.songPanel.setPointerCapture?.(event.pointerId);
+        state.songPanel.classList.add("is-dragging");
+    });
+
+    state.songPanel?.addEventListener("pointermove", (event) => {
+        if (!isDraggingPanel) {
+            return;
+        }
+
+        dragOffset = Math.max(0, event.clientY - dragStartY);
+        state.songPanel.style.setProperty("--song-panel-drag", `${dragOffset}px`);
+    });
+
+    const endPanelDrag = () => {
+        if (!isDraggingPanel) {
+            return;
+        }
+
+        isDraggingPanel = false;
+        state.songPanel?.classList.remove("is-dragging");
+        state.songPanel?.style.removeProperty("--song-panel-drag");
+
+        if (dragOffset > 84) {
+            setPanelOpen(player, false);
+        }
+    };
+
+    state.songPanel?.addEventListener("pointerup", endPanelDrag);
+    state.songPanel?.addEventListener("pointercancel", endPanelDrag);
 
     player.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {

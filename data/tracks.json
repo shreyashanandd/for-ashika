@@ -1,13 +1,14 @@
 [
   {
     "id": 1,
-    "title": "Kal Chaudhvin Ki Raat Thi",
+    "title": "Chaudhvin Ka Chand",
     "artist": "Ashika",
     "coverImage": "assets/images/covers/1.jpg",
     "audioFile": "assets/audio/ashika-normalized/1.mp3",
     "type": "song",
     "theme": "rose",
     "memoryTheme": "moonlight",
+    "discoverySubtitle": "Every memory begins somewhere.",
     "aboutSong": "Placeholder: describe the meaning of this song, the emotions carried by its lyrics, and any gentle cultural or poetic context that makes it special.",
     "credits": {
       "originalSinger": "To be added",
@@ -27,6 +28,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "butterfly",
+    "discoverySubtitle": "Turning another page...",
     "aboutSong": "Placeholder: describe the emotional weight of this song, its lyrical mood, and the dramatic feeling behind the melody.",
     "credits": {
       "originalSinger": "To be added",
@@ -46,6 +48,7 @@
     "type": "song",
     "theme": "lavender",
     "memoryTheme": "vintage-paper",
+    "discoverySubtitle": "This page has been waiting for you.",
     "aboutSong": "Placeholder: describe the song's tenderness, the emotions behind its words, and the timeless quality that gives it a vintage warmth.",
     "credits": {
       "originalSinger": "To be added",
@@ -65,6 +68,7 @@
     "type": "song",
     "theme": "peach",
     "memoryTheme": "floral-border",
+    "discoverySubtitle": "One more memory discovered.",
     "aboutSong": "Placeholder: describe the longing in this song, the delicacy of its lyrics, and why it feels emotionally enduring.",
     "credits": {
       "originalSinger": "To be added",
@@ -84,6 +88,7 @@
     "type": "song",
     "theme": "rose",
     "memoryTheme": "stars",
+    "discoverySubtitle": "A quiet little chapter opens.",
     "aboutSong": "Placeholder: describe the gentle devotion in this song, its emotional sincerity, and the graceful character of its composition.",
     "credits": {
       "originalSinger": "To be added",
@@ -103,6 +108,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "sparkles",
+    "discoverySubtitle": "A soft promise has been found.",
     "aboutSong": "Placeholder: describe the song's emotional promise, the feeling behind its lyrics, and the atmosphere it creates.",
     "credits": {
       "originalSinger": "To be added",
@@ -122,6 +128,7 @@
     "type": "song",
     "theme": "lavender",
     "memoryTheme": "butterflies",
+    "discoverySubtitle": "Something delicate is ready to begin.",
     "aboutSong": "Placeholder: describe the soulful emotion of this song, its lyrical intimacy, and the way its melody feels delicate and expressive.",
     "credits": {
       "originalSinger": "To be added",
@@ -141,6 +148,7 @@
     "type": "song",
     "theme": "peach",
     "memoryTheme": "retro-stars",
+    "discoverySubtitle": "A classic feeling returns softly.",
     "aboutSong": "Placeholder: describe the bittersweet storytelling in this song, its classic cinematic mood, and the emotions hidden in its melody.",
     "credits": {
       "originalSinger": "To be added",
@@ -160,6 +168,7 @@
     "type": "song",
     "theme": "rose",
     "memoryTheme": "soft-clouds",
+    "discoverySubtitle": "A gentle memory drifts into view.",
     "aboutSong": "Placeholder: describe the gentle compassion of this song, the emotions carried by its lyrics, and the calm feeling it leaves behind.",
     "credits": {
       "originalSinger": "To be added",
@@ -179,6 +188,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "envelope",
+    "discoverySubtitle": "A little letter has opened.",
     "aboutSong": "Placeholder: describe the letter-like intimacy of this song, the emotions behind its words, and the personal warmth suggested by its theme.",
     "credits": {
       "originalSinger": "To be added",
@@ -198,6 +208,7 @@
     "type": "poem",
     "theme": "lavender",
     "memoryTheme": "handwritten",
+    "discoverySubtitle": "A handwritten feeling waits here.",
     "aboutSong": "Placeholder: describe the poem's central feeling, the emotional imagery in its words, and the quiet mood it creates.",
     "credits": {
       "originalSinger": "Not applicable",
@@ -217,6 +228,7 @@
     "type": "special",
     "theme": "peach",
     "memoryTheme": "golden-light",
+    "discoverySubtitle": "The final page is glowing.",
     "aboutSong": "Placeholder: describe the meaning of this special track, the emotions behind its lyrics, and the atmosphere the song is meant to carry.",
     "credits": {
       "originalSinger": "To be added",
