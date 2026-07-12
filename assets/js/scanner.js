@@ -1,9 +1,11 @@
 import {
-    areCoreMemoriesUnlocked,
-    getUnlockedMemories,
+    areCoreMemoriesComplete,
+    getCompletionCount,
+    getProgress,
     isFinalGiftUnlocked,
+    markMemoryUnlocked,
+    progressStorageKey,
     progressionRoutes,
-    saveUnlockedMemory,
 } from "../../js/progression.js";
 import { getTrackById } from "../../js/tracks.js";
 
@@ -21,6 +23,7 @@ const errorMessage = document.querySelector("[data-scanner-error-msg]");
 const cameraStatus = document.querySelector("[data-camera-status]");
 const eyebrow = document.querySelector(".scanner-eyebrow");
 const intro = document.querySelector(".scanner-intro");
+const progressTitle = document.querySelector("#scanner-progress-title");
 const unlockedCount = document.querySelector("[data-unlocked-count]");
 const progressCard = document.querySelector(".scanner-progress");
 
@@ -30,9 +33,28 @@ const originalEyebrow = eyebrow?.textContent ?? "A little magic is waiting";
 const originalIntro = intro?.textContent ?? "Scan the QR codes inside your magazine to unlock them.";
 const scannerUnlockKey = "forAshika:scannerUnlock";
 const memoryDiscoveryKey = "forAshika:memoryDiscovery";
-const unlockedMemoriesKey = "forAshika:unlockedMemories";
-const totalMemories = 12;
+const totalRequiredMemories = 11;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const shouldResumeFinalCelebration = () => {
+    const progress = getProgress();
+
+    return Boolean(
+        progress.finalUnlockSequenceStartedAt
+        && !progress.finalUnlockSequenceCompletedAt
+        && !progress.finalMemoryUnlocked
+        && areCoreMemoriesComplete()
+    );
+};
+
+const resumeFinalCelebrationIfPending = () => {
+    if (!shouldResumeFinalCelebration()) {
+        return false;
+    }
+
+    window.location.replace(progressionRoutes.celebrationFromRoot);
+    return true;
+};
 
 let activeStream = null;
 let frameRequest = 0;
@@ -81,7 +103,11 @@ const renderUnlockedProgress = () => {
         return;
     }
 
-    unlockedCount.textContent = `${getUnlockedMemories().length} / ${totalMemories}`;
+    if (progressTitle) {
+        progressTitle.textContent = "Completed Memories";
+    }
+
+    unlockedCount.textContent = `${getCompletionCount()} / ${totalRequiredMemories}`;
 };
 
 const playUnlockProgressAnimation = () => {
@@ -271,7 +297,7 @@ const unlockMemory = async (route) => {
     const target = destinationUrl(route);
     const trackId = getRouteTrackId(route);
     const isFinalMemory = trackId === 12;
-    const shouldOpenCelebration = isFinalMemory && !isFinalGiftUnlocked() && areCoreMemoriesUnlocked();
+    const shouldOpenCelebration = isFinalMemory && !isFinalGiftUnlocked() && areCoreMemoriesComplete();
     const track = trackId ? await getTrackById(trackId).catch(() => null) : null;
     const overlay = createDiscoveryOverlay();
 
@@ -297,7 +323,7 @@ const unlockMemory = async (route) => {
         let isNewUnlock = false;
 
         try {
-            isNewUnlock = saveUnlockedMemory(trackId);
+            isNewUnlock = markMemoryUnlocked(trackId, { source: "scanner" }).changed;
             renderUnlockedProgress();
             if (isNewUnlock) {
                 playUnlockProgressAnimation();
@@ -364,7 +390,7 @@ const processFrame = () => {
             if (route) {
                 const trackId = getRouteTrackId(route);
 
-                if (trackId === 12 && !isFinalGiftUnlocked() && !areCoreMemoriesUnlocked()) {
+                if (trackId === 12 && !isFinalGiftUnlocked() && !areCoreMemoriesComplete()) {
                     showInvalidMemory("The final gift opens after the first eleven memories.");
                 } else {
                     void unlockMemory(route);
@@ -480,11 +506,15 @@ retryButton?.addEventListener("click", () => {
 });
 
 window.addEventListener("storage", (event) => {
-    if (event.key === unlockedMemoriesKey) {
+    if (event.key === progressStorageKey) {
         renderUnlockedProgress();
     }
 });
 
-renderUnlockedProgress();
+if (!resumeFinalCelebrationIfPending()) {
+    renderUnlockedProgress();
+}
+
+window.addEventListener("pageshow", resumeFinalCelebrationIfPending);
 
 window.addEventListener("pagehide", () => stopScanning({ restoreCopy: false }));

@@ -28,6 +28,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "butterfly",
+    "memoryCompanion": "rose-garden",
     "discoverySubtitle": "Turning another page...",
     "aboutSong": "Placeholder: describe the emotional weight of this song, its lyrical mood, and the dramatic feeling behind the melody.",
     "credits": {
@@ -48,6 +49,7 @@
     "type": "song",
     "theme": "lavender",
     "memoryTheme": "vintage-paper",
+    "memoryCompanion": "feather-gentle",
     "discoverySubtitle": "This page has been waiting for you.",
     "aboutSong": "Placeholder: describe the song's tenderness, the emotions behind its words, and the timeless quality that gives it a vintage warmth.",
     "credits": {
@@ -68,6 +70,7 @@
     "type": "song",
     "theme": "peach",
     "memoryTheme": "floral-border",
+    "memoryCompanion": "evening-blossom",
     "discoverySubtitle": "One more memory discovered.",
     "aboutSong": "Placeholder: describe the longing in this song, the delicacy of its lyrics, and why it feels emotionally enduring.",
     "credits": {
@@ -88,6 +91,7 @@
     "type": "song",
     "theme": "rose",
     "memoryTheme": "stars",
+    "memoryCompanion": "crystal-prism",
     "discoverySubtitle": "A quiet little chapter opens.",
     "aboutSong": "Placeholder: describe the gentle devotion in this song, its emotional sincerity, and the graceful character of its composition.",
     "credits": {
@@ -108,6 +112,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "sparkles",
+    "memoryCompanion": "hope-sunrise",
     "discoverySubtitle": "A soft promise has been found.",
     "aboutSong": "Placeholder: describe the song's emotional promise, the feeling behind its lyrics, and the atmosphere it creates.",
     "credits": {
@@ -128,6 +133,7 @@
     "type": "song",
     "theme": "lavender",
     "memoryTheme": "butterflies",
+    "memoryCompanion": "eyes-butterflies",
     "discoverySubtitle": "Something delicate is ready to begin.",
     "aboutSong": "Placeholder: describe the soulful emotion of this song, its lyrical intimacy, and the way its melody feels delicate and expressive.",
     "credits": {
@@ -148,6 +154,7 @@
     "type": "song",
     "theme": "peach",
     "memoryTheme": "retro-stars",
+    "memoryCompanion": "vintage-film",
     "discoverySubtitle": "A classic feeling returns softly.",
     "aboutSong": "Placeholder: describe the bittersweet storytelling in this song, its classic cinematic mood, and the emotions hidden in its melody.",
     "credits": {
@@ -168,6 +175,7 @@
     "type": "song",
     "theme": "rose",
     "memoryTheme": "soft-clouds",
+    "memoryCompanion": "wonder-constellation",
     "discoverySubtitle": "A gentle memory drifts into view.",
     "aboutSong": "Placeholder: describe the gentle compassion of this song, the emotions carried by its lyrics, and the calm feeling it leaves behind.",
     "credits": {
@@ -188,6 +196,7 @@
     "type": "song",
     "theme": "blush",
     "memoryTheme": "envelope",
+    "memoryCompanion": "poetry-notebook",
     "discoverySubtitle": "A little letter has opened.",
     "aboutSong": "Placeholder: describe the letter-like intimacy of this song, the emotions behind its words, and the personal warmth suggested by its theme.",
     "credits": {
@@ -208,6 +217,7 @@
     "type": "poem",
     "theme": "lavender",
     "memoryTheme": "handwritten",
+    "memoryCompanion": "final-keepsake",
     "discoverySubtitle": "A handwritten feeling waits here.",
     "aboutSong": "Placeholder: describe the poem's central feeling, the emotional imagery in its words, and the quiet mood it creates.",
     "credits": {

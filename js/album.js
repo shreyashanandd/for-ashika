@@ -1,7 +1,34 @@
 import { getAssetUrl, getTracks } from "./tracks.js";
+import {
+    areCoreMemoriesComplete,
+    finalMemoryId,
+    getProgress,
+    isFinalUnlocked,
+    progressionRoutes,
+} from "./progression.js";
 
 const grid = document.querySelector("[data-album-grid]");
 const status = document.querySelector("[data-album-status]");
+
+const shouldResumeFinalCelebration = () => {
+    const progress = getProgress();
+
+    return Boolean(
+        progress.finalUnlockSequenceStartedAt
+        && !progress.finalUnlockSequenceCompletedAt
+        && !progress.finalMemoryUnlocked
+        && areCoreMemoriesComplete()
+    );
+};
+
+const resumeFinalCelebrationIfPending = () => {
+    if (!shouldResumeFinalCelebration()) {
+        return false;
+    }
+
+    window.location.replace(progressionRoutes.celebrationFromRoot);
+    return true;
+};
 
 const createTrackCard = (track) => {
     const card = document.createElement("a");
@@ -42,13 +69,21 @@ const createTrackCard = (track) => {
 };
 
 const renderAlbum = async () => {
+    if (resumeFinalCelebrationIfPending()) {
+        return;
+    }
+
     if (!grid) {
         return;
     }
 
     try {
         const tracks = await getTracks();
-        grid.replaceChildren(...tracks.map(createTrackCard));
+        const visibleTracks = isFinalUnlocked()
+            ? tracks
+            : tracks.filter((track) => Number(track.id) !== finalMemoryId);
+
+        grid.replaceChildren(...visibleTracks.map(createTrackCard));
 
         if (status) {
             status.textContent = "";
@@ -61,5 +96,7 @@ const renderAlbum = async () => {
         console.error(error);
     }
 };
+
+window.addEventListener("pageshow", resumeFinalCelebrationIfPending);
 
 renderAlbum();
