@@ -29,8 +29,8 @@ const progressCard = document.querySelector(".scanner-progress");
 
 const canvas = document.createElement("canvas");
 const canvasContext = canvas.getContext("2d", { willReadFrequently: true });
-const originalEyebrow = eyebrow?.textContent ?? "A little magic is waiting";
-const originalIntro = intro?.textContent ?? "Scan the QR codes inside your magazine to unlock them.";
+const originalEyebrow = eyebrow?.textContent ?? "Ready?";
+const originalIntro = intro?.textContent ?? "Everything starts from here :)";
 const scannerUnlockKey = "forAshika:scannerUnlock";
 const memoryDiscoveryKey = "forAshika:memoryDiscovery";
 const totalRequiredMemories = 11;
@@ -104,7 +104,7 @@ const renderUnlockedProgress = () => {
     }
 
     if (progressTitle) {
-        progressTitle.textContent = "Completed Memories";
+        progressTitle.textContent = "Memories Found ❤️";
     }
 
     unlockedCount.textContent = `${getCompletionCount()} / ${totalRequiredMemories}`;
